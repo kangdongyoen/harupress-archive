@@ -19,8 +19,11 @@
   <script>
     // ?to=offers 처럼 해시를 넘기면 iframe이 그 위치에서 열린다(모바일 하단 섹션 확인용)
     (function () {
-      var to = new URLSearchParams(location.search).get("to");
-      if (to) document.getElementById("m").src = "../index.html#" + to;
+      var q = new URLSearchParams(location.search);
+      var to = q.get("to"), v = q.get("v"), src = "../index.html";
+      if (v) src += "?v=" + encodeURIComponent(v);   // iframe 문서 캐시 회피용
+      if (to) src += "#" + to;
+      document.getElementById("m").src = src;
     })();
   </script>
   <p class="ruler">src = ../index.html · viewport 390×844 · device pixel ratio는 브라우저 기본값</p>
