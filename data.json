@@ -1,0 +1,633 @@
+{
+  "brand": {
+    "name": "HARU PRESS",
+    "tagline": "1인 사업자를 위한 AI 실전 도구",
+    "updated": "2026-12-17"
+  },
+  "meta": {
+    "count_ko": 30,
+    "count_en": 20,
+    "source_ko": "크몽 《1인 사업 운영 자동화》 프롬프트 120",
+    "source_en": "AI Solopreneur Prompt Library (100 prompts)"
+  },
+  "categories": [
+    {
+      "id": "quote",
+      "ko": "견적·제안",
+      "en": "Quote"
+    },
+    {
+      "id": "money",
+      "ko": "청구·수금",
+      "en": "Money"
+    },
+    {
+      "id": "reply",
+      "ko": "응대·클레임",
+      "en": "Reply"
+    },
+    {
+      "id": "ops",
+      "ko": "일정·발주",
+      "en": "Ops"
+    },
+    {
+      "id": "docs",
+      "ko": "문서·계약",
+      "en": "Docs"
+    },
+    {
+      "id": "partner",
+      "ko": "외주·협력",
+      "en": "Partner"
+    },
+    {
+      "id": "copy",
+      "ko": "글·후기",
+      "en": "Copy"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "kr-01",
+      "lang": "ko",
+      "cat": "quote",
+      "title": "현장 메모로 견적 항목 5~8줄 뽑기",
+      "tag": "견적",
+      "text": "[역할] 너는 1인 시공·서비스 사업자의 견적 담당자야.\n[입력] 아래에 붙여넣는 자료: 품목·수량·단가가 적힌 메모, 현장 사진 설명, 고객이 한 말. 참고 산출물 형태는 견적서 문구와 항목 표.\n[요청] 현장 메모를 읽고 견적 항목 5~8줄과 항목별 근거를 만들어 줘. 단가는 메모에 있는 것만 쓰고, 없는 항목은 [단가 확인]으로 비워 둬.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 001"
+    },
+    {
+      "id": "kr-02",
+      "lang": "ko",
+      "cat": "quote",
+      "title": "견적 메모를 품목·수량·단가 표로",
+      "tag": "견적",
+      "text": "[역할] 너는 1인 시공·서비스 사업자의 견적 담당자야.\n[입력] 아래에 붙여넣는 자료: 품목·수량·단가가 적힌 메모, 현장 사진 설명, 고객이 한 말. 참고 산출물 형태는 견적서 문구와 항목 표.\n[요청] 흩어진 견적 메모를 표로 바꿔 줘. 열은 품목 / 규격 / 수량 / 단가 / 금액 / 비고로 하고, 금액은 수량×단가로 계산해.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 002"
+    },
+    {
+      "id": "kr-03",
+      "lang": "ko",
+      "cat": "quote",
+      "title": "‘너무 비싸다’에 가격 안 내리고 답하기",
+      "tag": "견적",
+      "text": "[역할] 너는 1인 시공·서비스 사업자의 견적 담당자야.\n[입력] 아래에 붙여넣는 자료: 품목·수량·단가가 적힌 메모, 현장 사진 설명, 고객이 한 말. 참고 산출물 형태는 견적서 문구와 항목 표.\n[요청] 고객이 '너무 비싸다'고 했을 때 보낼 답장을 써 줘. 가격은 내리지 않고 범위를 조정하는 세 가지 선택지를 제시하는 방식으로.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 007"
+    },
+    {
+      "id": "kr-04",
+      "lang": "ko",
+      "cat": "quote",
+      "title": "3문장 첫 제안 메시지",
+      "tag": "제안·영업",
+      "text": "[역할] 너는 소개와 제안으로 일을 따오는 사업자야.\n[입력] 아래에 붙여넣는 자료: 상대(업체·관리사무소·인테리어 업자) 정보, 우리 강점, 단가. 참고 산출물 형태는 제안 메시지와 첫 통화 스크립트.\n[요청] 상대 정보를 읽고 첫 제안 메시지를 써 줘. 3문장 안에 우리가 무엇을 해결하는지 드러나게.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 061"
+    },
+    {
+      "id": "kr-05",
+      "lang": "ko",
+      "cat": "quote",
+      "title": "답하고 싶게 만드는 제안 메시지로 다듬기",
+      "tag": "제안·영업",
+      "text": "[역할] 너는 소개와 제안으로 일을 따오는 사업자야.\n[입력] 아래에 붙여넣는 자료: 상대(업체·관리사무소·인테리어 업자) 정보, 우리 강점, 단가. 참고 산출물 형태는 제안 메시지와 첫 통화 스크립트.\n[요청] 이 제안 메시지를 상대가 읽고 바로 답하고 싶게 다듬어 줘. 요청은 하나만 남기고.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 066"
+    },
+    {
+      "id": "kr-06",
+      "lang": "ko",
+      "cat": "quote",
+      "title": "‘지금은 괜찮다’에 3개월 뒤 명분 남기기",
+      "tag": "제안·영업",
+      "text": "[역할] 너는 소개와 제안으로 일을 따오는 사업자야.\n[입력] 아래에 붙여넣는 자료: 상대(업체·관리사무소·인테리어 업자) 정보, 우리 강점, 단가. 참고 산출물 형태는 제안 메시지와 첫 통화 스크립트.\n[요청] 상대가 '지금은 괜찮다'고 했을 때 답장을 써 줘. 관계를 남기고 3개월 뒤 다시 연락할 명분을 만들게.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 067"
+    },
+    {
+      "id": "kr-07",
+      "lang": "ko",
+      "cat": "money",
+      "title": "월 마감 메모 초안 (매출·매입·부가세·미수금)",
+      "tag": "정산·세금",
+      "text": "[역할] 너는 월 마감과 부가세 신고를 준비하는 사업자야.\n[입력] 아래에 붙여넣는 자료: 거래·매입 내역, 입금 내역, 세금계산서 발행 목록. 참고 산출물 형태는 정산표와 신고 준비 메모.\n[요청] 이번 달 거래 내역을 읽고 월 마감 메모 초안을 써 줘. 매출·매입·부가세·미수금 네 줄로 정리해.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 021"
+    },
+    {
+      "id": "kr-08",
+      "lang": "ko",
+      "cat": "money",
+      "title": "분기 숫자 3분 요약 — 매출·마진·미수금·세금",
+      "tag": "정산·세금",
+      "text": "[역할] 너는 월 마감과 부가세 신고를 준비하는 사업자야.\n[입력] 아래에 붙여넣는 자료: 거래·매입 내역, 입금 내역, 세금계산서 발행 목록. 참고 산출물 형태는 정산표와 신고 준비 메모.\n[요청] 이번 분기 숫자를 사업주가 3분에 파악할 수 있게 요약해 줘. 매출, 마진, 미수금, 세금 예상액 순서로.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 023"
+    },
+    {
+      "id": "kr-09",
+      "lang": "ko",
+      "cat": "money",
+      "title": "미수금 1차 안내 문자",
+      "tag": "미수금",
+      "text": "[역할] 너는 입금 확인과 독촉을 맡은 사업자야.\n[입력] 아래에 붙여넣는 자료: 거래일, 합계, 입금액, 고객과의 이전 대화. 참고 산출물 형태는 단계별 연락 문구와 기록.\n[요청] 미수금이 남은 건을 읽고 1차 안내 문자를 써 줘. 부드럽지만 금액과 기한은 분명하게.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 031"
+    },
+    {
+      "id": "kr-10",
+      "lang": "ko",
+      "cat": "money",
+      "title": "미수금 목록 표 — 경과일·단계까지",
+      "tag": "미수금",
+      "text": "[역할] 너는 입금 확인과 독촉을 맡은 사업자야.\n[입력] 아래에 붙여넣는 자료: 거래일, 합계, 입금액, 고객과의 이전 대화. 참고 산출물 형태는 단계별 연락 문구와 기록.\n[요청] 미수금 목록을 표로 정리해 줘. 열은 고객 / 거래일 / 합계 / 입금액 / 미수금 / 경과일 / 단계.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 032"
+    },
+    {
+      "id": "kr-11",
+      "lang": "ko",
+      "cat": "money",
+      "title": "‘다음 달에 주겠다’ — 새 기한을 문서로 남기기",
+      "tag": "미수금",
+      "text": "[역할] 너는 입금 확인과 독촉을 맡은 사업자야.\n[입력] 아래에 붙여넣는 자료: 거래일, 합계, 입금액, 고객과의 이전 대화. 참고 산출물 형태는 단계별 연락 문구와 기록.\n[요청] 고객이 '다음 달에 주겠다'고 했을 때 답장을 써 줘. 새 기한을 문서로 남기는 방식으로.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 037"
+    },
+    {
+      "id": "kr-12",
+      "lang": "ko",
+      "cat": "reply",
+      "title": "고객 문의 답장 초안 (인사·답·다음 행동)",
+      "tag": "고객응대",
+      "text": "[역할] 너는 문의에 답하는 1인 사업자야.\n[입력] 아래에 붙여넣는 자료: 고객이 보낸 문자·카톡 원문, 우리가 아는 사실. 참고 산출물 형태는 답장 초안과 후속 확인 항목.\n[요청] 고객 문의 원문을 읽고 답장 초안을 써 줘. 인사 1줄, 답 2줄, 다음 행동 1줄로 짧게.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 041"
+    },
+    {
+      "id": "kr-13",
+      "lang": "ko",
+      "cat": "reply",
+      "title": "답장을 더 정중하고 짧게 다듬기",
+      "tag": "고객응대",
+      "text": "[역할] 너는 문의에 답하는 1인 사업자야.\n[입력] 아래에 붙여넣는 자료: 고객이 보낸 문자·카톡 원문, 우리가 아는 사실. 참고 산출물 형태는 답장 초안과 후속 확인 항목.\n[요청] 이 답장을 더 정중하고 짧게 다듬어 줘. 한 문장에 두 가지 요청이 들어가지 않게.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 046"
+    },
+    {
+      "id": "kr-14",
+      "lang": "ko",
+      "cat": "reply",
+      "title": "‘언제 되냐’ 반복 질문에 날짜 두 개로 답하기",
+      "tag": "고객응대",
+      "text": "[역할] 너는 문의에 답하는 1인 사업자야.\n[입력] 아래에 붙여넣는 자료: 고객이 보낸 문자·카톡 원문, 우리가 아는 사실. 참고 산출물 형태는 답장 초안과 후속 확인 항목.\n[요청] 고객이 '언제 되냐'만 반복해서 물을 때 답장을 써 줘. 가능한 날짜 두 개와 확정 조건을 함께.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 047"
+    },
+    {
+      "id": "kr-15",
+      "lang": "ko",
+      "cat": "reply",
+      "title": "하자 클레임 첫 회신 (사과·확인·다음 단계)",
+      "tag": "클레임",
+      "text": "[역할] 너는 하자·불만을 처리하는 현장 책임자야.\n[입력] 아래에 붙여넣는 자료: 고객이 말한 증상, 시공 시기, 이전 처리 내용. 참고 산출물 형태는 대응 순서와 회신 문구.\n[요청] 고객이 하자를 말한 원문을 읽고 첫 회신을 써 줘. 사과·확인 일정·다음 단계 세 부분으로만.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 051"
+    },
+    {
+      "id": "kr-16",
+      "lang": "ko",
+      "cat": "reply",
+      "title": "현장 방문 전 확인 8가지",
+      "tag": "클레임",
+      "text": "[역할] 너는 하자·불만을 처리하는 현장 책임자야.\n[입력] 아래에 붙여넣는 자료: 고객이 말한 증상, 시공 시기, 이전 처리 내용. 참고 산출물 형태는 대응 순서와 회신 문구.\n[요청] 현장 방문 전에 확인할 것 8개를 만들어 줘. 증상 재현, 사진, 시공 이력, 보증 기간 포함.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 055"
+    },
+    {
+      "id": "kr-17",
+      "lang": "ko",
+      "cat": "reply",
+      "title": "보상 요구에 ‘할 수 있는 것/없는 것’ 나눠 답하기",
+      "tag": "클레임",
+      "text": "[역할] 너는 하자·불만을 처리하는 현장 책임자야.\n[입력] 아래에 붙여넣는 자료: 고객이 말한 증상, 시공 시기, 이전 처리 내용. 참고 산출물 형태는 대응 순서와 회신 문구.\n[요청] 고객이 보상을 요구할 때 답장을 써 줘. 할 수 있는 것과 없는 것을 나눠서 분명하게.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 057"
+    },
+    {
+      "id": "kr-18",
+      "lang": "ko",
+      "cat": "ops",
+      "title": "이번 주 일정표 초안 (오전/오후·이동 시간)",
+      "tag": "일정·납기",
+      "text": "[역할] 너는 현장 일정을 짜는 사업자야.\n[입력] 아래에 붙여넣는 자료: 현장 목록, 소요 일수, 인력·자재 도착일. 참고 산출물 형태는 주간 일정표와 조정 문구.\n[요청] 현장 목록을 읽고 이번 주 일정표 초안을 만들어 줘. 오전/오후로 나누고 이동 시간을 넣어.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 081"
+    },
+    {
+      "id": "kr-19",
+      "lang": "ko",
+      "cat": "ops",
+      "title": "이번 주 일정 3문장 (확정·조정·위험)",
+      "tag": "일정·납기",
+      "text": "[역할] 너는 현장 일정을 짜는 사업자야.\n[입력] 아래에 붙여넣는 자료: 현장 목록, 소요 일수, 인력·자재 도착일. 참고 산출물 형태는 주간 일정표와 조정 문구.\n[요청] 이번 주 일정을 세 문장으로 요약해 줘. 확정, 조정 필요, 위험 요소로 나눠서.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 083"
+    },
+    {
+      "id": "kr-20",
+      "lang": "ko",
+      "cat": "ops",
+      "title": "날짜 변경 요청에 대안 두 개로 답하기",
+      "tag": "일정·납기",
+      "text": "[역할] 너는 현장 일정을 짜는 사업자야.\n[입력] 아래에 붙여넣는 자료: 현장 목록, 소요 일수, 인력·자재 도착일. 참고 산출물 형태는 주간 일정표와 조정 문구.\n[요청] 고객이 날짜를 바꿔 달라고 할 때 답장을 써 줘. 대안 두 개와 변경 시 조건을 함께.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 087"
+    },
+    {
+      "id": "kr-21",
+      "lang": "ko",
+      "cat": "ops",
+      "title": "자재 목록을 발주표로 (합계 행 포함)",
+      "tag": "발주·자재",
+      "text": "[역할] 너는 자재 발주와 납기를 관리하는 현장 담당자야.\n[입력] 아래에 붙여넣는 자료: 자재 목록, 거래처, 희망 납기, 현재 재고. 참고 산출물 형태는 발주서와 납기 확인 문구.\n[요청] 자재 목록을 발주표로 정리해 줘. 열은 품목 / 규격 / 수량 / 단가 / 금액 / 납기 / 거래처. 합계 행도 넣어.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 012"
+    },
+    {
+      "id": "kr-22",
+      "lang": "ko",
+      "cat": "ops",
+      "title": "발주 전 8가지 확인 체크리스트",
+      "tag": "발주·자재",
+      "text": "[역할] 너는 자재 발주와 납기를 관리하는 현장 담당자야.\n[입력] 아래에 붙여넣는 자료: 자재 목록, 거래처, 희망 납기, 현재 재고. 참고 산출물 형태는 발주서와 납기 확인 문구.\n[요청] 발주 전에 확인할 항목 8개를 만들어 줘. 규격 착오, 수량 단위, 부가세 포함 여부, 납기, 반품 조건 위주로.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 015"
+    },
+    {
+      "id": "kr-23",
+      "lang": "ko",
+      "cat": "ops",
+      "title": "재고 표 — 안전재고·발주 필요 여부",
+      "tag": "재고",
+      "text": "[역할] 너는 자재와 소모품을 관리하는 사업자야.\n[입력] 아래에 붙여넣는 자료: 품목별 현재 수량, 최근 사용량, 발주 단위. 참고 산출물 형태는 발주 기준표와 부족 알림 문구.\n[요청] 재고를 표로 정리해 줘. 열은 품목 / 현재 수량 / 최근 사용량 / 안전재고 / 발주 필요 여부.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 092"
+    },
+    {
+      "id": "kr-24",
+      "lang": "ko",
+      "cat": "ops",
+      "title": "재고 실사 체크리스트 8개",
+      "tag": "재고",
+      "text": "[역할] 너는 자재와 소모품을 관리하는 사업자야.\n[입력] 아래에 붙여넣는 자료: 품목별 현재 수량, 최근 사용량, 발주 단위. 참고 산출물 형태는 발주 기준표와 부족 알림 문구.\n[요청] 재고 실사 체크리스트 8개를 만들어 줘. 계수 단위, 파손, 유통기한, 위치 정리 포함.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 095"
+    },
+    {
+      "id": "kr-25",
+      "lang": "ko",
+      "cat": "docs",
+      "title": "작업확인서 초안 (범위·기간·금액·서명란)",
+      "tag": "문서",
+      "text": "[역할] 너는 계약·확인 문서를 쓰는 사업자야.\n[입력] 아래에 붙여넣는 자료: 거래 조건, 합의한 범위, 예외 사항. 참고 산출물 형태는 문서 초안과 서명 전 확인 목록.\n[요청] 합의한 내용을 읽고 작업확인서 초안을 써 줘. 범위, 기간, 금액, 예외 사항, 서명란 포함.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 071"
+    },
+    {
+      "id": "kr-26",
+      "lang": "ko",
+      "cat": "docs",
+      "title": "계약서 3문장 요약 — 우리 일·상대 일·돈 조건",
+      "tag": "문서",
+      "text": "[역할] 너는 계약·확인 문서를 쓰는 사업자야.\n[입력] 아래에 붙여넣는 자료: 거래 조건, 합의한 범위, 예외 사항. 참고 산출물 형태는 문서 초안과 서명 전 확인 목록.\n[요청] 이 계약서를 세 문장으로 요약해 줘. 우리가 해야 할 일, 상대가 해야 할 일, 돈이 오가는 조건.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 073"
+    },
+    {
+      "id": "kr-27",
+      "lang": "ko",
+      "cat": "docs",
+      "title": "문서에서 ‘적당히’를 숫자와 기한으로 바꾸기",
+      "tag": "문서",
+      "text": "[역할] 너는 계약·확인 문서를 쓰는 사업자야.\n[입력] 아래에 붙여넣는 자료: 거래 조건, 합의한 범위, 예외 사항. 참고 산출물 형태는 문서 초안과 서명 전 확인 목록.\n[요청] 이 문서 문구를 분쟁 소지가 없게 다듬어 줘. '적당히', '최대한' 같은 모호한 말을 숫자와 기한으로.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 076"
+    },
+    {
+      "id": "kr-28",
+      "lang": "ko",
+      "cat": "partner",
+      "title": "협력업체 요청 문자 (범위·기간·금액·준비물)",
+      "tag": "외주·협력",
+      "text": "[역할] 너는 목수·전기·설비 등 협력업체와 일하는 사업자야.\n[입력] 아래에 붙여넣는 자료: 작업 범위, 협력업체 조건, 일정. 참고 산출물 형태는 요청 문구와 역할 분담표.\n[요청] 작업 범위를 읽고 협력업체에 보낼 요청 문자를 써 줘. 범위, 기간, 금액, 준비물을 한 줄씩.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 101"
+    },
+    {
+      "id": "kr-29",
+      "lang": "ko",
+      "cat": "partner",
+      "title": "‘우리 일이 아니다’에 계약 범위로 조정안",
+      "tag": "외주·협력",
+      "text": "[역할] 너는 목수·전기·설비 등 협력업체와 일하는 사업자야.\n[입력] 아래에 붙여넣는 자료: 작업 범위, 협력업체 조건, 일정. 참고 산출물 형태는 요청 문구와 역할 분담표.\n[요청] 협력업체가 '이건 우리 일이 아니다'라고 할 때 답장을 써 줘. 계약 범위를 근거로 조정안 제시.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 107"
+    },
+    {
+      "id": "kr-30",
+      "lang": "ko",
+      "cat": "copy",
+      "title": "낮은 별점 후기 답글 (사실과 조치만)",
+      "tag": "리뷰·후기",
+      "text": "[역할] 너는 시공 후기를 관리하는 사업자야.\n[입력] 아래에 붙여넣는 자료: 고객이 남긴 후기 원문, 실제 시공 내용. 참고 산출물 형태는 답글 초안과 요청 문구.\n[요청] 별점이 낮은 후기에 답글을 써 줘. 변명하지 않고 사실과 조치만 남기는 방식으로.\n[조건] 입력에 없는 숫자·사실은 만들지 말고 [확인 필요]로 표시해. 결과는 한국어로, 표로 정리할 수 있으면 표로. 마지막에 다음에 물어볼 질문 1개를 붙여.",
+      "src": "HARU PRESS 프롬프트 120 · 117"
+    },
+    {
+      "id": "en-01",
+      "lang": "en",
+      "cat": "quote",
+      "title": "Quote from site notes",
+      "tag": "Quoting & Proposals",
+      "text": "Role: You are a quote writer for a one-person service business.\nInput: site notes, item list with quantities and prices, and what the client said.\nTask: Draft 5-8 quote line items from my notes and add a one-line reason for each line.\nRules: Use only the prices and facts in my notes. If a price or fact is missing, write [NEEDS INPUT] - never invent numbers, dates, or promises. Keep the tone plain and professional. End with one question that would improve the quote.\nOutput: Table: Item | Spec | Qty | Unit price | Amount | Reason, plus one total line.",
+      "src": "AI Solopreneur Prompt Library · 001"
+    },
+    {
+      "id": "en-02",
+      "lang": "en",
+      "cat": "quote",
+      "title": "Answer 'too expensive'",
+      "tag": "Quoting & Proposals",
+      "text": "Role: You are a quote writer for a one-person service business.\nInput: site notes, item list with quantities and prices, and what the client said.\nTask: Write the reply to a client who says 'that's too expensive'. Do not cut the price; instead offer three ways to adjust the scope.\nRules: Use only the prices and facts in my notes. If a price or fact is missing, write [NEEDS INPUT] - never invent numbers, dates, or promises. Keep the tone plain and professional. End with one question that would improve the quote.\nOutput: Short reply (under 140 words) with 3 scope options.",
+      "src": "AI Solopreneur Prompt Library · 007"
+    },
+    {
+      "id": "en-03",
+      "lang": "en",
+      "cat": "quote",
+      "title": "First outreach message",
+      "tag": "Sales & Outreach",
+      "text": "Role: You are an outreach assistant for a one-person service business.\nInput: the prospect (type, company, what they care about), my strengths, and my pricing.\nTask: Write a first outreach message pointing to the prospect's details; within 3 sentences say what problem I solve for them.\nRules: Write like a busy human, not a brochure. One clear ask per message. No fake familiarity and no invented results.\nOutput: 3-sentence message + 1 follow-up line.",
+      "src": "AI Solopreneur Prompt Library · 041"
+    },
+    {
+      "id": "en-04",
+      "lang": "en",
+      "cat": "quote",
+      "title": "'Not right now'",
+      "tag": "Sales & Outreach",
+      "text": "Role: You are an outreach assistant for a one-person service business.\nInput: the prospect (type, company, what they care about), my strengths, and my pricing.\nTask: Write a reply to 'not right now': keep the relationship warm and give a reason to reach out again in 3 months.\nRules: Write like a busy human, not a brochure. One clear ask per message. No fake familiarity and no invented results.\nOutput: Reply under 60 words.",
+      "src": "AI Solopreneur Prompt Library · 047"
+    },
+    {
+      "id": "en-05",
+      "lang": "en",
+      "cat": "money",
+      "title": "Invoice covering message",
+      "tag": "Invoicing & Payments",
+      "text": "Role: You are a bookkeeper and invoice writer for a one-person business.\nInput: deal records, invoices, payment records, and my payment terms.\nTask: Write a short invoice covering message with invoice number, amount due, due date, and payment details.\nRules: Never change amounts or dates. Use the currency and figures exactly as given. If something does not add up, flag it as [CHECK] instead of fixing it silently.\nOutput: Email/message under 90 words with a subject line.",
+      "src": "AI Solopreneur Prompt Library · 011"
+    },
+    {
+      "id": "en-06",
+      "lang": "en",
+      "cat": "money",
+      "title": "Client asks to pay later",
+      "tag": "Invoicing & Payments",
+      "text": "Role: You are a bookkeeper and invoice writer for a one-person business.\nInput: deal records, invoices, payment records, and my payment terms.\nTask: Write the reply to a client who asks to pay later. Keep the relationship, but ask for a specific new date and confirm it in writing.\nRules: Never change amounts or dates. Use the currency and figures exactly as given. If something does not add up, flag it as [CHECK] instead of fixing it silently.\nOutput: Reply under 100 words ending with a yes/no question.",
+      "src": "AI Solopreneur Prompt Library · 017"
+    },
+    {
+      "id": "en-07",
+      "lang": "en",
+      "cat": "money",
+      "title": "Gentle first reminder",
+      "tag": "Receivables & Follow-ups",
+      "text": "Role: You are an accounts receivable assistant for a one-person service business.\nInput: deal date, total, amount paid, client history, and the last conversation.\nTask: Write a gentle first reminder message for an unpaid balance. Soft tone, but the amount and due date must be clear.\nRules: Keep every message factual and calm. Never threaten and never invent legal claims. State the amount and date exactly as given, and keep each message under 120 words.\nOutput: Message under 80 words.",
+      "src": "AI Solopreneur Prompt Library · 021"
+    },
+    {
+      "id": "en-08",
+      "lang": "en",
+      "cat": "money",
+      "title": "'I'll pay next month'",
+      "tag": "Receivables & Follow-ups",
+      "text": "Role: You are an accounts receivable assistant for a one-person service business.\nInput: deal date, total, amount paid, client history, and the last conversation.\nTask: Write the reply to a client who says 'I'll pay next month'. Ask for a written new date and the amount.\nRules: Keep every message factual and calm. Never threaten and never invent legal claims. State the amount and date exactly as given, and keep each message under 120 words.\nOutput: Reply under 90 words with a fill-in date line.",
+      "src": "AI Solopreneur Prompt Library · 027"
+    },
+    {
+      "id": "en-09",
+      "lang": "en",
+      "cat": "reply",
+      "title": "Reply to a new inquiry",
+      "tag": "Client Communication & CRM",
+      "text": "Role: You are a front-desk assistant for a one-person service business.\nInput: the client's message, my services, prices, and availability.\nTask: Draft a reply to this inquiry: one line of greeting, two lines of answer, one line with the next step.\nRules: Reply in the client's language and tone, in short sentences. Do not promise dates, prices, or scope that are not in my notes - mark them [CONFIRM].\nOutput: Reply of exactly 4 short lines.",
+      "src": "AI Solopreneur Prompt Library · 031"
+    },
+    {
+      "id": "en-10",
+      "lang": "en",
+      "cat": "reply",
+      "title": "'When can you come?'",
+      "tag": "Client Communication & CRM",
+      "text": "Role: You are a front-desk assistant for a one-person service business.\nInput: the client's message, my services, prices, and availability.\nTask: Write a reply to a client who keeps asking 'when can you come?'. Give two possible dates and what is needed to confirm.\nRules: Reply in the client's language and tone, in short sentences. Do not promise dates, prices, or scope that are not in my notes - mark them [CONFIRM].\nOutput: Reply under 70 words with two date slots.",
+      "src": "AI Solopreneur Prompt Library · 037"
+    },
+    {
+      "id": "en-11",
+      "lang": "en",
+      "cat": "reply",
+      "title": "20 pre-purchase questions",
+      "tag": "FAQ & Objection Handling",
+      "text": "Role: You are a sales conversation coach for a one-person service business.\nInput: my offer, price, FAQ, and the objection the customer raised.\nTask: Generate 20 questions a serious buyer would ask before purchasing this offer, sorted by how often they matter.\nRules: Answer honestly using only my facts. Do not pressure or guilt the buyer. Offer a choice instead of an argument.\nOutput: 20 numbered questions, most important first.",
+      "src": "AI Solopreneur Prompt Library · 081"
+    },
+    {
+      "id": "en-12",
+      "lang": "en",
+      "cat": "reply",
+      "title": "Phone objection script",
+      "tag": "FAQ & Objection Handling",
+      "text": "Role: You are a sales conversation coach for a one-person service business.\nInput: my offer, price, FAQ, and the objection the customer raised.\nTask: Write a short phone/call objection script with 3 likely objections, a question to ask first, and a response for each.\nRules: Answer honestly using only my facts. Do not pressure or guilt the buyer. Offer a choice instead of an argument.\nOutput: Table: Objection | Question to ask | Response.",
+      "src": "AI Solopreneur Prompt Library · 087"
+    },
+    {
+      "id": "en-13",
+      "lang": "en",
+      "cat": "ops",
+      "title": "Weekly operating checklist",
+      "tag": "Operations, SOPs & Checklists",
+      "text": "Role: You are an operations consultant for a one-person business.\nInput: my task list, tools, hours, and the process notes I paste.\nTask: Build a weekly operating checklist for a one-person business, grouped by day.\nRules: Be concrete: every step starts with a verb, names who does it, and how long it takes. Do not add tools I did not mention.\nOutput: Mon-Sun checklist with time estimates.",
+      "src": "AI Solopreneur Prompt Library · 091"
+    },
+    {
+      "id": "en-14",
+      "lang": "en",
+      "cat": "ops",
+      "title": "Call notes to action items",
+      "tag": "Operations, SOPs & Checklists",
+      "text": "Role: You are an operations consultant for a one-person business.\nInput: my task list, tools, hours, and the process notes I paste.\nTask: Turn my call notes into an action-items table: Task | Owner | Due | Status.\nRules: Be concrete: every step starts with a verb, names who does it, and how long it takes. Do not add tools I did not mention.\nOutput: One table; list missing due dates as [NEEDS DATE].",
+      "src": "AI Solopreneur Prompt Library · 095"
+    },
+    {
+      "id": "en-15",
+      "lang": "en",
+      "cat": "docs",
+      "title": "5-line client project update",
+      "tag": "Operations, SOPs & Checklists",
+      "text": "Role: You are an operations consultant for a one-person business.\nInput: my task list, tools, hours, and the process notes I paste.\nTask: Write a project status update in 5 lines for a client: done, in progress, next, risks, needs from you.\nRules: Be concrete: every step starts with a verb, names who does it, and how long it takes. Do not add tools I did not mention.\nOutput: Exactly 5 lines.",
+      "src": "AI Solopreneur Prompt Library · 097"
+    },
+    {
+      "id": "en-16",
+      "lang": "en",
+      "cat": "copy",
+      "title": "Outcome-first headlines",
+      "tag": "Product Page Copywriting",
+      "text": "Role: You are a senior direct-response copywriter for e-commerce product pages.\nInput: product name, main benefit, target customer, numbers/specs, and differentiators.\nTask: Write 10 first-screen headlines from the outcome point of view. Max 12 words each, one per line.\nRules: Use only the facts and numbers I give you. Never use 'best', 'perfect', '#1', or fake reviews. Write at a grade 7 reading level; prefer concrete images over adjectives.\nOutput: 10 numbered headlines.",
+      "src": "AI Solopreneur Prompt Library · 051"
+    },
+    {
+      "id": "en-17",
+      "lang": "en",
+      "cat": "copy",
+      "title": "FAQ from pre-purchase questions",
+      "tag": "Product Page Copywriting",
+      "text": "Role: You are a senior direct-response copywriter for e-commerce product pages.\nInput: product name, main benefit, target customer, numbers/specs, and differentiators.\nTask: From these pre-purchase questions, write 8 FAQ answers in 2-3 sentences each.\nRules: Use only the facts and numbers I give you. Never use 'best', 'perfect', '#1', or fake reviews. Write at a grade 7 reading level; prefer concrete images over adjectives.\nOutput: 8 Q&A pairs.",
+      "src": "AI Solopreneur Prompt Library · 057"
+    },
+    {
+      "id": "en-18",
+      "lang": "en",
+      "cat": "copy",
+      "title": "20 hooks from customer words",
+      "tag": "Headlines & Hooks",
+      "text": "Role: You are a short-form copywriter who writes scroll-stopping first lines.\nInput: product or topic, audience, one real fact or customer quote, and the platform.\nTask: Write 20 hooks built from the exact customer language I paste.\nRules: Every hook must be true from the facts I gave. No clickbait the content cannot pay off. Max 12 words unless I say otherwise.\nOutput: 20 numbered hooks, one line each.",
+      "src": "AI Solopreneur Prompt Library · 061"
+    },
+    {
+      "id": "en-19",
+      "lang": "en",
+      "cat": "copy",
+      "title": "First 3 seconds for short video",
+      "tag": "Headlines & Hooks",
+      "text": "Role: You are a short-form copywriter who writes scroll-stopping first lines.\nInput: product or topic, audience, one real fact or customer quote, and the platform.\nTask: Write 5 first-3-second script lines for a short vertical video, each with the on-screen text and the spoken line.\nRules: Every hook must be true from the facts I gave. No clickbait the content cannot pay off. Max 12 words unless I say otherwise.\nOutput: 5 rows: Visual | On-screen text (<=6 words) | Spoken line.",
+      "src": "AI Solopreneur Prompt Library · 067"
+    },
+    {
+      "id": "en-20",
+      "lang": "en",
+      "cat": "copy",
+      "title": "Reply to a 5-star review",
+      "tag": "Reviews & Testimonials",
+      "text": "Role: You are a reputation manager for a one-person service business.\nInput: the reviews and messages I paste, the actual job details, and my business name.\nTask: Write a warm reply to this 5-star review that names the specific thing the client praised.\nRules: Never write a review that pretends to be a customer, and never invent a testimonial. When quoting, use the exact words I gave.\nOutput: Reply under 60 words.",
+      "src": "AI Solopreneur Prompt Library · 071"
+    }
+  ],
+  "links": {
+    "free_kit_kr": "https://3948226864941.gumroad.com/l/ai-starter-kit-free-kr",
+    "free_kit_global": "https://3948226864941.gumroad.com/l/gentle-brain-free",
+    "free_kit_itch": "https://harupress.itch.io/gentle-brain-free",
+    "kit_standard_gumroad": "https://3948226864941.gumroad.com/l/ai-solopreneur-kit",
+    "kit_complete_gumroad": "https://3948226864941.gumroad.com/l/ai-solopreneur-kit-complete",
+    "kit_standard_kofi": "https://ko-fi.com/s/961f4f1b77",
+    "kit_complete_kofi": "https://ko-fi.com/s/e32a90c6d7",
+    "gentle_basic_gumroad": "https://3948226864941.gumroad.com/l/gentle-brain",
+    "gentle_complete_gumroad": "https://3948226864941.gumroad.com/l/gentle-brain-complete",
+    "gentle_basic_itch": "https://harupress.itch.io/gentle-brain",
+    "gentle_complete_itch": "https://harupress.itch.io/gentle-brain-complete",
+    "kofi_shop": "https://ko-fi.com/harupress",
+    "email": "01091433368z@gmail.com",
+    "kmong_profile": null,
+    "coupang_partners": null
+  },
+  "offers": [
+    {
+      "id": "free",
+      "kicker": "먼저 공짜로",
+      "badge": "$0",
+      "title": "AI 실전 맛보기 키트",
+      "desc": "7쪽 PDF — 프롬프트 12개 + 바로 쓰는 서식 3종. 이메일만 있으면 받습니다.",
+      "featured": true,
+      "links": [
+        {
+          "label": "한국어판 받기",
+          "href": "free_kit_kr",
+          "primary": true
+        },
+        {
+          "label": "English sample",
+          "href": "free_kit_global",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "id": "intl",
+      "kicker": "해외 · 고단가",
+      "badge": "$29 / $49",
+      "title": "AI Solopreneur Kit",
+      "desc": "영문 100 프롬프트 + 워크북 + 스프레드시트. Standard $29 / Complete $49.",
+      "featured": false,
+      "links": [
+        {
+          "label": "Gumroad $29",
+          "href": "kit_standard_gumroad",
+          "primary": true
+        },
+        {
+          "label": "Gumroad $49",
+          "href": "kit_complete_gumroad",
+          "primary": false
+        },
+        {
+          "label": "Ko-fi $29",
+          "href": "kit_standard_kofi",
+          "primary": false
+        },
+        {
+          "label": "Ko-fi $49",
+          "href": "kit_complete_kofi",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "id": "gentle",
+      "kicker": "영문 · 인쇄용",
+      "badge": "$7.99 / $19.99",
+      "title": "The Gentle Brain",
+      "desc": "30 Printable Activity & Planner Pages $7.99 · Complete Collection 115 pages $19.99.",
+      "featured": false,
+      "links": [
+        {
+          "label": "Gumroad $7.99",
+          "href": "gentle_basic_gumroad",
+          "primary": true
+        },
+        {
+          "label": "Gumroad $19.99",
+          "href": "gentle_complete_gumroad",
+          "primary": false
+        },
+        {
+          "label": "itch.io $7.99",
+          "href": "gentle_basic_itch",
+          "primary": false
+        },
+        {
+          "label": "itch.io $19.99",
+          "href": "gentle_complete_itch",
+          "primary": false
+        }
+      ]
+    }
+  ],
+  "kmong": [
+    {
+      "no": "#927662",
+      "title": "AI 콘텐츠 공장 — 하루 30분 30일치 콘텐츠",
+      "price": "29,000원",
+      "url": null
+    },
+    {
+      "no": "#928836",
+      "title": "AI 사무실 — 하루 2시간 줄이는 1인 사업 자동화",
+      "price": "29,000원",
+      "url": null
+    },
+    {
+      "no": "#930225",
+      "title": "1인 사업 운영 자동화 — 견적·정산·응대 구글시트",
+      "price": "49,000원~",
+      "url": null
+    },
+    {
+      "no": "#930507",
+      "title": "팔리는 상세페이지 카피 — AI 시트 프롬프트 100",
+      "price": "39,000원~",
+      "url": null
+    },
+    {
+      "no": "#931224",
+      "title": "업무 자동화 세팅 — 반복 업무 2일 만에 자동화",
+      "price": "문의",
+      "url": null
+    }
+  ]
+}
