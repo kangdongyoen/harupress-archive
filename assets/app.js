@@ -1,9 +1,9 @@
-/* HARU PRESS archive — app.js
+/* HARU PRESS archive · app.js
    데이터는 data.json 한 곳. 링크·크몽 URL·쿠팡 링크는 그 파일에서만 바꾼다. */
 (function () {
   "use strict";
 
-  var SAVE_KEY = "harupress.saved.v2";  /* v2: 2026-12-17 프롬프트 전면 교체 — 예전 저장 id가 다른 카드에 붙지 않게 키를 올렸다 */
+  var SAVE_KEY = "harupress.saved.v2";  /* v2: 2026-12-17 프롬프트 전면 교체. 예전 저장 id가 다른 카드에 붙지 않게 키를 올렸다 */
   var DATA = null;
   var state = { q: "", cat: "all", lang: "all", view: "all" };
   var saved = new Set(readSaved());
@@ -28,7 +28,7 @@
     footStamp: document.getElementById("footStamp")
   };
 
-  /* ── storage (실패해도 앱이 죽지 않게) ─────────────── */
+  /* storage (실패해도 앱이 죽지 않게) */
   function readSaved() {
     try {
       var raw = localStorage.getItem(SAVE_KEY);
@@ -40,7 +40,7 @@
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(Array.from(saved))); } catch (e) {}
   }
 
-  /* ── helpers ───────────────────────────────────────── */
+  /* helpers */
   function norm(s) {
     return String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
   }
@@ -61,7 +61,7 @@
     toast._t = setTimeout(function () { el.toast.classList.remove("is-on"); }, 2600);
   }
 
-  /* ── search / filter ───────────────────────────────── */
+  /* search / filter */
   function matches(p) {
     if (state.cat !== "all" && p.cat !== state.cat) return false;
     if (state.lang !== "all" && p.lang !== state.lang) return false;
@@ -85,7 +85,7 @@
     return out;
   }
 
-  /* ── chips ─────────────────────────────────────────── */
+  /* chips */
   function renderChips() {
     var base = DATA.prompts.filter(function (p) {
       return (state.lang === "all" || p.lang === state.lang) && hitsQuery(p);
@@ -119,7 +119,7 @@
       " <b>" + n + "</b></button>";
   }
 
-  /* ── cards ─────────────────────────────────────────── */
+  /* cards */
   function promoHtml() {
     return '' +
       '<div class="feed-promo">' +
@@ -203,7 +203,7 @@
     }
   }
 
-  /* ── actions ───────────────────────────────────────── */
+  /* actions */
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text).then(function () { return true; })
@@ -288,7 +288,7 @@
         copyBtn.disabled = false;
         document.documentElement.dataset.lastCopy = ok ? pid : "";
         if (ok) {
-          toast("복사했습니다 · <b>" + p.text.length + "자</b> — ChatGPT·Claude·Gemini에 붙여넣으세요");
+          toast("복사했습니다 · <b>" + p.text.length + "자</b>. ChatGPT·Claude·Gemini에 붙여넣으세요");
           copyBtn.textContent = "복사됨";
           setTimeout(function () { copyBtn.textContent = "복사"; }, 1800);
         } else {
@@ -331,7 +331,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  /* ── offers / inquiry / kmong / coupang ────────────── */
+  /* offers / inquiry / kmong / coupang */
   function renderOffers() {
     el.offers.innerHTML = (DATA.offers || []).map(function (o) {
       var links = (o.links || []).map(function (l) {
@@ -382,7 +382,7 @@
       }).join("") + "</div>";
   }
 
-  /* ── boot ──────────────────────────────────────────── */
+  /* boot */
   function skeleton() {
     el.grid.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>' +
       '<div class="skeleton"></div>';
