@@ -145,8 +145,7 @@ main{padding-bottom:8px}
   border-bottom:1px solid var(--line-2);
 }
 .chip-row{
-  display:flex;gap:7px;overflow-x:auto;padding-bottom:9px;
-  scrollbar-width:none;-ms-overflow-style:none;
+  display:flex;flex-wrap:wrap;gap:7px;padding-bottom:9px;
 }
 .chip-row::-webkit-scrollbar{display:none}
 .chip{
