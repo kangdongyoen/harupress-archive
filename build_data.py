@@ -15,6 +15,7 @@
 """
 import json
 import os
+import re
 import textwrap
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -698,6 +699,30 @@ Output: ①anomaly counts ②cleaning rules ③cleaned table ④answer with evid
 ]
 
 PROMPTS = FORMULA + BUILD + TOOLS + CONTENT + RESEARCH
+
+# ── 공통 안전장치 ────────────────────────────────
+# 모든 프롬프트에 "내가 준 자료 밖의 사실은 만들지 말 것"을 한 줄로 보장한다.
+# 이미 같은 취지의 규칙이 있는 카드는 건드리지 않는다.
+GUARD_KO = "※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다."
+GUARD_EN = "※ Never invent numbers, facts or examples I did not give — mark gaps [verify]."
+GUARD_RE = re.compile(
+    r"(만들지 마|만들지 말고|없는 숫자·사실|없는 수치|내가 준 것만|추측하?지"
+    r"|\[모름\]|\[확인 필요\]|\[문서에 없음\]|\[조사 필요\]|\[추정\]"
+    r"|Never invent|No invented|no new facts|not in the|no made-up|No fake"
+    r"|never silently|Don't invent|Never add facts|no \"best\")"
+)
+
+
+def _with_guard(p):
+    if GUARD_RE.search(p["text"]):
+        return p
+    marker = "[출력]" if p["lang"] == "ko" else "Output:"
+    guard = GUARD_KO if p["lang"] == "ko" else GUARD_EN
+    text = p["text"].replace(marker, guard + "\n" + marker, 1)
+    return dict(p, text=text)
+
+
+PROMPTS = [_with_guard(p) for p in PROMPTS]
 
 LINKS = {
     "free_kit_kr": "https://3948226864941.gumroad.com/l/ai-starter-kit-free-kr",
