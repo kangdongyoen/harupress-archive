@@ -123,8 +123,8 @@
   function promoHtml() {
     return '' +
       '<div class="feed-promo">' +
-        '<div><h3>여기 50개는 맛보기입니다</h3>' +
-        '<p>같은 방식으로 만든 전체 프롬프트 220개(한국어 120 · 영문 100)와 서식·시트가 키트에 들어 있습니다.</p></div>' +
+        '<div><h3>마음에 든 게 있으면 키트로</h3>' +
+        '<p>이 아카이브는 계속 늘립니다. 유료 키트에는 프롬프트 220개(한국어 120 · 영문 100)와 서식·시트가 들어 있습니다.</p></div>' +
         '<div class="promo-actions">' +
           '<a class="btn btn-brass" href="' + (link("free_kit_kr") || "#offers") + '" target="_blank" rel="noopener">무료 7쪽 PDF 받기</a>' +
           '<a class="btn btn-outline" href="#offers">키트 전체 보기</a>' +
@@ -199,7 +199,7 @@
       emptySub.innerHTML = "카드의 <strong>저장</strong>을 누르면 이 브라우저에 남습니다. 로그인 없이, 다음에 열어도 그대로.";
     } else {
       emptyTitle.textContent = "조건에 맞는 프롬프트가 없습니다.";
-      emptySub.innerHTML = "검색어를 줄이거나 필터를 초기화해 보세요. 예: <strong>미수금</strong>, <strong>견적</strong>, <strong>invoice</strong>.";
+      emptySub.innerHTML = "검색어를 줄이거나 필터를 초기화해 보세요. 예: <strong>후킹</strong>, <strong>웹앱</strong>, <strong>요약</strong>.";
     }
   }
 
@@ -353,7 +353,7 @@
     var kmongProfile = link("kmong_profile");
     var acts = "";
     if (mail) acts += '<a class="btn btn-navy" href="mailto:' + esc(mail) + '?subject=' +
-      encodeURIComponent("1인 사업 AI 자동화 상담 문의") + '">이메일로 문의</a>';
+      encodeURIComponent("AI 프롬프트·세팅 상담 문의") + '">이메일로 문의</a>';
     if (kmongProfile) acts += '<a class="btn btn-light" href="' + esc(kmongProfile) + '" target="_blank" rel="noopener">크몽 프로필</a>';
     el.inquiry.innerHTML = acts;
   }

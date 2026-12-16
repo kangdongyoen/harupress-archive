@@ -1,10 +1,28 @@
-# HARU PRESS — 무료 AI 프롬프트 아카이브
+# HARU PRESS — AI 프롬프트 & 무료 도구 아카이브
 
-1인 사업자가 현장에서 바로 쓰는 AI 프롬프트 **50종**(한국어 30 · English 20)을
-로그인 없이 검색·복사·저장하는 정적 사이트. 빌드 도구 없음, `data.json` 하나로 운영.
+복사해서 바로 쓰는 AI 프롬프트·도구 **50종**(한국어 30 · English 20)과 실존 오픈소스
+AI 툴 활용법을 로그인 없이 검색·복사·저장하는 정적 사이트. 빌드 도구 없음, `data.json` 하나로 운영.
 
 - **라이브**: https://kangdongyoen.github.io/harupress-archive/
 - **리포**: https://github.com/kangdongyoen/harupress-archive (public)
+
+## 범위 (2026-12-17 전면 개편)
+
+이 사이트는 **순수 AI 실전 콘텐츠 전용**이다. 특정 업종·사업과 엮지 않고,
+누구나 오늘 써볼 수 있는 프롬프트와 도구만 다룬다. 새 카드를 추가할 때도 같은 기준을 지킨다.
+(`build_data.py`가 금지어 0건을 자동 검사한다.)
+
+| 카테고리 | id | 내용 |
+|---|---|---|
+| 프롬프트 공식 | `formula` | 역할·제약·예시·역질문·비판적 검토 등 프롬프트 잘 쓰는 기술 10종 |
+| 도구·웹앱 제작 | `build` | 코딩 없이 1페이지 웹앱·계산기·스크립트·대시보드 만들기 10종 |
+| GitHub·무료툴 | `tools` | 실존 오픈소스/무료 AI 도구의 세팅·연동·실행 프롬프트 10종 |
+| 글쓰기·콘텐츠 | `content` | 쇼츠·릴스 후킹, 스레드 타래, 블로그·뉴스레터 구조 10종 |
+| 업무·리서치 | `research` | 긴 문서 요약, 회의록 액션, 비교표, 데이터 정리 10종 |
+
+각 프롬프트는 `[역할] / [입력] / [규칙] / [출력]`(영문은 `Role / Input / Rules / Output`)
+네 블록으로 되어 있고, 마지막 줄의 `──↓ … 붙여넣고 전송 ↓──` 아래에 자기 자료를 넣어 쓰도록 만들었다.
+카드 하단 `card-src`에는 작성 표기(`HARU PRESS · …`) 또는 **도구의 실제 GitHub 저장소 경로**가 남는다.
 
 ## 파일
 
@@ -14,19 +32,49 @@
 | `assets/style.css` | 모바일 퍼스트 디자인. 딥네이비 `#0D1B2A` · 크림 `#FAFAF7` · 브라스 `#C49A2C` |
 | `assets/app.js` | 검색 · 카테고리/언어 필터 · 1클릭 복사 · localStorage 저장함 · 오퍼 렌더 |
 | `data.json` | **프롬프트 50 + 모든 링크**. 운영은 이 파일만 고친다 |
-| `build_data.py` | `data.json` 최초 생성기(검증된 기존 키트 CSV에서 선별) |
-| `evidence/` | 라이브 QA 스크린샷·검증 로그 |
+| `build_data.py` | 콘텐츠 원본 + `data.json` 생성기 + 검증 |
+| `evidence/` | 라이브 QA 스크린샷·검증 로그 (`v1-20261217/`는 개편 전 판) |
 | `qa/` | 모바일 390px 뷰포트 검증용 하네스 |
 
-## 출처 (검증된 기존 산출물에서 선별)
+## 콘텐츠 수정
 
-- 한국어 30종 — `work/ai-publishing/pilot-03/kit/프롬프트팩/HARUPRESS_프롬프트120.csv`
-  (크몽 《1인 사업 운영 자동화》 #930225 프롬프트 120 중 30)
-- 영문 20종 — `work/ai-publishing/global-ai-kit-01/kit/prompts/AI_Solopreneur_Prompt_Library_100.csv`
-  (AI Solopreneur Kit 100 프롬프트 중 20)
+```bash
+cd work/ai-publishing/archive-site
+# build_data.py 안의 FORMULA / BUILD / TOOLS / CONTENT / RESEARCH 를 고치고
+python3 build_data.py     # data.json 생성 + 검증
+```
 
-원문 프롬프트 문구는 손대지 않고 그대로 옮겼고, 카드 제목만 한국어로 새로 붙였다.
-각 카드 하단 `card-src`에 원본 번호가 남는다.
+`build_data.py`가 실행 시 검사하는 것:
+
+- 카테고리 5개 × 정확히 10개 = 50개, 한국어 30 · English 20
+- 금지어 0건 — 업종특정 단어 목록은 `build_data.py`의 `FORBIDDEN` 참조
+- 모든 프롬프트에 4블록 마커 존재, id·제목 중복 없음, id 순서
+
+검사에 걸리면 `data.json`을 쓰지 않고 종료한다.
+
+## 도구 설명의 원칙
+
+`tools` 카테고리에 나오는 도구는 **실존하는 공개 저장소**만 쓴다. 현재 등장하는 저장소:
+
+| 도구 | 저장소 |
+|---|---|
+| Whisper / faster-whisper | `github.com/openai/whisper` · `github.com/SYSTRAN/faster-whisper` |
+| MarkItDown | `github.com/microsoft/markitdown` |
+| Ollama / Open WebUI | `github.com/ollama/ollama` · `github.com/open-webui/open-webui` |
+| n8n | `github.com/n8n-io/n8n` |
+| Crawl4AI / Firecrawl | `github.com/unclecode/crawl4ai` · `github.com/firecrawl/firecrawl` |
+| screenshot-to-code | `github.com/abi/screenshot-to-code` |
+| ComfyUI | `github.com/Comfy-Org/ComfyUI` |
+| Dify | `github.com/langgenius/dify` |
+| Piper / Kokoro | `github.com/OHF-Voice/piper1-gpl` · `github.com/hexgrad/kokoro` |
+| browser-use | `github.com/browser-use/browser-use` |
+
+- 없는 기능·없는 요금·없는 수치는 쓰지 않는다. 기능이 바뀌기 쉬운 것은 카드 안에서
+  "각 저장소 README에서 확인" 이라고 안내한다.
+- 2026-12-17 팩트체크에서 뺀 것: Gemini CLI는 2026-06-18부로 무료 개인 요금제가
+  Antigravity CLI로 옮겨 가(저장소 안내문) "무료 터미널 에이전트" 카드로 쓸 수 없었다.
+  Piper는 `rhasspy/piper`가 아닌 `OHF-Voice/piper1-gpl`이 현재 저장소다.
+- 설치·라이선스는 저장소마다 다르므로 사이트 푸터에도 "설치 전 최신 문서·라이선스 확인"을 적어 둔다.
 
 ## 링크 바꾸는 법 (한 줄 스위치)
 
@@ -43,9 +91,9 @@
 
 ```json
 "coupang": {
-  "title": "현장 장비 추천",
+  "title": "AI 공부에 쓸 만한 것",
   "note": "쿠팡 파트너스 활동의 일환으로 수수료를 받을 수 있습니다.",
-  "items": [{ "name": "타사직 12V 임팩", "price": "89,000원", "url": "https://link.coupang.com/a/..." }]
+  "items": [{ "name": "...", "price": "19,000원", "url": "https://link.coupang.com/a/..." }]
 }
 ```
 
