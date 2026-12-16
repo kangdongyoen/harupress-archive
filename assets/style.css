@@ -175,6 +175,9 @@ main{padding-bottom:8px}
   font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:4px;
 }
 
+/* anchor targets clear the sticky header */
+#main,#offers{scroll-margin-top:72px}
+
 /* ── cards ────────────────────────────────────────────── */
 .grid{display:grid;grid-template-columns:1fr;gap:12px;padding:9px 0 30px}
 @media(min-width:720px){
