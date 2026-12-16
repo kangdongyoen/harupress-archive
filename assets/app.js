@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  var SAVE_KEY = "harupress.saved.v1";
+  var SAVE_KEY = "harupress.saved.v2";  /* v2: 2026-12-17 프롬프트 전면 교체 — 예전 저장 id가 다른 카드에 붙지 않게 키를 올렸다 */
   var DATA = null;
   var state = { q: "", cat: "all", lang: "all", view: "all" };
   var saved = new Set(readSaved());

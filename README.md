@@ -118,5 +118,5 @@ git add -A && git commit -m "..." && git push
 
 ## 프라이버시
 
-- 로그인·추적·외부 스크립트 없음. 저장함은 브라우저 `localStorage`(`harupress.saved.v1`)에만 남는다.
+- 로그인·추적·외부 스크립트 없음. 저장함은 브라우저 `localStorage`(`harupress.saved.v2`)에만 남는다.
 - 외부로 나가는 요청은 사용자가 누른 링크(Gumroad·Ko-fi·itch.io·메일)뿐이다.
