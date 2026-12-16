@@ -16,6 +16,13 @@
   <p class="cap"><b>390 × 844 CSS px</b> iframe — 실제 기기 에뮬레이션이 아니라, 같은 브라우저에서 모바일 폭의 레이아웃을 보는 하네스입니다.
   iframe 폭이 390px이므로 사이트의 모바일 미디어쿼리(720px 미만)가 그대로 적용됩니다.</p>
   <div class="frame-wrap"><iframe id="m" src="../index.html" title="HARU PRESS 모바일 뷰"></iframe></div>
+  <script>
+    // ?to=offers 처럼 해시를 넘기면 iframe이 그 위치에서 열린다(모바일 하단 섹션 확인용)
+    (function () {
+      var to = new URLSearchParams(location.search).get("to");
+      if (to) document.getElementById("m").src = "../index.html#" + to;
+    })();
+  </script>
   <p class="ruler">src = ../index.html · viewport 390×844 · device pixel ratio는 브라우저 기본값</p>
 </body>
 </html>
