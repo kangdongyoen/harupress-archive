@@ -84,8 +84,8 @@ h1,h2,h3,p{margin:0}
   padding:34px 0 30px;
 }
 .hero::before{
-  content:"";position:absolute;inset:-40% -20% auto auto;width:60%;aspect-ratio:1;
-  background:radial-gradient(circle at 60% 40%,rgba(196,154,44,.22),transparent 62%);
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(72% 130% at 88% 6%,rgba(196,154,44,.17),transparent 64%);
   pointer-events:none;
 }
 .hero-inner{position:relative}
