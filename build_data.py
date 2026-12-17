@@ -739,6 +739,10 @@ LINKS = {
     "gentle_complete_itch": "https://harupress.itch.io/gentle-brain-complete",
     "kids_workbook_gumroad": "https://3948226864941.gumroad.com/l/kids-early-math-workbook",
     "kids_workbook_itch": "https://harupress.itch.io/kids-early-math-workbook",
+    "solo_book_gumroad": "https://3948226864941.gumroad.com/l/solo-operating-system",
+    "solo_book_itch": "https://harupress.itch.io/solo-operating-system",
+    "wall_art_gumroad": "https://3948226864941.gumroad.com/l/minimalist-wall-art-bundle",
+    "wall_art_itch": "https://harupress.itch.io/minimalist-wall-art-bundle",
     "kofi_shop": "https://ko-fi.com/harupress",
     "email": "01091433368z@gmail.com",
     "kmong_profile": None,      # 공개 프로필 URL이 나오면 이 한 줄만
@@ -796,6 +800,30 @@ OFFERS = [
         "links": [
             {"label": "Gumroad $9.99", "href": "kids_workbook_gumroad", "primary": True},
             {"label": "itch.io $9.99", "href": "kids_workbook_itch", "primary": False},
+        ],
+    },
+    {
+        "id": "solo_book",
+        "kicker": "영문 · 전자책",
+        "badge": "$14.99",
+        "title": "The Solo Operating System",
+        "desc": "30-Day Field Manual for One-Person Builders · 48 pages · 4 systems, 30-day protocol, 5 worksheets.",
+        "featured": False,
+        "links": [
+            {"label": "Gumroad $14.99", "href": "solo_book_gumroad", "primary": True},
+            {"label": "itch.io $14.99", "href": "solo_book_itch", "primary": False},
+        ],
+    },
+    {
+        "id": "wall_art",
+        "kicker": "영문 · 인쇄용",
+        "badge": "$12.99",
+        "title": "Minimalist Printable Wall Art Bundle",
+        "desc": "6 designs · 5 sizes · 300 DPI PNG + vector PDF · 60 print files.",
+        "featured": False,
+        "links": [
+            {"label": "Gumroad $12.99", "href": "wall_art_gumroad", "primary": True},
+            {"label": "itch.io $12.99", "href": "wall_art_itch", "primary": False},
         ],
     },
 ]
