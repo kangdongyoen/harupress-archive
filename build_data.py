@@ -737,6 +737,8 @@ LINKS = {
     "gentle_complete_gumroad": "https://3948226864941.gumroad.com/l/gentle-brain-complete",
     "gentle_basic_itch": "https://harupress.itch.io/gentle-brain",
     "gentle_complete_itch": "https://harupress.itch.io/gentle-brain-complete",
+    "kids_workbook_gumroad": "https://3948226864941.gumroad.com/l/kids-early-math-workbook",
+    "kids_workbook_itch": "https://harupress.itch.io/kids-early-math-workbook",
     "kofi_shop": "https://ko-fi.com/harupress",
     "email": "01091433368z@gmail.com",
     "kmong_profile": None,      # 공개 프로필 URL이 나오면 이 한 줄만
@@ -782,6 +784,18 @@ OFFERS = [
             {"label": "Gumroad $19.99", "href": "gentle_complete_gumroad", "primary": False},
             {"label": "itch.io $7.99", "href": "gentle_basic_itch", "primary": False},
             {"label": "itch.io $19.99", "href": "gentle_complete_itch", "primary": False},
+        ],
+    },
+    {
+        "id": "kids",
+        "kicker": "영문 · 유아·초등",
+        "badge": "$9.99",
+        "title": "Kids Early Math, Tracing & Coloring Workbook",
+        "desc": "52 Printable Pages · Ages 4-8 · US Letter + A4 · 정답지·수료증 포함.",
+        "featured": False,
+        "links": [
+            {"label": "Gumroad $9.99", "href": "kids_workbook_gumroad", "primary": True},
+            {"label": "itch.io $9.99", "href": "kids_workbook_itch", "primary": False},
         ],
     },
 ]
