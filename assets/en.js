@@ -322,9 +322,9 @@
       desc: "Create a 60s split-screen AI wedding opener and 3-5 min reception film with soft blending, parent tribute, Save the Date & 1-click web workbook.",
       featured: false,
       images: [
-        { src: "assets/offers/wedding.jpg", alt: "AI Wedding Video 4-in-1 DIY Kit cover" },
-        { src: "assets/offers/wedding-1.jpg", alt: "Split-screen soft blending timeline preview" },
-        { src: "assets/offers/wedding-2.jpg", alt: "Magazine PDF and web workbook preview" }
+        { src: "assets/offers/wedding.jpg?v=20261218v3", alt: "AI Wedding Video 4-in-1 DIY Kit v3.0 cover" },
+        { src: "assets/offers/wedding-1.jpg?v=20261218v3", alt: "v3.0 six-cut growth timeline preview" },
+        { src: "assets/offers/wedding-2.jpg?v=20261218v3", alt: "v3.0 first meeting still" }
       ],
       links: [
         { label: "Gumroad $34.99", href: "wedding_allinone_gumroad", primary: true },

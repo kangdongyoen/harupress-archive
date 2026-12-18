@@ -798,16 +798,16 @@
       "featured": false,
       "images": [
         {
-          "src": "assets/offers/wedding.jpg",
-          "alt": "AI Wedding Video 4-in-1 DIY Kit 표지"
+          "src": "assets/offers/wedding.jpg?v=20261218v3",
+          "alt": "AI Wedding Video 4-in-1 DIY Kit v3.0 표지"
         },
         {
-          "src": "assets/offers/wedding-1.jpg",
-          "alt": "성장 타임라인 소프트 블렌딩 미리보기"
+          "src": "assets/offers/wedding-1.jpg?v=20261218v3",
+          "alt": "v3.0 성장 타임라인 6컷 미리보기"
         },
         {
-          "src": "assets/offers/wedding-2.jpg",
-          "alt": "매거진 PDF 및 웹 워크북 미리보기"
+          "src": "assets/offers/wedding-2.jpg?v=20261218v3",
+          "alt": "v3.0 첫 만남 장면 스틸컷"
         }
       ],
       "links": [
