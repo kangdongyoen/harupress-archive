@@ -733,6 +733,8 @@ LINKS = {
     "kit_complete_gumroad": "https://3948226864941.gumroad.com/l/ai-solopreneur-kit-complete",
     "kit_standard_kofi": "https://ko-fi.com/s/961f4f1b77",
     "kit_complete_kofi": "https://ko-fi.com/s/e32a90c6d7",
+    "kit_standard_itch": "https://harupress.itch.io/ai-solo-business-os",
+    "kit_complete_itch": "https://harupress.itch.io/ai-solo-business-os-complete",
     "gentle_basic_gumroad": "https://3948226864941.gumroad.com/l/gentle-brain",
     "gentle_complete_gumroad": "https://3948226864941.gumroad.com/l/gentle-brain-complete",
     "gentle_basic_itch": "https://harupress.itch.io/gentle-brain",
@@ -773,8 +775,8 @@ OFFERS = [
         "id": "intl",
         "kicker": "해외 · 고단가",
         "badge": "$29 / $49",
-        "title": "AI Solopreneur Kit",
-        "desc": "영문 100 프롬프트 + 워크북 + 스프레드시트. Standard $29 / Complete $49.",
+        "title": "AI Solo Business OS",
+        "desc": "Run quotes, invoices, overdue reminders and client follow-ups from one Google Sheet (Apps Script included). Standard $29 / Complete $49.",
         "featured": False,
         "images": [
             {"src": "assets/offers/intl.jpg", "alt": "AI Solopreneur Automation Kit 표지"},
@@ -786,6 +788,8 @@ OFFERS = [
             {"label": "Gumroad $49", "href": "kit_complete_gumroad", "primary": False},
             {"label": "Ko-fi $29", "href": "kit_standard_kofi", "primary": False},
             {"label": "Ko-fi $49", "href": "kit_complete_kofi", "primary": False},
+            {"label": "itch.io $29", "href": "kit_standard_itch", "primary": False},
+            {"label": "itch.io $49", "href": "kit_complete_itch", "primary": False},
         ],
     },
     {

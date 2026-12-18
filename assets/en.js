@@ -309,7 +309,9 @@
         { label: "Gumroad $29", href: "kit_standard_gumroad", primary: true },
         { label: "Gumroad $49", href: "kit_complete_gumroad", primary: false },
         { label: "Ko-fi $29", href: "kit_standard_kofi", primary: false },
-        { label: "Ko-fi $49", href: "kit_complete_kofi", primary: false }
+        { label: "Ko-fi $49", href: "kit_complete_kofi", primary: false },
+        { label: "itch.io $29", href: "kit_standard_itch", primary: false },
+        { label: "itch.io $49", href: "kit_complete_itch", primary: false }
       ]
     },
     {
