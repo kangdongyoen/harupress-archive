@@ -393,3 +393,13 @@ main{padding-bottom:8px}
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
   html{scroll-behavior:auto}
 }
+
+/* English landing: free Claude Skill band */
+.skill-band{background:var(--cream);border-top:1px solid var(--line);padding:34px 0 30px}
+.skill-inner{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:space-between}
+.skill-copy{flex:1 1 320px;min-width:0}
+.skill-copy h2{font-size:clamp(20px,5vw,26px);letter-spacing:-.02em;margin-bottom:8px}
+.skill-copy p{font-size:13px;color:var(--muted);max-width:40em;line-height:1.65}
+.skill-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.skill-code{flex:1 1 300px;margin:0;background:var(--navy);color:#F7F5EE;border-radius:var(--r);padding:16px 18px;font-family:var(--mono);font-size:11.5px;line-height:1.65;overflow:auto;border:1px solid rgba(196,154,44,.3)}
+.skill-code code{font-family:inherit;white-space:pre}

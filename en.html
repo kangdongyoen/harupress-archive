@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HARU PRESS · 20 AI prompts &amp; a free Claude Skill (English edition)</title>
+<meta name="description" content="20 copy-paste AI prompts in English: prompt structure, building small tools, free GitHub AI stacks, writing and research. Free Claude Skill (.md) download and the AI Solo Business OS ($29 / $49).">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="canonical" href="https://kangdongyoen.github.io/harupress-archive/en.html">
+<link rel="alternate" hreflang="ko" href="https://kangdongyoen.github.io/harupress-archive/">
+<link rel="alternate" hreflang="en" href="https://kangdongyoen.github.io/harupress-archive/en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HARU PRESS">
+<meta property="og:url" content="https://kangdongyoen.github.io/harupress-archive/en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="HARU PRESS · 20 AI prompts &amp; a free Claude Skill (English edition)">
+<meta property="og:description" content="20 copy-paste AI prompts in English, a free Claude Skill (.md) download, and the AI Solo Business OS for one Google Sheet quote, invoice and follow-up system.">
+<meta property="og:image" content="https://kangdongyoen.github.io/harupress-archive/assets/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HARU PRESS · 20 AI prompts and a free Claude Skill">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HARU PRESS · 20 AI prompts &amp; a free Claude Skill">
+<meta name="twitter:description" content="20 copy-paste AI prompts in English, a free Claude Skill (.md), and the AI Solo Business OS ($29 / $49).">
+<meta name="twitter:image" content="https://kangdongyoen.github.io/harupress-archive/assets/og-image-1200x630.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=20261218en1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="en.html" aria-label="HARU PRESS English home">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-word">HARU<em>PRESS</em></span>
+    </a>
+    <nav class="head-nav" aria-label="View switch">
+      <button class="tab is-on" type="button" data-view="all" aria-pressed="true">Prompts</button>
+      <button class="tab" type="button" data-view="saved" aria-pressed="false">Saved<span class="tab-count" id="tabSavedCount">0</span></button>
+      <a class="tab" href="./" hreflang="ko" lang="ko">KO</a>
+      <a class="head-cta" href="#skill">Free skill</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">FREE ARCHIVE · ENGLISH EDITION · 2026.12</p>
+    <h1>20 AI prompts<br>built to be pasted, not skimmed</h1>
+    <p class="lede">The English edition of the HARU PRESS archive. Copy a prompt into ChatGPT, Claude or Gemini and get a usable result on the first try.<br class="br-wide">Plus a free Claude Skill (.md) file with the three setup rules.</p>
+
+    <div class="search-row">
+      <label class="sr-only" for="q">Search prompts</label>
+      <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Search: hooks, web app, summary, CSV...">
+      <button class="search-clear" type="button" id="qClear" aria-label="Clear search" hidden>×</button>
+    </div>
+
+    <div class="hero-links">
+      <a class="hero-link" href="assets/skills/haru-press-ai-setup/SKILL.md" download="haru-press-ai-setup-SKILL.md">Download the free Claude Skill (.md) <span aria-hidden="true">↓</span></a>
+      <span class="hero-dot" aria-hidden="true">·</span>
+      <a class="hero-link" href="#offers">See the AI Solo Business OS ($29 / $49) <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+  <div class="wrap">
+    <div class="filters" id="filters">
+      <div class="chip-row" id="catChips" role="group" aria-label="Category"></div>
+    </div>
+
+    <div class="result-bar">
+      <p class="result-count" id="resultCount" aria-live="polite">Loading...</p>
+      <button class="reset" type="button" id="resetBtn" hidden>Reset filters</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="empty" hidden>
+      <p class="empty-title">No saved prompts yet.</p>
+      <p class="empty-sub">Press <strong>Save</strong> on a card and it stays in this browser. No login, same next time.</p>
+      <button class="ghost-btn" type="button" id="emptyGo">Browse prompts</button>
+    </div>
+
+    <noscript><p class="noscript">This page loads its prompt list with JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+  </div>
+</main>
+
+<section class="skill-band" id="skill">
+  <div class="wrap skill-inner">
+    <div class="skill-copy">
+      <p class="eyebrow eyebrow--brass">FREE DOWNLOAD</p>
+      <h2>HARU PRESS AI Setup: free Claude Skill (.md)</h2>
+      <p>One SKILL.md file. The three setup rules for ChatGPT and Claude, a starter instruction block, and all 20 English prompts from this archive. Drop it into Claude Code or any folder based skill runner, or paste it into any chat.</p>
+      <div class="skill-actions">
+        <a class="btn btn-navy" href="assets/skills/haru-press-ai-setup/SKILL.md" download="haru-press-ai-setup-SKILL.md">Download SKILL.md</a>
+        <a class="btn btn-light" href="assets/skills/haru-press-ai-setup/SKILL.md" target="_blank" rel="noopener">View raw file</a>
+      </div>
+    </div>
+    <pre class="skill-code" aria-label="Skill file preview"><code>---
+name: haru-press-ai-setup
+description: Use when the user wants a reusable
+  ChatGPT or Claude setup instead of one-off answers ...
+---
+
+# HARU PRESS AI Setup
+
+## Rule 1. Write your instructions once
+## Rule 2. One project per recurring job
+## Rule 3. Save what worked as a file
+
+## The 20 prompts</code></pre>
+  </div>
+</section>
+
+<section class="offers" id="offers">
+  <div class="wrap">
+    <div class="offers-head">
+      <p class="eyebrow eyebrow--brass">NEXT STEP</p>
+      <h2>If 20 prompts are not enough</h2>
+      <p class="offers-lede">Free and paid kits, all in USD, instant download. Start free, then pick only what you need.</p>
+    </div>
+    <div class="offer-grid" id="offerGrid"></div>
+
+    <div class="inquiry">
+      <div class="inquiry-copy">
+        <h3>Questions about a kit?</h3>
+        <p>Reply to your receipt email or write to us. We answer within 1 to 2 business days.</p>
+      </div>
+      <div class="inquiry-actions" id="inquiryActions"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="brand-word brand-word--foot">HARU<em>PRESS</em></span>
+      <p>AI prompt &amp; free tool archive (English edition) · <a href="mailto:01091433368z@gmail.com">01091433368z@gmail.com</a></p>
+    </div>
+    <p class="foot-note">Copy any prompt freely. Check each open source tool's current docs and license before installing. Never use AI generated numbers as facts.</p>
+    <p class="foot-fine">© 2026 HARU PRESS · <span id="footStamp"></span></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/en.js?v=20261218en1" defer></script>
+</body>
+</html>
