@@ -743,6 +743,8 @@ LINKS = {
     "solo_book_itch": "https://harupress.itch.io/solo-operating-system",
     "wall_art_gumroad": "https://3948226864941.gumroad.com/l/minimalist-wall-art-bundle",
     "wall_art_itch": "https://harupress.itch.io/minimalist-wall-art-bundle",
+    "storybook_gumroad": "https://3948226864941.gumroad.com/l/olive-little-owl-storybook",
+    "storybook_itch": "https://harupress.itch.io/olive-little-owl-storybook",
     "kofi_shop": "https://ko-fi.com/harupress",
     "email": "01091433368z@gmail.com",
     "kmong_profile": "https://kmong.com/@%ED%95%98%EB%A3%A8%ED%94%84%EB%A0%88%EC%8A%A4",  # 공개 프로필 @하루프레스
@@ -854,6 +856,23 @@ OFFERS = [
         "links": [
             {"label": "Gumroad $12.99", "href": "wall_art_gumroad", "primary": True},
             {"label": "itch.io $12.99", "href": "wall_art_itch", "primary": False},
+        ],
+    },
+    {
+        "id": "storybook",
+        "kicker": "영문 · 유아·초등",
+        "badge": "$9.99",
+        "title": "Olive the Little Owl and the Big Night Sky",
+        "desc": "32-page bedtime picture book + coloring & activity pages · Ages 3 to 7 · US Letter + A4 · 300 DPI.",
+        "featured": False,
+        "images": [
+            {"src": "assets/offers/story.jpg", "alt": "Olive the Little Owl and the Big Night Sky 표지"},
+            {"src": "assets/offers/story-1.jpg", "alt": "이야기 페이지 미리보기"},
+            {"src": "assets/offers/story-2.jpg", "alt": "활동 페이지 미리보기"},
+        ],
+        "links": [
+            {"label": "Gumroad $9.99", "href": "storybook_gumroad", "primary": True},
+            {"label": "itch.io $9.99", "href": "storybook_itch", "primary": False},
         ],
     },
 ]
