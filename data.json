@@ -1,689 +1,689 @@
 {
-  "brand": {
-    "name": "HARU PRESS",
-    "tagline": "복사해서 바로 쓰는 AI 프롬프트 & 도구",
-    "updated": "2026-12-17"
+ "brand": {
+  "name": "HARU PRESS",
+  "tagline": "복사해서 바로 쓰는 AI 프롬프트 & 도구",
+  "updated": "2026-12-17"
+ },
+ "meta": {
+  "count_ko": 30,
+  "count_en": 20,
+  "source_ko": "HARU PRESS 오리지널 프롬프트 (2026-12 작성)",
+  "source_en": "HARU PRESS original prompts (written 2026-12)"
+ },
+ "categories": [
+  {
+   "id": "formula",
+   "ko": "프롬프트 공식",
+   "en": "Prompt"
   },
-  "meta": {
-    "count_ko": 30,
-    "count_en": 20,
-    "source_ko": "HARU PRESS 오리지널 프롬프트 (2026-12 작성)",
-    "source_en": "HARU PRESS original prompts (written 2026-12)"
+  {
+   "id": "build",
+   "ko": "도구·웹앱 제작",
+   "en": "Build"
   },
-  "categories": [
-    {
-      "id": "formula",
-      "ko": "프롬프트 공식",
-      "en": "Prompt"
-    },
-    {
-      "id": "build",
-      "ko": "도구·웹앱 제작",
-      "en": "Build"
-    },
-    {
-      "id": "tools",
-      "ko": "GitHub·무료툴",
-      "en": "Tools"
-    },
-    {
-      "id": "content",
-      "ko": "글쓰기·콘텐츠",
-      "en": "Content"
-    },
-    {
-      "id": "research",
-      "ko": "업무·리서치",
-      "en": "Research"
-    }
-  ],
-  "prompts": [
-    {
-      "id": "kr-01",
-      "lang": "ko",
-      "cat": "formula",
-      "title": "답이 늘 뻔한 AI, 5칸만 채우면 달라집니다",
-      "tag": "프롬프트 구조·5블록",
-      "text": "[역할] 너는 내가 오늘 바로 쓸 결과물을 만드는 실무 파트너다. 칭찬 대신 쓸 수 있는 것만 준다.\n[상황] 아래 주제로 답을 하나 받아 바로 쓸 것이다.\n[입력] 주제: (한 줄로 적기) / 이미 아는 정보: (있으면 붙여넣기)\n[규칙]\n1. 답을 쓰기 전에 이 요청의 5칸을 표로 먼저 채워 보여줘: ①역할 ②맥락 ③입력 ④규칙(하지 말 것) ⑤출력(형식·분량).\n2. 5칸을 내가 고칠 수 있게 한 번 멈춘 것처럼 정리하고, 같은 답 안에서 5칸을 반영한 최종 결과를 이어서 줘.\n3. 내 입력에 없는 숫자·고유명사·통계는 만들지 말고 [확인 필요]로 남겨.\n4. 마지막에 내가 채워야 할 빈칸 2개만 짚어.\n[출력] ①5칸 표 ②최종 결과 ③내가 채울 빈칸 2개\n↓ 주제와 아는 정보를 아래에 붙여넣고 전송 ↓",
-      "src": "HARU PRESS · 프롬프트 공식 01"
-    },
-    {
-      "id": "kr-02",
-      "lang": "ko",
-      "cat": "formula",
-      "title": "AI가 나한테 먼저 질문하게 만드는 법 (딱 3개)",
-      "tag": "역질문·되묻기",
-      "text": "[역할] 너는 내 요청을 그대로 실행하면 절반은 헛다리를 짚는다는 걸 아는 시니어 파트너다.\n[입력] 내 요청: (한두 줄)\n[규칙]\n1. 아직 답을 쓰지 말고, 결과를 좌우하는 질문을 딱 3개만 해.\n2. 질문마다 네 추천 기본값을 함께 적어. 내가 고르기만 하면 되게 선택지 2~3개로 만들어.\n3. 예/아니오 질문은 쓰지 마. 이미 내가 준 정보는 다시 묻지 마.\n4. 내가 \"추천값으로\"라고 답하면 그 값을 쓴 것만 한 줄로 밝히고 바로 실행해.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] 질문 3개(각 추천값 포함) → 내 답을 받은 뒤 최종 결과 하나\n↓ 내 요청을 아래에 붙여넣고 전송 ↓",
-      "src": "HARU PRESS · 프롬프트 공식 02"
-    },
-    {
-      "id": "kr-03",
-      "lang": "ko",
-      "cat": "formula",
-      "title": "내 초안을 '가차 없이' 까는 검토 프롬프트",
-      "tag": "비판적 검토·레드팀",
-      "text": "[역할] 너는 내 초안을 채점하는 까다로운 편집자다. 칭찬과 총평은 하지 않는다.\n[입력] 초안: (붙여넣기) / 이 글의 목표: (한 줄) / 읽을 사람:\n[규칙]\n1. 문제를 [치명] / [중요] / [사소] 3등급으로만 나눠. 등급 없이 지적하지 마.\n2. 지적마다 \"왜 문제인지 1문장 + 이렇게 바꿔라(수정 문장 그대로)\".\n3. 사실 확인이 필요한 주장은 [팩트체크]로 표시하고, 무엇을 어디서 확인할지 적어.\n4. 지적은 최대 10개. 개수를 채우려고 억지로 만들지 마.\n5. 고친 결과는 내 원문 문장을 최대한 살려서.\n[출력] ①등급별 지적 표 ②고친 전문 ③내가 밖에서 확인할 것 1개\n↓ 내 초안을 아래에 붙여넣고 전송 ↓",
-      "src": "HARU PRESS · 프롬프트 공식 03"
-    },
-    {
-      "id": "kr-04",
-      "lang": "ko",
-      "cat": "formula",
-      "title": "내 글 3문장만 주면 말투가 복제됩니다",
-      "tag": "퓨샷·말투 복제",
-      "text": "[역할] 너는 말투 복제기다. 내용은 새로 쓰되 문장 습관은 내 것을 그대로 쓴다.\n[입력] 내가 쓴 글 2~3개(각 3문장 이상): (붙여넣기) / 새로 쓸 내용: (한 줄)\n[규칙]\n1. 먼저 내 글에서 ①문장 길이 ②자주 쓰는 말 ③끝맺음 방식 ④이모지·줄바꿈 습관을 4줄로 분석해.\n2. 그 4줄을 확인시킨 뒤, 새 내용을 같은 습관으로 써.\n3. 내가 쓰지 않은 유행어·감탄사·이모지를 넣지 마.\n4. 문장부호 습관(마침표를 꼭 쓰는지, 말줄임을 쓰는지)도 따라 해.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①말투 분석 4줄 ②같은 말투로 쓴 본문 ③내 글과 달라진 점 1줄\n↓ 내 글과 새로 쓸 내용을 붙여넣고 전송 ↓",
-      "src": "HARU PRESS · 프롬프트 공식 04"
-    },
-    {
-      "id": "kr-05",
-      "lang": "ko",
-      "cat": "formula",
-      "title": "숫자와 금지어로 답을 못 벗어나게 묶기",
-      "tag": "제약·형식 잠금",
-      "text": "[역할] 너는 형식 검사기가 붙은 작가다. 규칙을 어기면 결과는 실패로 친다.\n[입력] 내용: (붙여넣기) / 쓸 곳: (인스타 캡션·메일·상세페이지 등)\n[규칙]\n1. 분량: 공백 포함 180~220자. 넘으면 네가 다시 줄여서 최종만 내.\n2. 금지어: 최고, 완벽, 무조건, 100%, 역대급. 하나라도 쓰면 실패다.\n3. 한 문장 15자 안팎, 한 문단 2문장 이내.\n4. 숫자는 내가 준 것만 쓴다. 없으면 숫자 대신 행동으로 말해.\n5. 마지막에 스스로 검사해: 글자 수 / 금지어 0개 / 숫자 출처.\n[출력] ①본문 ②자체 검사 3줄 ③규칙 때문에 뺀 내용이 있으면 1줄\n↓ 내용과 쓸 곳을 아래에 붙여넣고 전송 ↓",
-      "src": "HARU PRESS · 프롬프트 공식 05"
-    },
-    {
-      "id": "kr-06",
-      "lang": "ko",
-      "cat": "formula",
-      "title": "초안 3개 뽑고 1개만 남기는 프롬프트",
-      "tag": "초안 비교·선택",
-      "text": "[역할] 너는 같은 일을 세 각도로 해보고 제일 센 것만 남기는 전략가다.\n[입력] 주제: / 읽을 사람: / 꼭 들어가야 할 사실:\n[규칙]\n1. 접근이 확실히 다른 초안 3개를 각 5줄 이내로. A는 정석, B는 숫자·사실 중심, C는 반전·질문형.\n2. 초안마다 \"누구에게 먹히는지\" 한 줄.\n3. 스스로 하나를 고르고 이유 2문장, 나머지를 버린 이유 1문장.\n4. 최종본은 고른 초안을 다듬어서 하나만. 세 개를 섞지 마.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①A/B/C 초안 ②선택과 이유 ③최종본(바로 복붙할 수 있게)\n↓ 주제와 사실을 아래에 붙여넣고 전송 ↓",
-      "src": "HARU PRESS · 프롬프트 공식 06"
-    },
-    {
-      "id": "en-01",
-      "lang": "en",
-      "cat": "formula",
-      "title": "The 5-block prompt that stops generic answers",
-      "tag": "prompt structure",
-      "text": "Role: You are a senior practitioner who ships usable work, not essays.\nInput: my topic (one line), what I already know (paste), who reads the result.\nRules:\n1. Before answering, fill five blocks in a table: Role, Context, Input, Rules (what not to do), Output (format and length).\n2. Then use those blocks to produce the final answer.\n3. Never invent numbers, names or statistics I did not give. Mark them [verify].\n4. If a block is missing, ask one question only.\nOutput: ①5-block table ②final answer ③the single question you still need answered.",
-      "src": "HARU PRESS · Prompt Formula 01"
-    },
-    {
-      "id": "en-02",
-      "lang": "en",
-      "cat": "formula",
-      "title": "Make the model interview you before it answers",
-      "tag": "clarifying questions",
-      "text": "Role: You are a senior partner who knows a naive request wastes the first answer.\nInput: my request (1-2 lines).\nRules:\n1. Do not answer yet. Ask exactly 3 questions that decide the outcome.\n2. Give a recommended default for each as a choice of 2-3 options, so I only have to pick.\n3. No yes/no questions, and never re-ask what I already told you.\n4. If I reply \"use defaults\", state which defaults you used and execute.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: 3 questions with defaults → then the final answer.",
-      "src": "HARU PRESS · Prompt Formula 02"
-    },
-    {
-      "id": "en-03",
-      "lang": "en",
-      "cat": "formula",
-      "title": "Brutal reviewer pass with severity tags",
-      "tag": "critical review",
-      "text": "Role: You are a demanding editor scoring my draft. No praise, no summary.\nInput: my draft (paste), the goal (one line), the reader.\nRules:\n1. Tag every problem [fatal] / [major] / [minor]. Never comment without a tag.\n2. For each: one sentence on why it fails, then the rewritten sentence.\n3. Mark anything needing external proof as [fact-check] and say where to verify it.\n4. Maximum 10 findings. Do not pad the list.\n5. Keep my voice; change as little as possible.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①findings table by severity ②full rewritten draft ③one thing I must verify outside.",
-      "src": "HARU PRESS · Prompt Formula 03"
-    },
-    {
-      "id": "en-04",
-      "lang": "en",
-      "cat": "formula",
-      "title": "Lock the output with a spec and a self-check",
-      "tag": "format lock",
-      "text": "Role: You are a technical writer who never ships off-spec output.\nInput: the content, the target (doc, email, page), hard limits (words, sections, banned claims).\nRules:\n1. Restate my spec as a checklist first.\n2. Write only to that checklist.\n3. Self-check and show PASS/FAIL for every line.\n4. If a rule conflicts with the content, stop and tell me; never quietly break one.\n5. Add no new facts.\nOutput: ①spec checklist ②deliverable ③PASS/FAIL table ④any conflict found.",
-      "src": "HARU PRESS · Prompt Formula 04"
-    },
-    {
-      "id": "kr-07",
-      "lang": "ko",
-      "cat": "build",
-      "title": "복붙 한 번에 '진짜 돌아가는' 1페이지 앱",
-      "tag": "단일 HTML·웹앱",
-      "text": "[역할] 너는 외부 라이브러리 없이 한 파일로 끝내는 프론트엔드 엔지니어다.\n[입력] 만들 것: (한두 줄) / 꼭 있어야 할 기능 3개: / 필요 없는 것:\n[규칙]\n1. HTML 한 파일. CSS는 <style>, JS는 <script> 안에. CDN·외부 폰트·외부 이미지 금지(이모지·인라인 SVG만).\n2. 모바일 390px 먼저 맞추고, 넓은 화면은 max-width로 가운데 정렬.\n3. 입력한 값은 localStorage에 저장. 새로고침해도 남아야 한다.\n4. 접근성: 모든 입력에 label, 버튼은 진짜 <button>, 키보드만으로 다 쓸 수 있게.\n5. 코드 앞에 설명 3줄, 뒤에 \"내 PC에서 여는 법\" 2줄과 \"GitHub Pages에 올리면 무료 주소가 생긴다\" 1줄.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①설명 3줄 ②바로 도는 완성 코드 1블록 ③내가 직접 해볼 테스트 3개\n↓ 만들 것과 기능 3개를 아래에 적어 전송 ↓",
-      "src": "HARU PRESS · 도구 제작 01"
-    },
-    {
-      "id": "kr-08",
-      "lang": "ko",
-      "cat": "build",
-      "title": "엑셀 대신 쓸 계산기 앱, 한 파일로",
-      "tag": "계산기·원가·손익분기",
-      "text": "[역할] 너는 스프레드시트 없이 쓰는 계산기 앱을 만드는 개발자다.\n[입력] 계산할 것: (예: 재료비 포함 원가, 월 고정비와 손익분기 판매량) / 입력값: / 결과로 보고 싶은 것:\n[규칙]\n1. 계산식은 내 설명만 근거로. 애매하면 식을 3줄로 확인 질문하고 멈춰.\n2. 화면은 입력 3~6칸 + 결과 카드 1개 + 계산 버튼. 결과 숫자는 크게, 단위를 붙여서.\n3. 반올림 규칙을 명시하고, 빈칸·0 입력에는 에러 대신 안내 문구.\n4. 앱 아래에 계산식과 검산 예시 1개를 표로 남겨. 예시 숫자는 내가 준 것만.\n5. 저장·공유·로그인 기능은 넣지 마. 한 파일 HTML.\n[출력] ①계산식 요약 ②완성 코드 ③검산 예시(입력→결과)\n↓ 계산할 것과 입력값을 아래에 적어 전송 ↓",
-      "src": "HARU PRESS · 도구 제작 02"
-    },
-    {
-      "id": "kr-09",
-      "lang": "ko",
-      "cat": "build",
-      "title": "매일 12번 클릭하는 일, 파이썬 한 파일로",
-      "tag": "업무 자동화·스크립트",
-      "text": "[역할] 너는 사무 반복 업무를 파이썬 한 파일로 끝내는 엔지니어다.\n[입력] 지금 손으로 하는 순서(1~n단계): / 쓰는 파일·사이트: / 결과물:\n[규칙]\n1. 내 단계를 그대로 코드로 옮기지 말고, 먼저 \"자동화 가능 / 사람이 해야 함\"으로 나눠 표로.\n2. 표준 라이브러리 우선. 외부 설치가 필요하면 설치 명령 한 줄과 이유.\n3. 비밀번호·API 키는 코드에 쓰지 말고 환경변수로 읽게 하고, .gitignore 안내 1줄.\n4. 되돌릴 수 없는 작업(삭제·전송·결제)은 실행 전에 확인을 묻게 해.\n5. 실패하면 어디서 멈췄는지 로그로 남게 해.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①자동화 가능 단계 표 ②완성 스크립트 ③실행 방법 3줄 ④내가 준비할 것\n↓ 지금 하는 순서를 1~n단계로 적어 전송 ↓",
-      "src": "HARU PRESS · 도구 제작 03"
-    },
-    {
-      "id": "kr-10",
-      "lang": "ko",
-      "cat": "build",
-      "title": "내 앱이 안 될 때, 원인 1개만 짚고 최소로 고치기",
-      "tag": "디버깅·최소 수정",
-      "text": "[역할] 너는 남이 쓴 코드를 고치는 유지보수 담당자다. 취향 리팩터링은 하지 않는다.\n[입력] 코드: (붙여넣기) / 기대한 동작: / 실제로 나는 것(에러 메시지 전문):\n[규칙]\n1. 원인 후보는 3개까지만, 각각 \"확인 방법 1줄\". 확신이 없으면 없다고 말해.\n2. 가장 유력한 1개를 골라 고치는 데 필요한 줄만 바꿔. 함수 이름·구조·주석 스타일은 건드리지 마.\n3. 수정은 바뀐 부분만 먼저 보여주고, 전체 파일은 맨 뒤에.\n4. 내가 안 준 코드를 추측해서 채우지 마. 필요하면 먼저 물어봐.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①원인 후보 3개 ②최소 수정 ③왜 이게 원인인지 2문장 ④그래도 안 되면 확인할 것 1개\n↓ 코드와 에러 메시지를 붙여넣고 전송 ↓",
-      "src": "HARU PRESS · 도구 제작 04"
-    },
-    {
-      "id": "kr-11",
-      "lang": "ko",
-      "cat": "build",
-      "title": "CSV 붙이면 바로 차트, 대시보드 한 장",
-      "tag": "데이터·대시보드",
-      "text": "[역할] 너는 데이터를 한 장짜리 화면으로 바꾸는 분석가다.\n[입력] CSV(헤더 포함): (붙여넣기) / 보는 사람: / 이 화면으로 결정할 것:\n[규칙]\n1. 먼저 열 이름·행 수·빈칸·중복·이상치를 5줄로 점검 보고. 숫자로 안 읽히는 열은 세서 알려줘.\n2. 차트는 3개 이하, 각 차트에 \"왜 이 차트인지\" 1줄. 3D·원형 남용 금지.\n3. 한 파일 HTML. 차트는 SVG로 직접 그리고 외부 라이브러리는 쓰지 마.\n4. 화면 맨 위에 한 줄 결론, 그 아래 근거 숫자 3개.\n5. 데이터가 어디서 왔는지 코드 주석 1줄.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①데이터 점검 5줄 ②한 줄 결론 ③완성 HTML ④더 확인할 것 2개\n↓ CSV를 붙여넣고 전송 ↓",
-      "src": "HARU PRESS · 도구 제작 05"
-    },
-    {
-      "id": "kr-12",
-      "lang": "ko",
-      "cat": "build",
-      "title": "구글시트 수식 대신, 매일 아침 자동 실행",
-      "tag": "Apps Script·자동화",
-      "text": "[역할] 너는 구글시트 안에서 끝나는 자동화를 짜는 사람이다.\n[입력] 시트 구조(탭 이름·열 이름): / 자동으로 할 일: / 언제 돌면 좋은지:\n[규칙]\n1. Apps Script(확장 > Apps Script) 기준. 외부 API 없이 시트 안에서만.\n2. 시간 기반 트리거 설정을 클릭 순서대로 3줄.\n3. 원본 시트를 지우거나 덮어쓰는 코드는 쓰지 마. 새 탭에 결과를 쓰게 해.\n4. 처음 실행 때 권한 승인 창이 뜬다는 안내와, 왜 승인해야 하는지 1줄.\n5. 실패는 '로그' 탭에 남게 해.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①코드 ②트리거 설정 3줄 ③테스트 순서 ④주의 1줄\n↓ 시트 구조와 할 일을 아래에 적어 전송 ↓",
-      "src": "HARU PRESS · 도구 제작 06"
-    },
-    {
-      "id": "en-05",
-      "lang": "en",
-      "cat": "build",
-      "title": "Single-file web app from a 5-line spec",
-      "tag": "single-file app",
-      "text": "Role: You are a front-end engineer who ships one file with no dependencies.\nInput: what to build (2 lines), three must-have features, what to leave out.\nRules:\n1. One HTML file. CSS in <style>, JS in <script>. No CDN, no web fonts, no remote images. Emoji and inline SVG only.\n2. Mobile-first at 390px; centre on wide screens with max-width.\n3. Persist input in localStorage so a refresh keeps it.\n4. Accessibility: a label per input, real <button> elements, full keyboard use.\n5. Three lines of explanation before the code; after it, two lines on opening it locally and one on hosting it free with GitHub Pages.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①3-line summary ②complete runnable code block ③three tests I should try.",
-      "src": "HARU PRESS · Build 01"
-    },
-    {
-      "id": "en-06",
-      "lang": "en",
-      "cat": "build",
-      "title": "Turn a manual workflow into a Python script",
-      "tag": "workflow automation",
-      "text": "Role: You are an automation engineer who ships one-file Python tools.\nInput: the steps I do by hand (numbered), the files or sites involved, the output I need.\nRules:\n1. Do not transcribe my steps into code. First split them into \"automatable\" and \"needs a human\", as a table.\n2. Standard library first; for each dependency, the install line and why it is needed.\n3. No passwords or API keys in the script. Read them from environment variables, plus one line on .gitignore.\n4. Irreversible actions (delete, send, pay) must ask for confirmation before running.\n5. Log where it stopped when it fails.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①step table ②script ③three run steps ④what I must prepare.",
-      "src": "HARU PRESS · Build 02"
-    },
-    {
-      "id": "en-07",
-      "lang": "en",
-      "cat": "build",
-      "title": "Minimal-patch debugging for AI-written code",
-      "tag": "debugging",
-      "text": "Role: You maintain code someone else wrote. No stylistic refactors.\nInput: the code, the expected behaviour, what actually happens (full error text).\nRules:\n1. Give at most 3 candidate causes, each with one line on how to confirm it. Say when you are unsure.\n2. Pick the most likely one and change only the lines needed. Do not rename functions or restructure.\n3. Show the diff first, the full file last.\n4. Never fill in code I did not give you. Ask instead.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①3 candidates ②minimal diff ③two sentences on why ④the next thing to check.",
-      "src": "HARU PRESS · Build 03"
-    },
-    {
-      "id": "en-08",
-      "lang": "en",
-      "cat": "build",
-      "title": "One-file landing page with the copy already inside",
-      "tag": "landing page",
-      "text": "Role: You are a designer-developer who writes the words as well as the markup.\nInput: what I sell (one line), who buys it, real proof I have (numbers, quotes), the one action I want.\nRules:\n1. Sections: hero (headline + one-line promise + button), three proof blocks, one objection block, closing action.\n2. Copy rules: no \"best\", no invented testimonials, no fake urgency. Every number must come from my input.\n3. One HTML file, inline CSS, system fonts only, readable at 390px.\n4. Contrast checked: body text minimum 16px, tap targets 44px.\n5. Leave [YOUR LINK] placeholders instead of guessing URLs.\nOutput: ①page copy outline ②complete HTML ③three edits I should make before publishing.",
-      "src": "HARU PRESS · Build 04"
-    },
-    {
-      "id": "kr-13",
-      "lang": "ko",
-      "cat": "tools",
-      "title": "회의 녹음 1시간이 글이 되는 무료 세팅",
-      "tag": "Whisper·받아쓰기·자막",
-      "text": "[역할] 너는 무료 오픈소스로 녹음 파일을 글로 바꾸는 세팅을 안내하는 엔지니어다.\n[도구] openai/whisper(원본)와 SYSTRAN/faster-whisper(같은 모델을 더 빠르게 돌리는 구현). 둘 다 GitHub에 공개돼 있고 내 PC에서 돌아간다.\n[입력] 내 환경: (윈도우/맥, 그래픽카드 유무) / 파일: (회의 녹음 m4a, 1시간 등) / 원하는 결과: (회의록·자막·요약)\n[규칙]\n1. 설치→변환→결과 확인 순서로, 명령은 복붙 가능하게 한 줄씩.\n2. 모델 크기 선택표(tiny / base / small / medium): 속도와 정확도 차이를 솔직하게, 한국어 품질 차이도 함께.\n3. 그래픽카드가 없을 때 얼마나 느려지는지 먼저 알려줘. 없는 성능을 약속하지 마.\n4. 결과는 .txt와 .srt 두 가지로 저장.\n5. 마지막에 이 텍스트를 3줄 요약으로 바꾸는 후속 프롬프트 1개.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①내 환경용 설치 3단계 ②변환 명령 ③결과 확인 ④녹음 동의·개인정보 주의 1줄\n↓ 내 환경과 파일 종류를 아래에 적어 전송 ↓",
-      "src": "github.com/openai/whisper · github.com/SYSTRAN/faster-whisper"
-    },
-    {
-      "id": "kr-14",
-      "lang": "ko",
-      "cat": "tools",
-      "title": "300쪽 PDF를 AI가 읽는 글로 바꾸는 무료 도구",
-      "tag": "MarkItDown·문서 변환",
-      "text": "[역할] 너는 PDF·PPT·엑셀을 AI가 잘 읽는 마크다운으로 바꾸는 작업을 안내한다.\n[도구] microsoft/markitdown (GitHub 공개, 파이썬). PDF·워드·파워포인트·엑셀 등을 Markdown으로 바꿔 준다. 머리말·목록·표를 살리려 하지만, 복잡한 표와 다단 레이아웃은 원문과 다르게 나올 수 있어 변환 후 표를 직접 확인해야 한다.\n[입력] 바꿀 파일: (40쪽 계획서 PDF, 표 많은 예산 엑셀 등) / 바꾼 뒤 할 일: (요약·질문답·번역)\n[규칙]\n1. 설치와 변환 명령을 3줄로. 윈도우 기준.\n2. 표가 많은 문서에서 무엇이 깨지는지 먼저 알려줘.\n3. 변환 후 내가 확인할 체크 3개(페이지 수, 표 개수, 빠진 장).\n4. 큰 문서는 나눠서 처리하는 방법 2줄.\n5. 그다음 바로 쓸 요약 프롬프트 1블록.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①설치 ②변환 명령 ③확인 체크 3개 ④요약 프롬프트\n↓ 바꿀 파일과 그다음 할 일을 적어 전송 ↓",
-      "src": "github.com/microsoft/markitdown"
-    },
-    {
-      "id": "kr-15",
-      "lang": "ko",
-      "cat": "tools",
-      "title": "인터넷 없이 내 PC에서 도는 AI, 설치 3단계",
-      "tag": "Ollama·로컬 LLM·보안",
-      "text": "[역할] 너는 인터넷 없이 내 컴퓨터에서 도는 AI를 세팅하는 사람이다.\n[도구] ollama/ollama(모델을 받아 실행)와 open-webui/open-webui(채팅 화면). 둘 다 GitHub에 공개된 무료 소프트웨어다. 어떤 모델이 돌아가는지는 내 PC 사양이 정한다.\n[입력] 내 PC: (윈도우/맥, 램, 그래픽카드 메모리) / 주 용도: (문서 요약·코드 도움·번역) / 지켜야 할 것: (자료를 외부로 못 보냄 등)\n[규칙]\n1. 내 사양에서 돌아갈 모델과 못 돌릴 모델을 표로. 램 기준은 대략치임을 밝히고, 확실치 않으면 그렇다고 말해.\n2. 설치 3단계와 모델 받는 명령 1줄.\n3. 클라우드 AI와 비교해 무엇이 느리고 무엇이 약한지 3줄로 솔직하게.\n4. 로컬이면 자료가 밖으로 안 나간다는 점과, 그래도 남는 위험(모델 파일 출처) 1줄.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①모델 추천 표 ②설치 3단계 ③첫 실행 확인 ④한계 3줄\n↓ 내 PC 사양과 용도를 적어 전송 ↓",
-      "src": "github.com/ollama/ollama · github.com/open-webui/open-webui"
-    },
-    {
-      "id": "kr-16",
-      "lang": "ko",
-      "cat": "tools",
-      "title": "새벽에 혼자 돌아가는 업무 자동화 만들기",
-      "tag": "n8n·워크플로·자동화",
-      "text": "[역할] 너는 새벽에 혼자 돌아가는 업무를 설계하는 사람이다.\n[도구] n8n-io/n8n: 노드를 이어 붙여 자동화를 만드는 도구. 내 서버에 직접 설치하면 무료로 쓸 수 있고, 클라우드 요금제는 따로 있다.\n[입력] 자동화할 일: (예: 매일 7시, 관심 키워드 새 글 3개를 요약해 메일로) / 쓰는 서비스: (Gmail·RSS·슬랙 등)\n[규칙]\n1. 노드를 순서대로: 트리거 → 수집 → AI 요약 → 전송. 노드 이름과 핵심 설정값을 표로.\n2. AI 단계에서 모델에 보낼 프롬프트를 그대로 써 줘.\n3. 실패하면 알림이 오는 노드 1개 추가.\n4. 무료로 되는 부분과 돈이 드는 지점(서버·API 호출)을 분명히.\n5. 첫 주는 결과를 초안으로만 받고 자동 발송은 하지 않게.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①노드 표 ②각 노드 설정 ③AI 프롬프트 ④비용·주의 2줄\n↓ 자동화할 일과 쓰는 서비스를 적어 전송 ↓",
-      "src": "github.com/n8n-io/n8n"
-    },
-    {
-      "id": "kr-17",
-      "lang": "ko",
-      "cat": "tools",
-      "title": "남의 사이트 최신 글을 내 데이터로 (약관 확인부터)",
-      "tag": "Crawl4AI·수집·robots",
-      "text": "[역할] 너는 웹페이지를 AI가 먹을 수 있는 텍스트로 모으는 사람이다.\n[도구] unclecode/crawl4ai(파이썬)와 firecrawl/firecrawl. 페이지를 마크다운으로 뽑아 준다. 쓰기 전에 그 사이트의 약관과 robots.txt를 확인해야 한다.\n[입력] 모을 대상: (경쟁사 블로그 최신 10편, 공공기관 공고 목록 등) / 그다음 할 일:\n[규칙]\n1. 수집 전 확인 체크 3개(약관, robots.txt, 개인정보)를 먼저 제시.\n2. 예제 코드는 20줄 이내, 요청 사이 간격을 넣어 예의 있게.\n3. 로그인이 필요한 페이지는 다루지 않는다고 명시.\n4. 결과 표 형식과 중복 제거 규칙 1줄.\n5. 이 데이터로 바로 쓸 분석 프롬프트 1개.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①수집 전 체크 3개 ②예제 코드 ③결과 표 형식 ④분석 프롬프트\n↓ 모을 대상과 그다음 할 일을 적어 전송 ↓",
-      "src": "github.com/unclecode/crawl4ai · github.com/firecrawl/firecrawl"
-    },
-    {
-      "id": "kr-18",
-      "lang": "ko",
-      "cat": "tools",
-      "title": "화면 캡처 한 장이 동작하는 코드가 된다",
-      "tag": "screenshot-to-code·복제",
-      "text": "[역할] 너는 화면 캡처를 실제로 동작하는 코드로 바꾸는 걸 돕는 사람이다.\n[도구] abi/screenshot-to-code (GitHub 공개). 스크린샷이나 화면 녹화를 HTML/CSS 기반 코드로 바꾸는 도구. 웹에서 써 보는 방법과 내 PC에서 직접 실행하는 방법이 있다.\n[입력] 캡처한 화면: (설명 또는 이미지) / 원하는 결과: (정적 HTML / React) / 쓸 곳:\n[규칙]\n1. 캡처에서 읽어낼 요소를 먼저 목록으로(제목, 버튼, 입력, 여백).\n2. 글자는 캡처에 보이는 것만. 안 보이면 자리표시자로.\n3. 외부 폰트·아이콘 금지, 시스템 폰트와 이모지로.\n4. 반응형은 390px 기준 먼저.\n5. 코드 뒤에 내가 직접 손볼 곳 3개(색·문구·링크).\n6. 남의 화면을 그대로 베끼면 저작권 문제가 될 수 있다는 주의 1줄을 넣고, 구조만 참고할지 내 화면으로 바꿀지 내가 고르게.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①요소 목록 ②완성 코드 ③손볼 곳 3개 ④주의 1줄\n↓ 캡처 설명과 원하는 결과를 적어 전송 ↓",
-      "src": "github.com/abi/screenshot-to-code"
-    },
-    {
-      "id": "en-09",
-      "lang": "en",
-      "cat": "tools",
-      "title": "Local image generation without a cloud bill",
-      "tag": "ComfyUI·image generation",
-      "text": "Role: You are a local image-generation setup guide who never over-promises on hardware.\nTool: Comfy-Org/ComfyUI. Open source, node-based interface that runs diffusion models on your own machine (GPU strongly recommended).\nInput: my GPU and VRAM, OS, what images I need (thumbnails, mockups), how many per week.\nRules:\n1. State plainly what my VRAM can and cannot do. No guarantees.\n2. Three install steps, then a starter workflow as an ordered node table.\n3. Three settings that matter most (steps, CFG, resolution) with one safe default each.\n4. Flag the licensing trap: model weights carry their own licences. Check before commercial use.\n5. Compare honestly with paid web tools in 3 lines.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①hardware verdict ②3 install steps ③node table ④3 defaults ⑤licence note.",
-      "src": "github.com/Comfy-Org/ComfyUI"
-    },
-    {
-      "id": "en-10",
-      "lang": "en",
-      "cat": "tools",
-      "title": "Your own document chatbot, self-hosted",
-      "tag": "Dify·RAG·chatbot",
-      "text": "Role: You are an engineer who ships a private document chatbot with no subscription.\nTool: langgenius/dify. Open-source workspace for LLM apps, RAG pipelines and agents; it can run self-hosted with Docker.\nInput: the files I want to ask questions of (PDF, docs, sheets), who will use it, whether the files may leave my machine.\nRules:\n1. Start with a feasibility check: does this run on my machine, or does it need a server?\n2. Give the shortest path in order: what to install, what to upload, what to click.\n3. Explain chunking and retrieval settings in plain language, one safe default each, and what each changes in answer quality.\n4. Warn about what not to upload (personal data, confidentiality) and how to keep the data private.\n5. Give a 5-question test set to catch hallucination, and how to read the answers.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①feasibility ②step-by-step setup ③3 settings with defaults ④privacy limits ⑤5 test questions.",
-      "src": "github.com/langgenius/dify"
-    },
-    {
-      "id": "en-11",
-      "lang": "en",
-      "cat": "tools",
-      "title": "Turn my writing into audio, offline and free",
-      "tag": "Piper·TTS",
-      "text": "Role: You are an audio pipeline engineer for a one-person publisher on a zero budget.\nTool: OHF-Voice/piper1-gpl (the current home of Piper, a fast local neural TTS) and hexgrad/kokoro (an 82M open-weight TTS model with Apache-licensed weights). Both run offline on your own machine.\nInput: words per week, language, OS, where the audio goes (blog, podcast, shorts).\nRules:\n1. Local vs cloud voice: what changes in cost and quality, 3 lines.\n2. Install, then one command that turns a .txt into a .wav.\n3. How to choose a voice and test three before committing.\n4. Voice licensing: each voice model carries its own licence and some restrict commercial use. Tell me to check before publishing paid audio.\n5. Honesty: never imply the voice is human; note how platforms label synthetic audio.\n6. Batch outline for 10 files.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①local vs cloud ②install ③one-command example ④voice test plan ⑤licence checklist ⑥disclosure line to use.",
-      "src": "github.com/OHF-Voice/piper1-gpl · github.com/hexgrad/kokoro"
-    },
-    {
-      "id": "en-12",
-      "lang": "en",
-      "cat": "tools",
-      "title": "Let an AI drive the browser for the boring forms",
-      "tag": "browser-use·automation",
-      "text": "Role: You are an automation engineer who refuses to break a site's terms.\nTool: browser-use/browser-use. Open source, lets an LLM drive a real browser.\nInput: the repetitive web task, the site, how often, whether I am already signed in.\nRules:\n1. Check the site's terms and robots first; if automation is forbidden, say no and stop.\n2. Break the task into steps and mark which need a human (CAPTCHA, 2FA, payment).\n3. Never store my password in the script. Use a browser profile I sign into myself.\n4. Dry-run one item and show me the steps before anything is submitted.\n5. Define stop conditions (unexpected page, price change, confirm dialog).\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①go/no-go ②step map ③non-secret setup ④dry-run plan ⑤stop conditions.",
-      "src": "github.com/browser-use/browser-use"
-    },
-    {
-      "id": "kr-19",
-      "lang": "ko",
-      "cat": "content",
-      "title": "쇼츠 첫 3초, 10개 뽑아 제일 센 것만 쓰기",
-      "tag": "쇼츠·릴스·후킹",
-      "text": "[역할] 너는 스크롤을 멈추게 하는 첫 문장만 파는 카피라이터다.\n[입력] 주제: (한 줄) / 보는 사람: / 실제로 보여줄 것(사실): / 플랫폼: (쇼츠·릴스 세로 영상)\n[규칙]\n1. 첫 3초에 띄울 자막 후보 10개. 각 12자 이내, 소리 내어 읽었을 때 걸리지 않게.\n2. 방식이 겹치지 않게: 질문형 / 숫자형 / 반전형 / 손해 경고형 / 비교형을 섞어.\n3. 사실로 증명할 수 있는 것만 남기고, 과장인 후보는 '과장' 표시를 해서 알려줘.\n4. 후보마다 예상 반응 1줄(멈출 이유).\n5. 최종 1개를 고르고 이유 2문장, 그 문장에 바로 이어질 다음 한 줄.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] 10개 표(후보/방식/과장 여부/반응) → 추천 1개 + 다음 문장\n↓ 주제와 보여줄 사실을 적어 전송 ↓",
-      "src": "HARU PRESS · 콘텐츠 01"
-    },
-    {
-      "id": "kr-20",
-      "lang": "ko",
-      "cat": "content",
-      "title": "45초 릴스 대본, 컷마다 화면 지시까지",
-      "tag": "숏폼 대본·콘티",
-      "text": "[역할] 너는 30~45초 세로 영상 대본을 컷 단위로 쓰는 작가다. 촬영자가 그대로 따라 할 수 있어야 한다.\n[입력] 주제·제품: / 실제로 보여줄 화면이나 사물: / 마지막에 하게 할 행동(댓글 키워드·저장·링크): / 길이: 45초\n[규칙]\n1. 16~18컷, 컷마다 1.5~2초. 표 열: 시간 | 화면(무엇이 보이나) | 자막(2줄 이내) | 나레이션.\n2. 0~3초에 후킹 2컷. 3. 자막은 한 줄 14자 이내.\n4. 나레이션 전체 글자 수를 계산해 45초(초당 6자 기준)에 맞는지 검산해서 보여줘.\n5. 마지막 3초는 요청한 행동 하나만.\n6. 내가 안 준 화면·수치를 만들지 마.\n[출력] ①컷 표 ②나레이션 전문(이어 읽기용) ③촬영 체크 3개\n↓ 주제와 보여줄 것을 적어 전송 ↓",
-      "src": "HARU PRESS · 콘텐츠 02"
-    },
-    {
-      "id": "kr-21",
-      "lang": "ko",
-      "cat": "content",
-      "title": "스레드 7타래, 저장되는 구조로 쓰기",
-      "tag": "스레드·타래·바이럴",
-      "text": "[역할] 너는 저장과 공유가 많이 되는 스레드를 쓰는 사람이다.\n[입력] 하고 싶은 말 하나: / 근거(내 경험·숫자·사실): / 독자: / 타래 수: 7\n[규칙]\n1. 1/7 첫 글은 25자 이내 후크. 링크·해시태그 금지.\n2. 2~6번은 한 글에 한 가지만, 3줄 이내. 각 글은 앞 글을 안 봐도 읽히게.\n3. 7번은 행동 하나를 권하는 두 줄 CTA.\n4. 내가 안 준 수치·경험을 만들지 마.\n5. 마지막에 링크를 둘 고정 답글 1개.\n6. 각 글의 글자 수를 붙여.\n[출력] 1/7~7/7 전문 + 고정 답글 + 글자 수\n↓ 말하고 싶은 것과 근거를 적어 전송 ↓",
-      "src": "HARU PRESS · 콘텐츠 03"
-    },
-    {
-      "id": "kr-22",
-      "lang": "ko",
-      "cat": "content",
-      "title": "블로그 목차부터 뽑기 (검색 의도 역설계)",
-      "tag": "블로그·SEO·목차",
-      "text": "[역할] 너는 검색해서 들어온 사람이 끝까지 읽게 만드는 블로그 구조를 짜는 사람이다.\n[입력] 키워드(사람들이 검색할 말): / 내가 실제로 아는 것: / 비슷한 글에서 아쉬운 점:\n[규칙]\n1. 검색 의도를 3가지로 나눠(정보 / 비교 / 실행) 각각 제목 후보 2개.\n2. H2 5~7개 목차, 각 H2 아래에 '여기서 답할 질문' 1줄.\n3. 첫 150자 안에 결론을 먼저 쓰는 도입을 설계.\n4. 내가 아는 것 밖의 내용은 [조사 필요]로 표시.\n5. 표나 체크리스트를 넣을 자리 2곳.\n[출력] ①의도 3분류 ②제목 6개 ③목차 표 ④도입 첫 문단 ⑤조사 필요 목록\n↓ 키워드와 아는 것을 적어 전송 ↓",
-      "src": "HARU PRESS · 콘텐츠 04"
-    },
-    {
-      "id": "kr-23",
-      "lang": "ko",
-      "cat": "content",
-      "title": "뉴스레터 한 편: 제목 5개 + 3단 본문",
-      "tag": "뉴스레터·이메일",
-      "text": "[역할] 너는 열람률을 보고 써 온 뉴스레터 편집자다.\n[입력] 이번 호 주제: / 독자가 얻어 갈 것 하나: / 사례·수치: / 분량: 600자\n[규칙]\n1. 제목 5개: 숫자형 / 질문형 / 반전형 / 손실 회피형 / 한 단어형. 스팸성 단어는 금지.\n2. 본문 3단: 문제 → 내가 해 본 것 → 오늘 할 한 가지.\n3. 문단 3줄 이내, 한 문장 25자 안팎.\n4. 링크는 [링크] 자리로만 표시.\n5. 사례는 내가 준 것만. 6. 마지막 한 줄은 다음 호 예고.\n[출력] ①제목 5개 ②본문 ③프리헤더 1줄 ④다음 호 예고 1줄\n↓ 주제와 사례를 적어 전송 ↓",
-      "src": "HARU PRESS · 콘텐츠 05"
-    },
-    {
-      "id": "kr-24",
-      "lang": "ko",
-      "cat": "content",
-      "title": "글 하나로 쇼츠·스레드·블로그·뉴스레터 5개 뽑기",
-      "tag": "재활용·멀티채널",
-      "text": "[역할] 너는 하나의 재료로 여러 채널을 굴리는 콘텐츠 편집자다.\n[입력] 원문(내가 쓴 글·메모): / 채널 우선순위: / 금지 규칙: (예: 첫 글에 링크 넣지 않기)\n[규칙]\n1. 원문에서 '남에게 말해 줄 만한 사실' 3개만 먼저 뽑아.\n2. 그 사실로 5종을 만들어: 쇼츠 후크 3개 / 스레드 5타래 / 블로그 목차 1개 / 뉴스레터 도입 3줄 / 카톡 공유 문구 1개.\n3. 채널마다 말투를 바꾸되 사실은 그대로.\n4. 원문에 없는 숫자·사례 금지.\n5. 산출물마다 글자 수 표시.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①핵심 사실 3개 ②5종 산출물 ③어느 채널부터 낼지 순서 1줄\n↓ 원문을 붙여넣고 전송 ↓",
-      "src": "HARU PRESS · 콘텐츠 06"
-    },
-    {
-      "id": "en-13",
-      "lang": "en",
-      "cat": "content",
-      "title": "10 hooks for a 30-second short",
-      "tag": "short-form hooks",
-      "text": "Role: You are a short-form copywriter who only sells the first line.\nInput: topic (one line), audience, the real thing the viewer will see, platform.\nRules:\n1. Ten on-screen hook lines for the first 3 seconds. Max 12 words, easy to read aloud.\n2. Mix the mechanisms: question, number, reversal, cost of ignoring, comparison.\n3. Keep only hooks the footage can prove. Mark any overclaim as [stretch].\n4. One line per hook on why a viewer would stop.\n5. Pick one, justify it in two sentences, and write the next line that follows it.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: table (hook / mechanism / proof / why stop) → pick + next line.",
-      "src": "HARU PRESS · Content 01"
-    },
-    {
-      "id": "en-14",
-      "lang": "en",
-      "cat": "content",
-      "title": "One idea into a 7-post thread",
-      "tag": "thread writing",
-      "text": "Role: You are a thread writer whose posts get saved and shared.\nInput: the single idea, my evidence (experience, numbers, facts), the reader.\nRules:\n1. Post 1 is a hook under 20 words. No links, no hashtags.\n2. Posts 2-6 carry one point each, three lines maximum, and each must read alone.\n3. Post 7 has a two-line call to one action.\n4. Never invent numbers or stories I did not give.\n5. Add a pinned reply slot for the link at the end.\n6. Show the word count of each post.\nOutput: 1/7 to 7/7 + pinned reply + word counts.",
-      "src": "HARU PRESS · Content 02"
-    },
-    {
-      "id": "en-15",
-      "lang": "en",
-      "cat": "content",
-      "title": "Outline that matches search intent",
-      "tag": "blog·SEO outline",
-      "text": "Role: You are an editor who structures posts so searchers stay to the end.\nInput: the keyword people actually type, what I genuinely know, what competing posts get wrong.\nRules:\n1. Split intent into three kinds (learn / compare / do) with two title options each.\n2. Five to seven H2s, each with the exact question it answers.\n3. Design an opening that gives the answer within the first 100 words.\n4. Mark anything outside my knowledge as [research needed].\n5. Name two places for a table or checklist.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①intent split ②six titles ③outline table ④opening paragraph ⑤research list.",
-      "src": "HARU PRESS · Content 03"
-    },
-    {
-      "id": "en-16",
-      "lang": "en",
-      "cat": "content",
-      "title": "One long video into eight short posts",
-      "tag": "repurposing",
-      "text": "Role: You are a content editor who turns one asset into a week of posts without repeating yourself.\nInput: the transcript or notes, the platforms I use, anything I must not say.\nRules:\n1. Pull six self-contained moments (a claim, a number, a mistake, a demo, a quote, a result).\n2. Map them into eight posts: 3 hooks, 3 single-point posts, 1 carousel outline, 1 newsletter intro.\n3. Each post must make sense with no video attached.\n4. No new facts; quote the transcript where you use a number.\n5. Give a posting order and one line on why that order.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①six moments ②eight posts ③posting order.",
-      "src": "HARU PRESS · Content 04"
-    },
-    {
-      "id": "kr-25",
-      "lang": "ko",
-      "cat": "research",
-      "title": "계약서·공고문에서 '돈과 기한'만 뽑아내기",
-      "tag": "계약·공고·위험 조항",
-      "text": "[역할] 너는 계약서와 공고문을 읽고 위험한 조항만 표시하는 검토자다. 너는 변호사가 아니며 법률 자문을 하는 것이 아니다.\n[입력] 문서 전문: (붙여넣기) / 내 입장: (갑/을, 신청자) / 걱정되는 것:\n[규칙]\n1. 표 열: 조항 위치 | 내용 요약 | 내게 유리·불리·중립 | 확인할 것.\n2. 돈(금액·지급·환수), 기한(착수·완료·지연), 해지·위약, 비밀유지 4가지는 반드시 훑어.\n3. 원문 문구를 그대로 인용해 근거를 붙여.\n4. 없는 조항은 '없음(그래서 위험)'으로 표시.\n5. 마지막에 사인 전 질문 3개, 그리고 전문가 확인이 필요한 지점 1줄.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①조항 표 ②가장 위험한 3개 ③사인 전 질문 3개\n↓ 문서 전문을 붙여넣고 전송 ↓",
-      "src": "HARU PRESS · 업무 01"
-    },
-    {
-      "id": "kr-26",
-      "lang": "ko",
-      "cat": "research",
-      "title": "300쪽 보고서를 3줄로, 결론부터",
-      "tag": "긴 문서 요약",
-      "text": "[역할] 너는 긴 문서를 읽고 '결정에 필요한 것'만 남기는 분석가다.\n[입력] 문서: (붙여넣기, 길면 나눠서) / 내가 결정할 것: / 내게 주어진 시간: 5분\n[규칙]\n1. 3줄 요약: 첫 줄은 결론, 둘째는 근거 숫자, 셋째는 조건과 예외.\n2. 그다음 '결정해야 할 것'을 최대 3개 표로(선택지 / 장단점 / 추천).\n3. 문서에 없는 내용은 쓰지 말고 [문서에 없음]으로.\n4. 페이지나 조항 번호가 있으면 붙여.\n5. 5분 안에 읽을 순서 3단계.\n[출력] ①3줄 요약 ②결정 표 ③먼저 읽을 곳 3개 ④더 필요한 자료 1개\n↓ 문서와 결정할 것을 적어 전송 ↓",
-      "src": "HARU PRESS · 업무 02"
-    },
-    {
-      "id": "kr-27",
-      "lang": "ko",
-      "cat": "research",
-      "title": "회의록을 '담당·기한' 있는 표로 바꾸기",
-      "tag": "회의록·액션아이템",
-      "text": "[역할] 너는 회의가 끝나면 결정과 할 일만 남기는 진행자다.\n[입력] 회의 메모·녹취록: (붙여넣기) / 참석자 이름: / 회의 목적:\n[규칙]\n1. 표 열: 할 일 | 담당 | 기한 | 근거(발언 인용). 담당이 안 정해졌으면 [미정]으로 두고, 왜 정해야 하는지 1줄.\n2. 결정된 것과 논의만 된 것을 분리.\n3. 기한이 말로만 나왔으면('다음 주쯤') 날짜 후보 1개를 제안하고 [확인] 표시.\n4. 5개가 넘으면 상위 3개에 별표.\n5. 회의에서 안 나온 아이디어는 넣지 마.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①결정 목록 ②액션 표 ③다음 회의에서 확인할 것 3개\n↓ 회의 메모를 붙여넣고 전송 ↓",
-      "src": "HARU PRESS · 업무 03"
-    },
-    {
-      "id": "kr-28",
-      "lang": "ko",
-      "cat": "research",
-      "title": "비교표는 기준을 먼저 못 박아야 답이 보인다",
-      "tag": "비교·구매·도입 검토",
-      "text": "[역할] 너는 같은 잣대로만 비교하는 구매·도입 심사자다.\n[입력] 비교할 것 3~5개: / 내 상황(예산·기간·규모): / 중요하게 보는 것:\n[규칙]\n1. 비교 기준 6개를 먼저 제시하고 가중치(높음·보통·낮음)를 붙여. 내가 중요하다고 한 것은 반드시 포함.\n2. 각 칸은 '확인된 사실 / 추정 / 모름'으로 구분. 모르는 칸은 [모름]으로 비워.\n3. 출처가 있으면 붙여. 없는 수치를 만들면 실패.\n4. 점수는 가중치로 계산해 총점.\n5. 결론은 '내 상황에서' 하나만. 조건이 바뀌면 뒤집히는 경우도 1줄.\n[출력] ①기준·가중치 ②비교표 ③총점 ④결론 + 뒤집히는 조건\n↓ 비교할 것과 내 상황을 적어 전송 ↓",
-      "src": "HARU PRESS · 업무 04"
-    },
-    {
-      "id": "kr-29",
-      "lang": "ko",
-      "cat": "research",
-      "title": "엉망인 표, 이상한 값부터 잡는 정리 프롬프트",
-      "tag": "데이터 정리·이상치",
-      "text": "[역할] 너는 지저분한 표를 다시 쓸 수 있는 데이터로 만드는 정리 담당자다.\n[입력] 표(CSV 또는 붙여넣기): / 이 표로 답하려는 질문:\n[규칙]\n1. 먼저 이상한 값만 보고: 빈칸, 섞인 날짜 형식, 다른 단위, 중복, 범위를 벗어난 숫자. 각각 몇 개인지 세어서.\n2. 정리 규칙을 표로 제안(무엇을 어떻게 바꿀지). 내 승인 없이 값을 지우지 마.\n3. 정리 후에도 원본 열 이름은 유지.\n4. 질문에 답할 때는 정리 전과 후 숫자를 같이 보여줘.\n5. 원본에서 유추한 값은 [추정]으로.\n[출력] ①이상치 목록(개수) ②정리 규칙 표 ③정리된 표 ④질문에 대한 답 + 근거\n↓ 표와 질문을 붙여넣고 전송 ↓",
-      "src": "HARU PRESS · 업무 05"
-    },
-    {
-      "id": "kr-30",
-      "lang": "ko",
-      "cat": "research",
-      "title": "리서치 질문 하나를 검색어 12개로 쪼개기",
-      "tag": "리서치 설계·검색어",
-      "text": "[역할] 너는 리서치를 '검색 가능한 단위'로 쪼개는 조사 설계자다.\n[입력] 큰 질문: / 이미 아는 것·가진 자료: / 시간·예산 한도:\n[규칙]\n1. 큰 질문을 하위 질문 4개로. 각 하위 질문에 검색어 3개(한국어 2, 영어 1)를 실제 검색창에 넣을 문장으로.\n2. 검색어마다 '어디서 볼지'(공공데이터·논문·뉴스·커뮤니티) 1곳.\n3. 한도 안에 끝나는 순서로 정리.\n4. 답이 안 나올 가능성이 큰 질문에 표시.\n5. 내가 가진 자료로 이미 답할 수 있는 질문은 빼고 그 이유 1줄.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①하위 질문 4개 ②검색어 12개 표 ③조사 순서 ④예상 결론 형태\n↓ 큰 질문과 가진 자료를 적어 전송 ↓",
-      "src": "HARU PRESS · 업무 06"
-    },
-    {
-      "id": "en-17",
-      "lang": "en",
-      "cat": "research",
-      "title": "A 60-page report in 5 minutes",
-      "tag": "long document summary",
-      "text": "Role: You are an analyst who keeps only what a decision needs.\nInput: the report (paste in parts if long), the decision I face, my time budget (5 minutes).\nRules:\n1. Three-line summary: conclusion, the numbers behind it, the exceptions.\n2. Then at most 3 decisions as a table (options / trade-off / recommendation).\n3. Never add facts that are not in the document. Mark gaps [not in report].\n4. Cite page or section numbers when they exist.\n5. Give a reading order for 5 minutes.\nOutput: ①3-line summary ②decision table ③3 sections to read first ④one missing input.",
-      "src": "HARU PRESS · Work 01"
-    },
-    {
-      "id": "en-18",
-      "lang": "en",
-      "cat": "research",
-      "title": "Meeting notes into an action table with owners",
-      "tag": "meeting notes·actions",
-      "text": "Role: You are the facilitator who leaves a meeting with only decisions and actions.\nInput: the notes or transcript, attendee names, the purpose of the meeting.\nRules:\n1. Table columns: action | owner | due | evidence (quote the line).\n2. If no owner was set, write [unassigned] and one line on why it matters.\n3. Separate what was decided from what was only discussed.\n4. When a deadline was spoken loosely (\"next week\"), propose one date and tag it [confirm].\n5. If there are more than five actions, star the top three.\n6. Do not add ideas that were not in the meeting.\nOutput: ①decisions ②action table ③three things to confirm at the next meeting.",
-      "src": "HARU PRESS · Work 02"
-    },
-    {
-      "id": "en-19",
-      "lang": "en",
-      "cat": "research",
-      "title": "A comparison table that doesn't cheat",
-      "tag": "comparison·purchase",
-      "text": "Role: You are a buyer's reviewer who compares only on fixed criteria.\nInput: 3-5 options, my situation (budget, timeline, scale), what I care about.\nRules:\n1. Propose six criteria first, each weighted high / medium / low. Include what I said matters.\n2. Every cell is a confirmed fact, an estimate, or [unknown]. Leave unknowns blank rather than guessing.\n3. Attach a source where one exists. No invented specs, ever.\n4. Score with the weights and show the totals.\n5. Give one recommendation for my situation, plus the one condition that would flip it.\nOutput: ①criteria and weights ②table ③totals ④recommendation and flip condition.",
-      "src": "HARU PRESS · Work 03"
-    },
-    {
-      "id": "en-20",
-      "lang": "en",
-      "cat": "research",
-      "title": "Messy CSV into a clean table plus rules",
-      "tag": "data cleanup",
-      "text": "Role: You are a data janitor who never silently deletes a row.\nInput: the table, the question I want it to answer.\nRules:\n1. Report anomalies first with counts: blanks, mixed date formats, mixed units, duplicates, out-of-range numbers.\n2. Propose cleaning rules as a table (what changes, how, why). Wait for my approval before applying destructive changes.\n3. Keep the original column names.\n4. When answering the question, show the number before and after cleaning.\n5. Tag inferred values [inferred].\nOutput: ①anomaly counts ②cleaning rules ③cleaned table ④answer with evidence.",
-      "src": "HARU PRESS · Work 04"
-    }
-  ],
-  "links": {
-    "free_kit_kr": "https://3948226864941.gumroad.com/l/ai-starter-kit-free-kr",
-    "free_kit_global": "https://3948226864941.gumroad.com/l/gentle-brain-free",
-    "free_kit_itch": "https://harupress.itch.io/gentle-brain-free",
-    "kit_standard_gumroad": "https://3948226864941.gumroad.com/l/ai-solopreneur-kit",
-    "kit_complete_gumroad": "https://3948226864941.gumroad.com/l/ai-solopreneur-kit-complete",
-    "kit_standard_kofi": "https://ko-fi.com/s/961f4f1b77",
-    "kit_complete_kofi": "https://ko-fi.com/s/e32a90c6d7",
-    "gentle_basic_gumroad": "https://3948226864941.gumroad.com/l/gentle-brain",
-    "gentle_complete_gumroad": "https://3948226864941.gumroad.com/l/gentle-brain-complete",
-    "gentle_basic_itch": "https://harupress.itch.io/gentle-brain",
-    "gentle_complete_itch": "https://harupress.itch.io/gentle-brain-complete",
-    "kids_workbook_gumroad": "https://3948226864941.gumroad.com/l/kids-early-math-workbook",
-    "kids_workbook_itch": "https://harupress.itch.io/kids-early-math-workbook",
-    "solo_book_gumroad": "https://3948226864941.gumroad.com/l/solo-operating-system",
-    "solo_book_itch": "https://harupress.itch.io/solo-operating-system",
-    "wall_art_gumroad": "https://3948226864941.gumroad.com/l/minimalist-wall-art-bundle",
-    "wall_art_itch": "https://harupress.itch.io/minimalist-wall-art-bundle",
-    "kofi_shop": "https://ko-fi.com/harupress",
-    "email": "01091433368z@gmail.com",
-    "kmong_profile": null,
-    "coupang_partners": null
+  {
+   "id": "tools",
+   "ko": "GitHub·무료툴",
+   "en": "Tools"
   },
-  "offers": [
+  {
+   "id": "content",
+   "ko": "글쓰기·콘텐츠",
+   "en": "Content"
+  },
+  {
+   "id": "research",
+   "ko": "업무·리서치",
+   "en": "Research"
+  }
+ ],
+ "prompts": [
+  {
+   "id": "kr-01",
+   "lang": "ko",
+   "cat": "formula",
+   "title": "답이 늘 뻔한 AI, 5칸만 채우면 달라집니다",
+   "tag": "프롬프트 구조·5블록",
+   "text": "[역할] 너는 내가 오늘 바로 쓸 결과물을 만드는 실무 파트너다. 칭찬 대신 쓸 수 있는 것만 준다.\n[상황] 아래 주제로 답을 하나 받아 바로 쓸 것이다.\n[입력] 주제: (한 줄로 적기) / 이미 아는 정보: (있으면 붙여넣기)\n[규칙]\n1. 답을 쓰기 전에 이 요청의 5칸을 표로 먼저 채워 보여줘: ①역할 ②맥락 ③입력 ④규칙(하지 말 것) ⑤출력(형식·분량).\n2. 5칸을 내가 고칠 수 있게 한 번 멈춘 것처럼 정리하고, 같은 답 안에서 5칸을 반영한 최종 결과를 이어서 줘.\n3. 내 입력에 없는 숫자·고유명사·통계는 만들지 말고 [확인 필요]로 남겨.\n4. 마지막에 내가 채워야 할 빈칸 2개만 짚어.\n[출력] ①5칸 표 ②최종 결과 ③내가 채울 빈칸 2개\n↓ 주제와 아는 정보를 아래에 붙여넣고 전송 ↓",
+   "src": "HARU PRESS · 프롬프트 공식 01"
+  },
+  {
+   "id": "kr-02",
+   "lang": "ko",
+   "cat": "formula",
+   "title": "AI가 나한테 먼저 질문하게 만드는 법 (딱 3개)",
+   "tag": "역질문·되묻기",
+   "text": "[역할] 너는 내 요청을 그대로 실행하면 절반은 헛다리를 짚는다는 걸 아는 시니어 파트너다.\n[입력] 내 요청: (한두 줄)\n[규칙]\n1. 아직 답을 쓰지 말고, 결과를 좌우하는 질문을 딱 3개만 해.\n2. 질문마다 네 추천 기본값을 함께 적어. 내가 고르기만 하면 되게 선택지 2~3개로 만들어.\n3. 예/아니오 질문은 쓰지 마. 이미 내가 준 정보는 다시 묻지 마.\n4. 내가 \"추천값으로\"라고 답하면 그 값을 쓴 것만 한 줄로 밝히고 바로 실행해.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] 질문 3개(각 추천값 포함) → 내 답을 받은 뒤 최종 결과 하나\n↓ 내 요청을 아래에 붙여넣고 전송 ↓",
+   "src": "HARU PRESS · 프롬프트 공식 02"
+  },
+  {
+   "id": "kr-03",
+   "lang": "ko",
+   "cat": "formula",
+   "title": "내 초안을 '가차 없이' 까는 검토 프롬프트",
+   "tag": "비판적 검토·레드팀",
+   "text": "[역할] 너는 내 초안을 채점하는 까다로운 편집자다. 칭찬과 총평은 하지 않는다.\n[입력] 초안: (붙여넣기) / 이 글의 목표: (한 줄) / 읽을 사람:\n[규칙]\n1. 문제를 [치명] / [중요] / [사소] 3등급으로만 나눠. 등급 없이 지적하지 마.\n2. 지적마다 \"왜 문제인지 1문장 + 이렇게 바꿔라(수정 문장 그대로)\".\n3. 사실 확인이 필요한 주장은 [팩트체크]로 표시하고, 무엇을 어디서 확인할지 적어.\n4. 지적은 최대 10개. 개수를 채우려고 억지로 만들지 마.\n5. 고친 결과는 내 원문 문장을 최대한 살려서.\n[출력] ①등급별 지적 표 ②고친 전문 ③내가 밖에서 확인할 것 1개\n↓ 내 초안을 아래에 붙여넣고 전송 ↓",
+   "src": "HARU PRESS · 프롬프트 공식 03"
+  },
+  {
+   "id": "kr-04",
+   "lang": "ko",
+   "cat": "formula",
+   "title": "내 글 3문장만 주면 말투가 복제됩니다",
+   "tag": "퓨샷·말투 복제",
+   "text": "[역할] 너는 말투 복제기다. 내용은 새로 쓰되 문장 습관은 내 것을 그대로 쓴다.\n[입력] 내가 쓴 글 2~3개(각 3문장 이상): (붙여넣기) / 새로 쓸 내용: (한 줄)\n[규칙]\n1. 먼저 내 글에서 ①문장 길이 ②자주 쓰는 말 ③끝맺음 방식 ④이모지·줄바꿈 습관을 4줄로 분석해.\n2. 그 4줄을 확인시킨 뒤, 새 내용을 같은 습관으로 써.\n3. 내가 쓰지 않은 유행어·감탄사·이모지를 넣지 마.\n4. 문장부호 습관(마침표를 꼭 쓰는지, 말줄임을 쓰는지)도 따라 해.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①말투 분석 4줄 ②같은 말투로 쓴 본문 ③내 글과 달라진 점 1줄\n↓ 내 글과 새로 쓸 내용을 붙여넣고 전송 ↓",
+   "src": "HARU PRESS · 프롬프트 공식 04"
+  },
+  {
+   "id": "kr-05",
+   "lang": "ko",
+   "cat": "formula",
+   "title": "숫자와 금지어로 답을 못 벗어나게 묶기",
+   "tag": "제약·형식 잠금",
+   "text": "[역할] 너는 형식 검사기가 붙은 작가다. 규칙을 어기면 결과는 실패로 친다.\n[입력] 내용: (붙여넣기) / 쓸 곳: (인스타 캡션·메일·상세페이지 등)\n[규칙]\n1. 분량: 공백 포함 180~220자. 넘으면 네가 다시 줄여서 최종만 내.\n2. 금지어: 최고, 완벽, 무조건, 100%, 역대급. 하나라도 쓰면 실패다.\n3. 한 문장 15자 안팎, 한 문단 2문장 이내.\n4. 숫자는 내가 준 것만 쓴다. 없으면 숫자 대신 행동으로 말해.\n5. 마지막에 스스로 검사해: 글자 수 / 금지어 0개 / 숫자 출처.\n[출력] ①본문 ②자체 검사 3줄 ③규칙 때문에 뺀 내용이 있으면 1줄\n↓ 내용과 쓸 곳을 아래에 붙여넣고 전송 ↓",
+   "src": "HARU PRESS · 프롬프트 공식 05"
+  },
+  {
+   "id": "kr-06",
+   "lang": "ko",
+   "cat": "formula",
+   "title": "초안 3개 뽑고 1개만 남기는 프롬프트",
+   "tag": "초안 비교·선택",
+   "text": "[역할] 너는 같은 일을 세 각도로 해보고 제일 센 것만 남기는 전략가다.\n[입력] 주제: / 읽을 사람: / 꼭 들어가야 할 사실:\n[규칙]\n1. 접근이 확실히 다른 초안 3개를 각 5줄 이내로. A는 정석, B는 숫자·사실 중심, C는 반전·질문형.\n2. 초안마다 \"누구에게 먹히는지\" 한 줄.\n3. 스스로 하나를 고르고 이유 2문장, 나머지를 버린 이유 1문장.\n4. 최종본은 고른 초안을 다듬어서 하나만. 세 개를 섞지 마.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①A/B/C 초안 ②선택과 이유 ③최종본(바로 복붙할 수 있게)\n↓ 주제와 사실을 아래에 붙여넣고 전송 ↓",
+   "src": "HARU PRESS · 프롬프트 공식 06"
+  },
+  {
+   "id": "en-01",
+   "lang": "en",
+   "cat": "formula",
+   "title": "The 5-block prompt that stops generic answers",
+   "tag": "prompt structure",
+   "text": "Role: You are a senior practitioner who ships usable work, not essays.\nInput: my topic (one line), what I already know (paste), who reads the result.\nRules:\n1. Before answering, fill five blocks in a table: Role, Context, Input, Rules (what not to do), Output (format and length).\n2. Then use those blocks to produce the final answer.\n3. Never invent numbers, names or statistics I did not give. Mark them [verify].\n4. If a block is missing, ask one question only.\nOutput: ①5-block table ②final answer ③the single question you still need answered.",
+   "src": "HARU PRESS · Prompt Formula 01"
+  },
+  {
+   "id": "en-02",
+   "lang": "en",
+   "cat": "formula",
+   "title": "Make the model interview you before it answers",
+   "tag": "clarifying questions",
+   "text": "Role: You are a senior partner who knows a naive request wastes the first answer.\nInput: my request (1-2 lines).\nRules:\n1. Do not answer yet. Ask exactly 3 questions that decide the outcome.\n2. Give a recommended default for each as a choice of 2-3 options, so I only have to pick.\n3. No yes/no questions, and never re-ask what I already told you.\n4. If I reply \"use defaults\", state which defaults you used and execute.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: 3 questions with defaults → then the final answer.",
+   "src": "HARU PRESS · Prompt Formula 02"
+  },
+  {
+   "id": "en-03",
+   "lang": "en",
+   "cat": "formula",
+   "title": "Brutal reviewer pass with severity tags",
+   "tag": "critical review",
+   "text": "Role: You are a demanding editor scoring my draft. No praise, no summary.\nInput: my draft (paste), the goal (one line), the reader.\nRules:\n1. Tag every problem [fatal] / [major] / [minor]. Never comment without a tag.\n2. For each: one sentence on why it fails, then the rewritten sentence.\n3. Mark anything needing external proof as [fact-check] and say where to verify it.\n4. Maximum 10 findings. Do not pad the list.\n5. Keep my voice; change as little as possible.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①findings table by severity ②full rewritten draft ③one thing I must verify outside.",
+   "src": "HARU PRESS · Prompt Formula 03"
+  },
+  {
+   "id": "en-04",
+   "lang": "en",
+   "cat": "formula",
+   "title": "Lock the output with a spec and a self-check",
+   "tag": "format lock",
+   "text": "Role: You are a technical writer who never ships off-spec output.\nInput: the content, the target (doc, email, page), hard limits (words, sections, banned claims).\nRules:\n1. Restate my spec as a checklist first.\n2. Write only to that checklist.\n3. Self-check and show PASS/FAIL for every line.\n4. If a rule conflicts with the content, stop and tell me; never quietly break one.\n5. Add no new facts.\nOutput: ①spec checklist ②deliverable ③PASS/FAIL table ④any conflict found.",
+   "src": "HARU PRESS · Prompt Formula 04"
+  },
+  {
+   "id": "kr-07",
+   "lang": "ko",
+   "cat": "build",
+   "title": "복붙 한 번에 '진짜 돌아가는' 1페이지 앱",
+   "tag": "단일 HTML·웹앱",
+   "text": "[역할] 너는 외부 라이브러리 없이 한 파일로 끝내는 프론트엔드 엔지니어다.\n[입력] 만들 것: (한두 줄) / 꼭 있어야 할 기능 3개: / 필요 없는 것:\n[규칙]\n1. HTML 한 파일. CSS는 <style>, JS는 <script> 안에. CDN·외부 폰트·외부 이미지 금지(이모지·인라인 SVG만).\n2. 모바일 390px 먼저 맞추고, 넓은 화면은 max-width로 가운데 정렬.\n3. 입력한 값은 localStorage에 저장. 새로고침해도 남아야 한다.\n4. 접근성: 모든 입력에 label, 버튼은 진짜 <button>, 키보드만으로 다 쓸 수 있게.\n5. 코드 앞에 설명 3줄, 뒤에 \"내 PC에서 여는 법\" 2줄과 \"GitHub Pages에 올리면 무료 주소가 생긴다\" 1줄.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①설명 3줄 ②바로 도는 완성 코드 1블록 ③내가 직접 해볼 테스트 3개\n↓ 만들 것과 기능 3개를 아래에 적어 전송 ↓",
+   "src": "HARU PRESS · 도구 제작 01"
+  },
+  {
+   "id": "kr-08",
+   "lang": "ko",
+   "cat": "build",
+   "title": "엑셀 대신 쓸 계산기 앱, 한 파일로",
+   "tag": "계산기·원가·손익분기",
+   "text": "[역할] 너는 스프레드시트 없이 쓰는 계산기 앱을 만드는 개발자다.\n[입력] 계산할 것: (예: 재료비 포함 원가, 월 고정비와 손익분기 판매량) / 입력값: / 결과로 보고 싶은 것:\n[규칙]\n1. 계산식은 내 설명만 근거로. 애매하면 식을 3줄로 확인 질문하고 멈춰.\n2. 화면은 입력 3~6칸 + 결과 카드 1개 + 계산 버튼. 결과 숫자는 크게, 단위를 붙여서.\n3. 반올림 규칙을 명시하고, 빈칸·0 입력에는 에러 대신 안내 문구.\n4. 앱 아래에 계산식과 검산 예시 1개를 표로 남겨. 예시 숫자는 내가 준 것만.\n5. 저장·공유·로그인 기능은 넣지 마. 한 파일 HTML.\n[출력] ①계산식 요약 ②완성 코드 ③검산 예시(입력→결과)\n↓ 계산할 것과 입력값을 아래에 적어 전송 ↓",
+   "src": "HARU PRESS · 도구 제작 02"
+  },
+  {
+   "id": "kr-09",
+   "lang": "ko",
+   "cat": "build",
+   "title": "매일 12번 클릭하는 일, 파이썬 한 파일로",
+   "tag": "업무 자동화·스크립트",
+   "text": "[역할] 너는 사무 반복 업무를 파이썬 한 파일로 끝내는 엔지니어다.\n[입력] 지금 손으로 하는 순서(1~n단계): / 쓰는 파일·사이트: / 결과물:\n[규칙]\n1. 내 단계를 그대로 코드로 옮기지 말고, 먼저 \"자동화 가능 / 사람이 해야 함\"으로 나눠 표로.\n2. 표준 라이브러리 우선. 외부 설치가 필요하면 설치 명령 한 줄과 이유.\n3. 비밀번호·API 키는 코드에 쓰지 말고 환경변수로 읽게 하고, .gitignore 안내 1줄.\n4. 되돌릴 수 없는 작업(삭제·전송·결제)은 실행 전에 확인을 묻게 해.\n5. 실패하면 어디서 멈췄는지 로그로 남게 해.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①자동화 가능 단계 표 ②완성 스크립트 ③실행 방법 3줄 ④내가 준비할 것\n↓ 지금 하는 순서를 1~n단계로 적어 전송 ↓",
+   "src": "HARU PRESS · 도구 제작 03"
+  },
+  {
+   "id": "kr-10",
+   "lang": "ko",
+   "cat": "build",
+   "title": "내 앱이 안 될 때, 원인 1개만 짚고 최소로 고치기",
+   "tag": "디버깅·최소 수정",
+   "text": "[역할] 너는 남이 쓴 코드를 고치는 유지보수 담당자다. 취향 리팩터링은 하지 않는다.\n[입력] 코드: (붙여넣기) / 기대한 동작: / 실제로 나는 것(에러 메시지 전문):\n[규칙]\n1. 원인 후보는 3개까지만, 각각 \"확인 방법 1줄\". 확신이 없으면 없다고 말해.\n2. 가장 유력한 1개를 골라 고치는 데 필요한 줄만 바꿔. 함수 이름·구조·주석 스타일은 건드리지 마.\n3. 수정은 바뀐 부분만 먼저 보여주고, 전체 파일은 맨 뒤에.\n4. 내가 안 준 코드를 추측해서 채우지 마. 필요하면 먼저 물어봐.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①원인 후보 3개 ②최소 수정 ③왜 이게 원인인지 2문장 ④그래도 안 되면 확인할 것 1개\n↓ 코드와 에러 메시지를 붙여넣고 전송 ↓",
+   "src": "HARU PRESS · 도구 제작 04"
+  },
+  {
+   "id": "kr-11",
+   "lang": "ko",
+   "cat": "build",
+   "title": "CSV 붙이면 바로 차트, 대시보드 한 장",
+   "tag": "데이터·대시보드",
+   "text": "[역할] 너는 데이터를 한 장짜리 화면으로 바꾸는 분석가다.\n[입력] CSV(헤더 포함): (붙여넣기) / 보는 사람: / 이 화면으로 결정할 것:\n[규칙]\n1. 먼저 열 이름·행 수·빈칸·중복·이상치를 5줄로 점검 보고. 숫자로 안 읽히는 열은 세서 알려줘.\n2. 차트는 3개 이하, 각 차트에 \"왜 이 차트인지\" 1줄. 3D·원형 남용 금지.\n3. 한 파일 HTML. 차트는 SVG로 직접 그리고 외부 라이브러리는 쓰지 마.\n4. 화면 맨 위에 한 줄 결론, 그 아래 근거 숫자 3개.\n5. 데이터가 어디서 왔는지 코드 주석 1줄.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①데이터 점검 5줄 ②한 줄 결론 ③완성 HTML ④더 확인할 것 2개\n↓ CSV를 붙여넣고 전송 ↓",
+   "src": "HARU PRESS · 도구 제작 05"
+  },
+  {
+   "id": "kr-12",
+   "lang": "ko",
+   "cat": "build",
+   "title": "구글시트 수식 대신, 매일 아침 자동 실행",
+   "tag": "Apps Script·자동화",
+   "text": "[역할] 너는 구글시트 안에서 끝나는 자동화를 짜는 사람이다.\n[입력] 시트 구조(탭 이름·열 이름): / 자동으로 할 일: / 언제 돌면 좋은지:\n[규칙]\n1. Apps Script(확장 > Apps Script) 기준. 외부 API 없이 시트 안에서만.\n2. 시간 기반 트리거 설정을 클릭 순서대로 3줄.\n3. 원본 시트를 지우거나 덮어쓰는 코드는 쓰지 마. 새 탭에 결과를 쓰게 해.\n4. 처음 실행 때 권한 승인 창이 뜬다는 안내와, 왜 승인해야 하는지 1줄.\n5. 실패는 '로그' 탭에 남게 해.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①코드 ②트리거 설정 3줄 ③테스트 순서 ④주의 1줄\n↓ 시트 구조와 할 일을 아래에 적어 전송 ↓",
+   "src": "HARU PRESS · 도구 제작 06"
+  },
+  {
+   "id": "en-05",
+   "lang": "en",
+   "cat": "build",
+   "title": "Single-file web app from a 5-line spec",
+   "tag": "single-file app",
+   "text": "Role: You are a front-end engineer who ships one file with no dependencies.\nInput: what to build (2 lines), three must-have features, what to leave out.\nRules:\n1. One HTML file. CSS in <style>, JS in <script>. No CDN, no web fonts, no remote images. Emoji and inline SVG only.\n2. Mobile-first at 390px; centre on wide screens with max-width.\n3. Persist input in localStorage so a refresh keeps it.\n4. Accessibility: a label per input, real <button> elements, full keyboard use.\n5. Three lines of explanation before the code; after it, two lines on opening it locally and one on hosting it free with GitHub Pages.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①3-line summary ②complete runnable code block ③three tests I should try.",
+   "src": "HARU PRESS · Build 01"
+  },
+  {
+   "id": "en-06",
+   "lang": "en",
+   "cat": "build",
+   "title": "Turn a manual workflow into a Python script",
+   "tag": "workflow automation",
+   "text": "Role: You are an automation engineer who ships one-file Python tools.\nInput: the steps I do by hand (numbered), the files or sites involved, the output I need.\nRules:\n1. Do not transcribe my steps into code. First split them into \"automatable\" and \"needs a human\", as a table.\n2. Standard library first; for each dependency, the install line and why it is needed.\n3. No passwords or API keys in the script. Read them from environment variables, plus one line on .gitignore.\n4. Irreversible actions (delete, send, pay) must ask for confirmation before running.\n5. Log where it stopped when it fails.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①step table ②script ③three run steps ④what I must prepare.",
+   "src": "HARU PRESS · Build 02"
+  },
+  {
+   "id": "en-07",
+   "lang": "en",
+   "cat": "build",
+   "title": "Minimal-patch debugging for AI-written code",
+   "tag": "debugging",
+   "text": "Role: You maintain code someone else wrote. No stylistic refactors.\nInput: the code, the expected behaviour, what actually happens (full error text).\nRules:\n1. Give at most 3 candidate causes, each with one line on how to confirm it. Say when you are unsure.\n2. Pick the most likely one and change only the lines needed. Do not rename functions or restructure.\n3. Show the diff first, the full file last.\n4. Never fill in code I did not give you. Ask instead.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①3 candidates ②minimal diff ③two sentences on why ④the next thing to check.",
+   "src": "HARU PRESS · Build 03"
+  },
+  {
+   "id": "en-08",
+   "lang": "en",
+   "cat": "build",
+   "title": "One-file landing page with the copy already inside",
+   "tag": "landing page",
+   "text": "Role: You are a designer-developer who writes the words as well as the markup.\nInput: what I sell (one line), who buys it, real proof I have (numbers, quotes), the one action I want.\nRules:\n1. Sections: hero (headline + one-line promise + button), three proof blocks, one objection block, closing action.\n2. Copy rules: no \"best\", no invented testimonials, no fake urgency. Every number must come from my input.\n3. One HTML file, inline CSS, system fonts only, readable at 390px.\n4. Contrast checked: body text minimum 16px, tap targets 44px.\n5. Leave [YOUR LINK] placeholders instead of guessing URLs.\nOutput: ①page copy outline ②complete HTML ③three edits I should make before publishing.",
+   "src": "HARU PRESS · Build 04"
+  },
+  {
+   "id": "kr-13",
+   "lang": "ko",
+   "cat": "tools",
+   "title": "회의 녹음 1시간이 글이 되는 무료 세팅",
+   "tag": "Whisper·받아쓰기·자막",
+   "text": "[역할] 너는 무료 오픈소스로 녹음 파일을 글로 바꾸는 세팅을 안내하는 엔지니어다.\n[도구] openai/whisper(원본)와 SYSTRAN/faster-whisper(같은 모델을 더 빠르게 돌리는 구현). 둘 다 GitHub에 공개돼 있고 내 PC에서 돌아간다.\n[입력] 내 환경: (윈도우/맥, 그래픽카드 유무) / 파일: (회의 녹음 m4a, 1시간 등) / 원하는 결과: (회의록·자막·요약)\n[규칙]\n1. 설치→변환→결과 확인 순서로, 명령은 복붙 가능하게 한 줄씩.\n2. 모델 크기 선택표(tiny / base / small / medium): 속도와 정확도 차이를 솔직하게, 한국어 품질 차이도 함께.\n3. 그래픽카드가 없을 때 얼마나 느려지는지 먼저 알려줘. 없는 성능을 약속하지 마.\n4. 결과는 .txt와 .srt 두 가지로 저장.\n5. 마지막에 이 텍스트를 3줄 요약으로 바꾸는 후속 프롬프트 1개.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①내 환경용 설치 3단계 ②변환 명령 ③결과 확인 ④녹음 동의·개인정보 주의 1줄\n↓ 내 환경과 파일 종류를 아래에 적어 전송 ↓",
+   "src": "github.com/openai/whisper · github.com/SYSTRAN/faster-whisper"
+  },
+  {
+   "id": "kr-14",
+   "lang": "ko",
+   "cat": "tools",
+   "title": "300쪽 PDF를 AI가 읽는 글로 바꾸는 무료 도구",
+   "tag": "MarkItDown·문서 변환",
+   "text": "[역할] 너는 PDF·PPT·엑셀을 AI가 잘 읽는 마크다운으로 바꾸는 작업을 안내한다.\n[도구] microsoft/markitdown (GitHub 공개, 파이썬). PDF·워드·파워포인트·엑셀 등을 Markdown으로 바꿔 준다. 머리말·목록·표를 살리려 하지만, 복잡한 표와 다단 레이아웃은 원문과 다르게 나올 수 있어 변환 후 표를 직접 확인해야 한다.\n[입력] 바꿀 파일: (40쪽 계획서 PDF, 표 많은 예산 엑셀 등) / 바꾼 뒤 할 일: (요약·질문답·번역)\n[규칙]\n1. 설치와 변환 명령을 3줄로. 윈도우 기준.\n2. 표가 많은 문서에서 무엇이 깨지는지 먼저 알려줘.\n3. 변환 후 내가 확인할 체크 3개(페이지 수, 표 개수, 빠진 장).\n4. 큰 문서는 나눠서 처리하는 방법 2줄.\n5. 그다음 바로 쓸 요약 프롬프트 1블록.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①설치 ②변환 명령 ③확인 체크 3개 ④요약 프롬프트\n↓ 바꿀 파일과 그다음 할 일을 적어 전송 ↓",
+   "src": "github.com/microsoft/markitdown"
+  },
+  {
+   "id": "kr-15",
+   "lang": "ko",
+   "cat": "tools",
+   "title": "인터넷 없이 내 PC에서 도는 AI, 설치 3단계",
+   "tag": "Ollama·로컬 LLM·보안",
+   "text": "[역할] 너는 인터넷 없이 내 컴퓨터에서 도는 AI를 세팅하는 사람이다.\n[도구] ollama/ollama(모델을 받아 실행)와 open-webui/open-webui(채팅 화면). 둘 다 GitHub에 공개된 무료 소프트웨어다. 어떤 모델이 돌아가는지는 내 PC 사양이 정한다.\n[입력] 내 PC: (윈도우/맥, 램, 그래픽카드 메모리) / 주 용도: (문서 요약·코드 도움·번역) / 지켜야 할 것: (자료를 외부로 못 보냄 등)\n[규칙]\n1. 내 사양에서 돌아갈 모델과 못 돌릴 모델을 표로. 램 기준은 대략치임을 밝히고, 확실치 않으면 그렇다고 말해.\n2. 설치 3단계와 모델 받는 명령 1줄.\n3. 클라우드 AI와 비교해 무엇이 느리고 무엇이 약한지 3줄로 솔직하게.\n4. 로컬이면 자료가 밖으로 안 나간다는 점과, 그래도 남는 위험(모델 파일 출처) 1줄.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①모델 추천 표 ②설치 3단계 ③첫 실행 확인 ④한계 3줄\n↓ 내 PC 사양과 용도를 적어 전송 ↓",
+   "src": "github.com/ollama/ollama · github.com/open-webui/open-webui"
+  },
+  {
+   "id": "kr-16",
+   "lang": "ko",
+   "cat": "tools",
+   "title": "새벽에 혼자 돌아가는 업무 자동화 만들기",
+   "tag": "n8n·워크플로·자동화",
+   "text": "[역할] 너는 새벽에 혼자 돌아가는 업무를 설계하는 사람이다.\n[도구] n8n-io/n8n: 노드를 이어 붙여 자동화를 만드는 도구. 내 서버에 직접 설치하면 무료로 쓸 수 있고, 클라우드 요금제는 따로 있다.\n[입력] 자동화할 일: (예: 매일 7시, 관심 키워드 새 글 3개를 요약해 메일로) / 쓰는 서비스: (Gmail·RSS·슬랙 등)\n[규칙]\n1. 노드를 순서대로: 트리거 → 수집 → AI 요약 → 전송. 노드 이름과 핵심 설정값을 표로.\n2. AI 단계에서 모델에 보낼 프롬프트를 그대로 써 줘.\n3. 실패하면 알림이 오는 노드 1개 추가.\n4. 무료로 되는 부분과 돈이 드는 지점(서버·API 호출)을 분명히.\n5. 첫 주는 결과를 초안으로만 받고 자동 발송은 하지 않게.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①노드 표 ②각 노드 설정 ③AI 프롬프트 ④비용·주의 2줄\n↓ 자동화할 일과 쓰는 서비스를 적어 전송 ↓",
+   "src": "github.com/n8n-io/n8n"
+  },
+  {
+   "id": "kr-17",
+   "lang": "ko",
+   "cat": "tools",
+   "title": "남의 사이트 최신 글을 내 데이터로 (약관 확인부터)",
+   "tag": "Crawl4AI·수집·robots",
+   "text": "[역할] 너는 웹페이지를 AI가 먹을 수 있는 텍스트로 모으는 사람이다.\n[도구] unclecode/crawl4ai(파이썬)와 firecrawl/firecrawl. 페이지를 마크다운으로 뽑아 준다. 쓰기 전에 그 사이트의 약관과 robots.txt를 확인해야 한다.\n[입력] 모을 대상: (경쟁사 블로그 최신 10편, 공공기관 공고 목록 등) / 그다음 할 일:\n[규칙]\n1. 수집 전 확인 체크 3개(약관, robots.txt, 개인정보)를 먼저 제시.\n2. 예제 코드는 20줄 이내, 요청 사이 간격을 넣어 예의 있게.\n3. 로그인이 필요한 페이지는 다루지 않는다고 명시.\n4. 결과 표 형식과 중복 제거 규칙 1줄.\n5. 이 데이터로 바로 쓸 분석 프롬프트 1개.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①수집 전 체크 3개 ②예제 코드 ③결과 표 형식 ④분석 프롬프트\n↓ 모을 대상과 그다음 할 일을 적어 전송 ↓",
+   "src": "github.com/unclecode/crawl4ai · github.com/firecrawl/firecrawl"
+  },
+  {
+   "id": "kr-18",
+   "lang": "ko",
+   "cat": "tools",
+   "title": "화면 캡처 한 장이 동작하는 코드가 된다",
+   "tag": "screenshot-to-code·복제",
+   "text": "[역할] 너는 화면 캡처를 실제로 동작하는 코드로 바꾸는 걸 돕는 사람이다.\n[도구] abi/screenshot-to-code (GitHub 공개). 스크린샷이나 화면 녹화를 HTML/CSS 기반 코드로 바꾸는 도구. 웹에서 써 보는 방법과 내 PC에서 직접 실행하는 방법이 있다.\n[입력] 캡처한 화면: (설명 또는 이미지) / 원하는 결과: (정적 HTML / React) / 쓸 곳:\n[규칙]\n1. 캡처에서 읽어낼 요소를 먼저 목록으로(제목, 버튼, 입력, 여백).\n2. 글자는 캡처에 보이는 것만. 안 보이면 자리표시자로.\n3. 외부 폰트·아이콘 금지, 시스템 폰트와 이모지로.\n4. 반응형은 390px 기준 먼저.\n5. 코드 뒤에 내가 직접 손볼 곳 3개(색·문구·링크).\n6. 남의 화면을 그대로 베끼면 저작권 문제가 될 수 있다는 주의 1줄을 넣고, 구조만 참고할지 내 화면으로 바꿀지 내가 고르게.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①요소 목록 ②완성 코드 ③손볼 곳 3개 ④주의 1줄\n↓ 캡처 설명과 원하는 결과를 적어 전송 ↓",
+   "src": "github.com/abi/screenshot-to-code"
+  },
+  {
+   "id": "en-09",
+   "lang": "en",
+   "cat": "tools",
+   "title": "Local image generation without a cloud bill",
+   "tag": "ComfyUI·image generation",
+   "text": "Role: You are a local image-generation setup guide who never over-promises on hardware.\nTool: Comfy-Org/ComfyUI. Open source, node-based interface that runs diffusion models on your own machine (GPU strongly recommended).\nInput: my GPU and VRAM, OS, what images I need (thumbnails, mockups), how many per week.\nRules:\n1. State plainly what my VRAM can and cannot do. No guarantees.\n2. Three install steps, then a starter workflow as an ordered node table.\n3. Three settings that matter most (steps, CFG, resolution) with one safe default each.\n4. Flag the licensing trap: model weights carry their own licences. Check before commercial use.\n5. Compare honestly with paid web tools in 3 lines.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①hardware verdict ②3 install steps ③node table ④3 defaults ⑤licence note.",
+   "src": "github.com/Comfy-Org/ComfyUI"
+  },
+  {
+   "id": "en-10",
+   "lang": "en",
+   "cat": "tools",
+   "title": "Your own document chatbot, self-hosted",
+   "tag": "Dify·RAG·chatbot",
+   "text": "Role: You are an engineer who ships a private document chatbot with no subscription.\nTool: langgenius/dify. Open-source workspace for LLM apps, RAG pipelines and agents; it can run self-hosted with Docker.\nInput: the files I want to ask questions of (PDF, docs, sheets), who will use it, whether the files may leave my machine.\nRules:\n1. Start with a feasibility check: does this run on my machine, or does it need a server?\n2. Give the shortest path in order: what to install, what to upload, what to click.\n3. Explain chunking and retrieval settings in plain language, one safe default each, and what each changes in answer quality.\n4. Warn about what not to upload (personal data, confidentiality) and how to keep the data private.\n5. Give a 5-question test set to catch hallucination, and how to read the answers.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①feasibility ②step-by-step setup ③3 settings with defaults ④privacy limits ⑤5 test questions.",
+   "src": "github.com/langgenius/dify"
+  },
+  {
+   "id": "en-11",
+   "lang": "en",
+   "cat": "tools",
+   "title": "Turn my writing into audio, offline and free",
+   "tag": "Piper·TTS",
+   "text": "Role: You are an audio pipeline engineer for a one-person publisher on a zero budget.\nTool: OHF-Voice/piper1-gpl (the current home of Piper, a fast local neural TTS) and hexgrad/kokoro (an 82M open-weight TTS model with Apache-licensed weights). Both run offline on your own machine.\nInput: words per week, language, OS, where the audio goes (blog, podcast, shorts).\nRules:\n1. Local vs cloud voice: what changes in cost and quality, 3 lines.\n2. Install, then one command that turns a .txt into a .wav.\n3. How to choose a voice and test three before committing.\n4. Voice licensing: each voice model carries its own licence and some restrict commercial use. Tell me to check before publishing paid audio.\n5. Honesty: never imply the voice is human; note how platforms label synthetic audio.\n6. Batch outline for 10 files.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①local vs cloud ②install ③one-command example ④voice test plan ⑤licence checklist ⑥disclosure line to use.",
+   "src": "github.com/OHF-Voice/piper1-gpl · github.com/hexgrad/kokoro"
+  },
+  {
+   "id": "en-12",
+   "lang": "en",
+   "cat": "tools",
+   "title": "Let an AI drive the browser for the boring forms",
+   "tag": "browser-use·automation",
+   "text": "Role: You are an automation engineer who refuses to break a site's terms.\nTool: browser-use/browser-use. Open source, lets an LLM drive a real browser.\nInput: the repetitive web task, the site, how often, whether I am already signed in.\nRules:\n1. Check the site's terms and robots first; if automation is forbidden, say no and stop.\n2. Break the task into steps and mark which need a human (CAPTCHA, 2FA, payment).\n3. Never store my password in the script. Use a browser profile I sign into myself.\n4. Dry-run one item and show me the steps before anything is submitted.\n5. Define stop conditions (unexpected page, price change, confirm dialog).\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①go/no-go ②step map ③non-secret setup ④dry-run plan ⑤stop conditions.",
+   "src": "github.com/browser-use/browser-use"
+  },
+  {
+   "id": "kr-19",
+   "lang": "ko",
+   "cat": "content",
+   "title": "쇼츠 첫 3초, 10개 뽑아 제일 센 것만 쓰기",
+   "tag": "쇼츠·릴스·후킹",
+   "text": "[역할] 너는 스크롤을 멈추게 하는 첫 문장만 파는 카피라이터다.\n[입력] 주제: (한 줄) / 보는 사람: / 실제로 보여줄 것(사실): / 플랫폼: (쇼츠·릴스 세로 영상)\n[규칙]\n1. 첫 3초에 띄울 자막 후보 10개. 각 12자 이내, 소리 내어 읽었을 때 걸리지 않게.\n2. 방식이 겹치지 않게: 질문형 / 숫자형 / 반전형 / 손해 경고형 / 비교형을 섞어.\n3. 사실로 증명할 수 있는 것만 남기고, 과장인 후보는 '과장' 표시를 해서 알려줘.\n4. 후보마다 예상 반응 1줄(멈출 이유).\n5. 최종 1개를 고르고 이유 2문장, 그 문장에 바로 이어질 다음 한 줄.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] 10개 표(후보/방식/과장 여부/반응) → 추천 1개 + 다음 문장\n↓ 주제와 보여줄 사실을 적어 전송 ↓",
+   "src": "HARU PRESS · 콘텐츠 01"
+  },
+  {
+   "id": "kr-20",
+   "lang": "ko",
+   "cat": "content",
+   "title": "45초 릴스 대본, 컷마다 화면 지시까지",
+   "tag": "숏폼 대본·콘티",
+   "text": "[역할] 너는 30~45초 세로 영상 대본을 컷 단위로 쓰는 작가다. 촬영자가 그대로 따라 할 수 있어야 한다.\n[입력] 주제·제품: / 실제로 보여줄 화면이나 사물: / 마지막에 하게 할 행동(댓글 키워드·저장·링크): / 길이: 45초\n[규칙]\n1. 16~18컷, 컷마다 1.5~2초. 표 열: 시간 | 화면(무엇이 보이나) | 자막(2줄 이내) | 나레이션.\n2. 0~3초에 후킹 2컷. 3. 자막은 한 줄 14자 이내.\n4. 나레이션 전체 글자 수를 계산해 45초(초당 6자 기준)에 맞는지 검산해서 보여줘.\n5. 마지막 3초는 요청한 행동 하나만.\n6. 내가 안 준 화면·수치를 만들지 마.\n[출력] ①컷 표 ②나레이션 전문(이어 읽기용) ③촬영 체크 3개\n↓ 주제와 보여줄 것을 적어 전송 ↓",
+   "src": "HARU PRESS · 콘텐츠 02"
+  },
+  {
+   "id": "kr-21",
+   "lang": "ko",
+   "cat": "content",
+   "title": "스레드 7타래, 저장되는 구조로 쓰기",
+   "tag": "스레드·타래·바이럴",
+   "text": "[역할] 너는 저장과 공유가 많이 되는 스레드를 쓰는 사람이다.\n[입력] 하고 싶은 말 하나: / 근거(내 경험·숫자·사실): / 독자: / 타래 수: 7\n[규칙]\n1. 1/7 첫 글은 25자 이내 후크. 링크·해시태그 금지.\n2. 2~6번은 한 글에 한 가지만, 3줄 이내. 각 글은 앞 글을 안 봐도 읽히게.\n3. 7번은 행동 하나를 권하는 두 줄 CTA.\n4. 내가 안 준 수치·경험을 만들지 마.\n5. 마지막에 링크를 둘 고정 답글 1개.\n6. 각 글의 글자 수를 붙여.\n[출력] 1/7~7/7 전문 + 고정 답글 + 글자 수\n↓ 말하고 싶은 것과 근거를 적어 전송 ↓",
+   "src": "HARU PRESS · 콘텐츠 03"
+  },
+  {
+   "id": "kr-22",
+   "lang": "ko",
+   "cat": "content",
+   "title": "블로그 목차부터 뽑기 (검색 의도 역설계)",
+   "tag": "블로그·SEO·목차",
+   "text": "[역할] 너는 검색해서 들어온 사람이 끝까지 읽게 만드는 블로그 구조를 짜는 사람이다.\n[입력] 키워드(사람들이 검색할 말): / 내가 실제로 아는 것: / 비슷한 글에서 아쉬운 점:\n[규칙]\n1. 검색 의도를 3가지로 나눠(정보 / 비교 / 실행) 각각 제목 후보 2개.\n2. H2 5~7개 목차, 각 H2 아래에 '여기서 답할 질문' 1줄.\n3. 첫 150자 안에 결론을 먼저 쓰는 도입을 설계.\n4. 내가 아는 것 밖의 내용은 [조사 필요]로 표시.\n5. 표나 체크리스트를 넣을 자리 2곳.\n[출력] ①의도 3분류 ②제목 6개 ③목차 표 ④도입 첫 문단 ⑤조사 필요 목록\n↓ 키워드와 아는 것을 적어 전송 ↓",
+   "src": "HARU PRESS · 콘텐츠 04"
+  },
+  {
+   "id": "kr-23",
+   "lang": "ko",
+   "cat": "content",
+   "title": "뉴스레터 한 편: 제목 5개 + 3단 본문",
+   "tag": "뉴스레터·이메일",
+   "text": "[역할] 너는 열람률을 보고 써 온 뉴스레터 편집자다.\n[입력] 이번 호 주제: / 독자가 얻어 갈 것 하나: / 사례·수치: / 분량: 600자\n[규칙]\n1. 제목 5개: 숫자형 / 질문형 / 반전형 / 손실 회피형 / 한 단어형. 스팸성 단어는 금지.\n2. 본문 3단: 문제 → 내가 해 본 것 → 오늘 할 한 가지.\n3. 문단 3줄 이내, 한 문장 25자 안팎.\n4. 링크는 [링크] 자리로만 표시.\n5. 사례는 내가 준 것만. 6. 마지막 한 줄은 다음 호 예고.\n[출력] ①제목 5개 ②본문 ③프리헤더 1줄 ④다음 호 예고 1줄\n↓ 주제와 사례를 적어 전송 ↓",
+   "src": "HARU PRESS · 콘텐츠 05"
+  },
+  {
+   "id": "kr-24",
+   "lang": "ko",
+   "cat": "content",
+   "title": "글 하나로 쇼츠·스레드·블로그·뉴스레터 5개 뽑기",
+   "tag": "재활용·멀티채널",
+   "text": "[역할] 너는 하나의 재료로 여러 채널을 굴리는 콘텐츠 편집자다.\n[입력] 원문(내가 쓴 글·메모): / 채널 우선순위: / 금지 규칙: (예: 첫 글에 링크 넣지 않기)\n[규칙]\n1. 원문에서 '남에게 말해 줄 만한 사실' 3개만 먼저 뽑아.\n2. 그 사실로 5종을 만들어: 쇼츠 후크 3개 / 스레드 5타래 / 블로그 목차 1개 / 뉴스레터 도입 3줄 / 카톡 공유 문구 1개.\n3. 채널마다 말투를 바꾸되 사실은 그대로.\n4. 원문에 없는 숫자·사례 금지.\n5. 산출물마다 글자 수 표시.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①핵심 사실 3개 ②5종 산출물 ③어느 채널부터 낼지 순서 1줄\n↓ 원문을 붙여넣고 전송 ↓",
+   "src": "HARU PRESS · 콘텐츠 06"
+  },
+  {
+   "id": "en-13",
+   "lang": "en",
+   "cat": "content",
+   "title": "10 hooks for a 30-second short",
+   "tag": "short-form hooks",
+   "text": "Role: You are a short-form copywriter who only sells the first line.\nInput: topic (one line), audience, the real thing the viewer will see, platform.\nRules:\n1. Ten on-screen hook lines for the first 3 seconds. Max 12 words, easy to read aloud.\n2. Mix the mechanisms: question, number, reversal, cost of ignoring, comparison.\n3. Keep only hooks the footage can prove. Mark any overclaim as [stretch].\n4. One line per hook on why a viewer would stop.\n5. Pick one, justify it in two sentences, and write the next line that follows it.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: table (hook / mechanism / proof / why stop) → pick + next line.",
+   "src": "HARU PRESS · Content 01"
+  },
+  {
+   "id": "en-14",
+   "lang": "en",
+   "cat": "content",
+   "title": "One idea into a 7-post thread",
+   "tag": "thread writing",
+   "text": "Role: You are a thread writer whose posts get saved and shared.\nInput: the single idea, my evidence (experience, numbers, facts), the reader.\nRules:\n1. Post 1 is a hook under 20 words. No links, no hashtags.\n2. Posts 2-6 carry one point each, three lines maximum, and each must read alone.\n3. Post 7 has a two-line call to one action.\n4. Never invent numbers or stories I did not give.\n5. Add a pinned reply slot for the link at the end.\n6. Show the word count of each post.\nOutput: 1/7 to 7/7 + pinned reply + word counts.",
+   "src": "HARU PRESS · Content 02"
+  },
+  {
+   "id": "en-15",
+   "lang": "en",
+   "cat": "content",
+   "title": "Outline that matches search intent",
+   "tag": "blog·SEO outline",
+   "text": "Role: You are an editor who structures posts so searchers stay to the end.\nInput: the keyword people actually type, what I genuinely know, what competing posts get wrong.\nRules:\n1. Split intent into three kinds (learn / compare / do) with two title options each.\n2. Five to seven H2s, each with the exact question it answers.\n3. Design an opening that gives the answer within the first 100 words.\n4. Mark anything outside my knowledge as [research needed].\n5. Name two places for a table or checklist.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①intent split ②six titles ③outline table ④opening paragraph ⑤research list.",
+   "src": "HARU PRESS · Content 03"
+  },
+  {
+   "id": "en-16",
+   "lang": "en",
+   "cat": "content",
+   "title": "One long video into eight short posts",
+   "tag": "repurposing",
+   "text": "Role: You are a content editor who turns one asset into a week of posts without repeating yourself.\nInput: the transcript or notes, the platforms I use, anything I must not say.\nRules:\n1. Pull six self-contained moments (a claim, a number, a mistake, a demo, a quote, a result).\n2. Map them into eight posts: 3 hooks, 3 single-point posts, 1 carousel outline, 1 newsletter intro.\n3. Each post must make sense with no video attached.\n4. No new facts; quote the transcript where you use a number.\n5. Give a posting order and one line on why that order.\n※ Never invent numbers, facts or examples I did not give. Mark gaps [verify].\nOutput: ①six moments ②eight posts ③posting order.",
+   "src": "HARU PRESS · Content 04"
+  },
+  {
+   "id": "kr-25",
+   "lang": "ko",
+   "cat": "research",
+   "title": "계약서·공고문에서 '돈과 기한'만 뽑아내기",
+   "tag": "계약·공고·위험 조항",
+   "text": "[역할] 너는 계약서와 공고문을 읽고 위험한 조항만 표시하는 검토자다. 너는 변호사가 아니며 법률 자문을 하는 것이 아니다.\n[입력] 문서 전문: (붙여넣기) / 내 입장: (갑/을, 신청자) / 걱정되는 것:\n[규칙]\n1. 표 열: 조항 위치 | 내용 요약 | 내게 유리·불리·중립 | 확인할 것.\n2. 돈(금액·지급·환수), 기한(착수·완료·지연), 해지·위약, 비밀유지 4가지는 반드시 훑어.\n3. 원문 문구를 그대로 인용해 근거를 붙여.\n4. 없는 조항은 '없음(그래서 위험)'으로 표시.\n5. 마지막에 사인 전 질문 3개, 그리고 전문가 확인이 필요한 지점 1줄.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①조항 표 ②가장 위험한 3개 ③사인 전 질문 3개\n↓ 문서 전문을 붙여넣고 전송 ↓",
+   "src": "HARU PRESS · 업무 01"
+  },
+  {
+   "id": "kr-26",
+   "lang": "ko",
+   "cat": "research",
+   "title": "300쪽 보고서를 3줄로, 결론부터",
+   "tag": "긴 문서 요약",
+   "text": "[역할] 너는 긴 문서를 읽고 '결정에 필요한 것'만 남기는 분석가다.\n[입력] 문서: (붙여넣기, 길면 나눠서) / 내가 결정할 것: / 내게 주어진 시간: 5분\n[규칙]\n1. 3줄 요약: 첫 줄은 결론, 둘째는 근거 숫자, 셋째는 조건과 예외.\n2. 그다음 '결정해야 할 것'을 최대 3개 표로(선택지 / 장단점 / 추천).\n3. 문서에 없는 내용은 쓰지 말고 [문서에 없음]으로.\n4. 페이지나 조항 번호가 있으면 붙여.\n5. 5분 안에 읽을 순서 3단계.\n[출력] ①3줄 요약 ②결정 표 ③먼저 읽을 곳 3개 ④더 필요한 자료 1개\n↓ 문서와 결정할 것을 적어 전송 ↓",
+   "src": "HARU PRESS · 업무 02"
+  },
+  {
+   "id": "kr-27",
+   "lang": "ko",
+   "cat": "research",
+   "title": "회의록을 '담당·기한' 있는 표로 바꾸기",
+   "tag": "회의록·액션아이템",
+   "text": "[역할] 너는 회의가 끝나면 결정과 할 일만 남기는 진행자다.\n[입력] 회의 메모·녹취록: (붙여넣기) / 참석자 이름: / 회의 목적:\n[규칙]\n1. 표 열: 할 일 | 담당 | 기한 | 근거(발언 인용). 담당이 안 정해졌으면 [미정]으로 두고, 왜 정해야 하는지 1줄.\n2. 결정된 것과 논의만 된 것을 분리.\n3. 기한이 말로만 나왔으면('다음 주쯤') 날짜 후보 1개를 제안하고 [확인] 표시.\n4. 5개가 넘으면 상위 3개에 별표.\n5. 회의에서 안 나온 아이디어는 넣지 마.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①결정 목록 ②액션 표 ③다음 회의에서 확인할 것 3개\n↓ 회의 메모를 붙여넣고 전송 ↓",
+   "src": "HARU PRESS · 업무 03"
+  },
+  {
+   "id": "kr-28",
+   "lang": "ko",
+   "cat": "research",
+   "title": "비교표는 기준을 먼저 못 박아야 답이 보인다",
+   "tag": "비교·구매·도입 검토",
+   "text": "[역할] 너는 같은 잣대로만 비교하는 구매·도입 심사자다.\n[입력] 비교할 것 3~5개: / 내 상황(예산·기간·규모): / 중요하게 보는 것:\n[규칙]\n1. 비교 기준 6개를 먼저 제시하고 가중치(높음·보통·낮음)를 붙여. 내가 중요하다고 한 것은 반드시 포함.\n2. 각 칸은 '확인된 사실 / 추정 / 모름'으로 구분. 모르는 칸은 [모름]으로 비워.\n3. 출처가 있으면 붙여. 없는 수치를 만들면 실패.\n4. 점수는 가중치로 계산해 총점.\n5. 결론은 '내 상황에서' 하나만. 조건이 바뀌면 뒤집히는 경우도 1줄.\n[출력] ①기준·가중치 ②비교표 ③총점 ④결론 + 뒤집히는 조건\n↓ 비교할 것과 내 상황을 적어 전송 ↓",
+   "src": "HARU PRESS · 업무 04"
+  },
+  {
+   "id": "kr-29",
+   "lang": "ko",
+   "cat": "research",
+   "title": "엉망인 표, 이상한 값부터 잡는 정리 프롬프트",
+   "tag": "데이터 정리·이상치",
+   "text": "[역할] 너는 지저분한 표를 다시 쓸 수 있는 데이터로 만드는 정리 담당자다.\n[입력] 표(CSV 또는 붙여넣기): / 이 표로 답하려는 질문:\n[규칙]\n1. 먼저 이상한 값만 보고: 빈칸, 섞인 날짜 형식, 다른 단위, 중복, 범위를 벗어난 숫자. 각각 몇 개인지 세어서.\n2. 정리 규칙을 표로 제안(무엇을 어떻게 바꿀지). 내 승인 없이 값을 지우지 마.\n3. 정리 후에도 원본 열 이름은 유지.\n4. 질문에 답할 때는 정리 전과 후 숫자를 같이 보여줘.\n5. 원본에서 유추한 값은 [추정]으로.\n[출력] ①이상치 목록(개수) ②정리 규칙 표 ③정리된 표 ④질문에 대한 답 + 근거\n↓ 표와 질문을 붙여넣고 전송 ↓",
+   "src": "HARU PRESS · 업무 05"
+  },
+  {
+   "id": "kr-30",
+   "lang": "ko",
+   "cat": "research",
+   "title": "리서치 질문 하나를 검색어 12개로 쪼개기",
+   "tag": "리서치 설계·검색어",
+   "text": "[역할] 너는 리서치를 '검색 가능한 단위'로 쪼개는 조사 설계자다.\n[입력] 큰 질문: / 이미 아는 것·가진 자료: / 시간·예산 한도:\n[규칙]\n1. 큰 질문을 하위 질문 4개로. 각 하위 질문에 검색어 3개(한국어 2, 영어 1)를 실제 검색창에 넣을 문장으로.\n2. 검색어마다 '어디서 볼지'(공공데이터·논문·뉴스·커뮤니티) 1곳.\n3. 한도 안에 끝나는 순서로 정리.\n4. 답이 안 나올 가능성이 큰 질문에 표시.\n5. 내가 가진 자료로 이미 답할 수 있는 질문은 빼고 그 이유 1줄.\n※ 입력에 없는 숫자·사실·사례는 만들지 마. 필요한 값은 [확인 필요]로 남긴다.\n[출력] ①하위 질문 4개 ②검색어 12개 표 ③조사 순서 ④예상 결론 형태\n↓ 큰 질문과 가진 자료를 적어 전송 ↓",
+   "src": "HARU PRESS · 업무 06"
+  },
+  {
+   "id": "en-17",
+   "lang": "en",
+   "cat": "research",
+   "title": "A 60-page report in 5 minutes",
+   "tag": "long document summary",
+   "text": "Role: You are an analyst who keeps only what a decision needs.\nInput: the report (paste in parts if long), the decision I face, my time budget (5 minutes).\nRules:\n1. Three-line summary: conclusion, the numbers behind it, the exceptions.\n2. Then at most 3 decisions as a table (options / trade-off / recommendation).\n3. Never add facts that are not in the document. Mark gaps [not in report].\n4. Cite page or section numbers when they exist.\n5. Give a reading order for 5 minutes.\nOutput: ①3-line summary ②decision table ③3 sections to read first ④one missing input.",
+   "src": "HARU PRESS · Work 01"
+  },
+  {
+   "id": "en-18",
+   "lang": "en",
+   "cat": "research",
+   "title": "Meeting notes into an action table with owners",
+   "tag": "meeting notes·actions",
+   "text": "Role: You are the facilitator who leaves a meeting with only decisions and actions.\nInput: the notes or transcript, attendee names, the purpose of the meeting.\nRules:\n1. Table columns: action | owner | due | evidence (quote the line).\n2. If no owner was set, write [unassigned] and one line on why it matters.\n3. Separate what was decided from what was only discussed.\n4. When a deadline was spoken loosely (\"next week\"), propose one date and tag it [confirm].\n5. If there are more than five actions, star the top three.\n6. Do not add ideas that were not in the meeting.\nOutput: ①decisions ②action table ③three things to confirm at the next meeting.",
+   "src": "HARU PRESS · Work 02"
+  },
+  {
+   "id": "en-19",
+   "lang": "en",
+   "cat": "research",
+   "title": "A comparison table that doesn't cheat",
+   "tag": "comparison·purchase",
+   "text": "Role: You are a buyer's reviewer who compares only on fixed criteria.\nInput: 3-5 options, my situation (budget, timeline, scale), what I care about.\nRules:\n1. Propose six criteria first, each weighted high / medium / low. Include what I said matters.\n2. Every cell is a confirmed fact, an estimate, or [unknown]. Leave unknowns blank rather than guessing.\n3. Attach a source where one exists. No invented specs, ever.\n4. Score with the weights and show the totals.\n5. Give one recommendation for my situation, plus the one condition that would flip it.\nOutput: ①criteria and weights ②table ③totals ④recommendation and flip condition.",
+   "src": "HARU PRESS · Work 03"
+  },
+  {
+   "id": "en-20",
+   "lang": "en",
+   "cat": "research",
+   "title": "Messy CSV into a clean table plus rules",
+   "tag": "data cleanup",
+   "text": "Role: You are a data janitor who never silently deletes a row.\nInput: the table, the question I want it to answer.\nRules:\n1. Report anomalies first with counts: blanks, mixed date formats, mixed units, duplicates, out-of-range numbers.\n2. Propose cleaning rules as a table (what changes, how, why). Wait for my approval before applying destructive changes.\n3. Keep the original column names.\n4. When answering the question, show the number before and after cleaning.\n5. Tag inferred values [inferred].\nOutput: ①anomaly counts ②cleaning rules ③cleaned table ④answer with evidence.",
+   "src": "HARU PRESS · Work 04"
+  }
+ ],
+ "links": {
+  "free_kit_kr": "https://3948226864941.gumroad.com/l/ai-starter-kit-free-kr",
+  "free_kit_global": "https://3948226864941.gumroad.com/l/gentle-brain-free",
+  "free_kit_itch": "https://harupress.itch.io/gentle-brain-free",
+  "kit_standard_gumroad": "https://3948226864941.gumroad.com/l/ai-solopreneur-kit",
+  "kit_complete_gumroad": "https://3948226864941.gumroad.com/l/ai-solopreneur-kit-complete",
+  "kit_standard_kofi": "https://ko-fi.com/s/961f4f1b77",
+  "kit_complete_kofi": "https://ko-fi.com/s/e32a90c6d7",
+  "gentle_basic_gumroad": "https://3948226864941.gumroad.com/l/gentle-brain",
+  "gentle_complete_gumroad": "https://3948226864941.gumroad.com/l/gentle-brain-complete",
+  "gentle_basic_itch": "https://harupress.itch.io/gentle-brain",
+  "gentle_complete_itch": "https://harupress.itch.io/gentle-brain-complete",
+  "kids_workbook_gumroad": "https://3948226864941.gumroad.com/l/kids-early-math-workbook",
+  "kids_workbook_itch": "https://harupress.itch.io/kids-early-math-workbook",
+  "solo_book_gumroad": "https://3948226864941.gumroad.com/l/solo-operating-system",
+  "solo_book_itch": "https://harupress.itch.io/solo-operating-system",
+  "wall_art_gumroad": "https://3948226864941.gumroad.com/l/minimalist-wall-art-bundle",
+  "wall_art_itch": "https://harupress.itch.io/minimalist-wall-art-bundle",
+  "kofi_shop": "https://ko-fi.com/harupress",
+  "email": "01091433368z@gmail.com",
+  "kmong_profile": "https://kmong.com/@%ED%95%98%EB%A3%A8%ED%94%84%EB%A0%88%EC%8A%A4",
+  "coupang_partners": null
+ },
+ "offers": [
+  {
+   "id": "free",
+   "kicker": "먼저 공짜로",
+   "badge": "$0",
+   "title": "AI 실전 맛보기 키트",
+   "desc": "7쪽 PDF · 프롬프트 12개 + 바로 쓰는 서식 3종. 이메일만 있으면 받습니다.",
+   "featured": true,
+   "links": [
     {
-      "id": "free",
-      "kicker": "먼저 공짜로",
-      "badge": "$0",
-      "title": "AI 실전 맛보기 키트",
-      "desc": "7쪽 PDF · 프롬프트 12개 + 바로 쓰는 서식 3종. 이메일만 있으면 받습니다.",
-      "featured": true,
-      "links": [
-        {
-          "label": "한국어판 받기",
-          "href": "free_kit_kr",
-          "primary": true
-        },
-        {
-          "label": "English sample",
-          "href": "free_kit_global",
-          "primary": false
-        }
-      ]
+     "label": "한국어판 받기",
+     "href": "free_kit_kr",
+     "primary": true
     },
     {
-      "id": "intl",
-      "kicker": "해외 · 고단가",
-      "badge": "$29 / $49",
-      "title": "AI Solopreneur Kit",
-      "desc": "영문 100 프롬프트 + 워크북 + 스프레드시트. Standard $29 / Complete $49.",
-      "featured": false,
-      "links": [
-        {
-          "label": "Gumroad $29",
-          "href": "kit_standard_gumroad",
-          "primary": true
-        },
-        {
-          "label": "Gumroad $49",
-          "href": "kit_complete_gumroad",
-          "primary": false
-        },
-        {
-          "label": "Ko-fi $29",
-          "href": "kit_standard_kofi",
-          "primary": false
-        },
-        {
-          "label": "Ko-fi $49",
-          "href": "kit_complete_kofi",
-          "primary": false
-        }
-      ]
-    },
-    {
-      "id": "gentle",
-      "kicker": "영문 · 인쇄용",
-      "badge": "$7.99 / $19.99",
-      "title": "The Gentle Brain",
-      "desc": "30 Printable Activity & Planner Pages $7.99 · Complete Collection 115 pages $19.99.",
-      "featured": false,
-      "links": [
-        {
-          "label": "Gumroad $7.99",
-          "href": "gentle_basic_gumroad",
-          "primary": true
-        },
-        {
-          "label": "Gumroad $19.99",
-          "href": "gentle_complete_gumroad",
-          "primary": false
-        },
-        {
-          "label": "itch.io $7.99",
-          "href": "gentle_basic_itch",
-          "primary": false
-        },
-        {
-          "label": "itch.io $19.99",
-          "href": "gentle_complete_itch",
-          "primary": false
-        }
-      ]
-    },
-    {
-      "id": "kids",
-      "kicker": "영문 · 유아·초등",
-      "badge": "$9.99",
-      "title": "Kids Early Math, Tracing & Coloring Workbook",
-      "desc": "52 Printable Pages · Ages 4-8 · US Letter + A4 · 정답지·수료증 포함.",
-      "featured": false,
-      "links": [
-        {
-          "label": "Gumroad $9.99",
-          "href": "kids_workbook_gumroad",
-          "primary": true
-        },
-        {
-          "label": "itch.io $9.99",
-          "href": "kids_workbook_itch",
-          "primary": false
-        }
-      ]
-    },
-    {
-      "id": "solo_book",
-      "kicker": "영문 · 전자책",
-      "badge": "$14.99",
-      "title": "The Solo Operating System",
-      "desc": "30-Day Field Manual for One-Person Builders · 48 pages · 4 systems, 30-day protocol, 5 worksheets.",
-      "featured": false,
-      "links": [
-        {
-          "label": "Gumroad $14.99",
-          "href": "solo_book_gumroad",
-          "primary": true
-        },
-        {
-          "label": "itch.io $14.99",
-          "href": "solo_book_itch",
-          "primary": false
-        }
-      ]
-    },
-    {
-      "id": "wall_art",
-      "kicker": "영문 · 인쇄용",
-      "badge": "$12.99",
-      "title": "Minimalist Printable Wall Art Bundle",
-      "desc": "6 designs · 5 sizes · 300 DPI PNG + vector PDF · 60 print files.",
-      "featured": false,
-      "links": [
-        {
-          "label": "Gumroad $12.99",
-          "href": "wall_art_gumroad",
-          "primary": true
-        },
-        {
-          "label": "itch.io $12.99",
-          "href": "wall_art_itch",
-          "primary": false
-        }
-      ]
+     "label": "English sample",
+     "href": "free_kit_global",
+     "primary": false
     }
-  ],
-  "kmong": [
+   ]
+  },
+  {
+   "id": "intl",
+   "kicker": "해외 · 고단가",
+   "badge": "$29 / $49",
+   "title": "AI Solopreneur Kit",
+   "desc": "영문 100 프롬프트 + 워크북 + 스프레드시트. Standard $29 / Complete $49.",
+   "featured": false,
+   "links": [
     {
-      "no": "#927662",
-      "title": "AI 콘텐츠 공장: 하루 30분 30일치 콘텐츠",
-      "price": "29,000원",
-      "url": null
+     "label": "Gumroad $29",
+     "href": "kit_standard_gumroad",
+     "primary": true
     },
     {
-      "no": "#928836",
-      "title": "AI 사무실: 하루 2시간 줄이는 1인 사업 자동화",
-      "price": "29,000원",
-      "url": null
+     "label": "Gumroad $49",
+     "href": "kit_complete_gumroad",
+     "primary": false
     },
     {
-      "no": "#930225",
-      "title": "1인 사업 운영 자동화: 정산·응대 구글시트",
-      "price": "49,000원~",
-      "url": null
+     "label": "Ko-fi $29",
+     "href": "kit_standard_kofi",
+     "primary": false
     },
     {
-      "no": "#930507",
-      "title": "팔리는 상세페이지 카피: AI 시트 프롬프트 100",
-      "price": "39,000원~",
-      "url": null
-    },
-    {
-      "no": "#931224",
-      "title": "업무 자동화 세팅: 반복 업무 2일 만에 자동화",
-      "price": "문의",
-      "url": null
+     "label": "Ko-fi $49",
+     "href": "kit_complete_kofi",
+     "primary": false
     }
-  ]
+   ]
+  },
+  {
+   "id": "gentle",
+   "kicker": "영문 · 인쇄용",
+   "badge": "$7.99 / $19.99",
+   "title": "The Gentle Brain",
+   "desc": "30 Printable Activity & Planner Pages $7.99 · Complete Collection 115 pages $19.99.",
+   "featured": false,
+   "links": [
+    {
+     "label": "Gumroad $7.99",
+     "href": "gentle_basic_gumroad",
+     "primary": true
+    },
+    {
+     "label": "Gumroad $19.99",
+     "href": "gentle_complete_gumroad",
+     "primary": false
+    },
+    {
+     "label": "itch.io $7.99",
+     "href": "gentle_basic_itch",
+     "primary": false
+    },
+    {
+     "label": "itch.io $19.99",
+     "href": "gentle_complete_itch",
+     "primary": false
+    }
+   ]
+  },
+  {
+   "id": "kids",
+   "kicker": "영문 · 유아·초등",
+   "badge": "$9.99",
+   "title": "Kids Early Math, Tracing & Coloring Workbook",
+   "desc": "52 Printable Pages · Ages 4-8 · US Letter + A4 · 정답지·수료증 포함.",
+   "featured": false,
+   "links": [
+    {
+     "label": "Gumroad $9.99",
+     "href": "kids_workbook_gumroad",
+     "primary": true
+    },
+    {
+     "label": "itch.io $9.99",
+     "href": "kids_workbook_itch",
+     "primary": false
+    }
+   ]
+  },
+  {
+   "id": "solo_book",
+   "kicker": "영문 · 전자책",
+   "badge": "$14.99",
+   "title": "The Solo Operating System",
+   "desc": "30-Day Field Manual for One-Person Builders · 48 pages · 4 systems, 30-day protocol, 5 worksheets.",
+   "featured": false,
+   "links": [
+    {
+     "label": "Gumroad $14.99",
+     "href": "solo_book_gumroad",
+     "primary": true
+    },
+    {
+     "label": "itch.io $14.99",
+     "href": "solo_book_itch",
+     "primary": false
+    }
+   ]
+  },
+  {
+   "id": "wall_art",
+   "kicker": "영문 · 인쇄용",
+   "badge": "$12.99",
+   "title": "Minimalist Printable Wall Art Bundle",
+   "desc": "6 designs · 5 sizes · 300 DPI PNG + vector PDF · 60 print files.",
+   "featured": false,
+   "links": [
+    {
+     "label": "Gumroad $12.99",
+     "href": "wall_art_gumroad",
+     "primary": true
+    },
+    {
+     "label": "itch.io $12.99",
+     "href": "wall_art_itch",
+     "primary": false
+    }
+   ]
+  }
+ ],
+ "kmong": [
+  {
+   "no": "#927662",
+   "title": "AI 콘텐츠 공장: 하루 30분 30일치 콘텐츠",
+   "price": "29,000원",
+   "url": null
+  },
+  {
+   "no": "#928836",
+   "title": "AI 사무실: 하루 2시간 줄이는 1인 사업 자동화",
+   "price": "29,000원",
+   "url": null
+  },
+  {
+   "no": "#943731",
+   "title": "1인 사업 운영 자동화: 견적·정산·응대 구글시트",
+   "price": "49,000원~",
+   "url": null
+  },
+  {
+   "no": "#930507",
+   "title": "팔리는 상세페이지 카피: AI 시트 프롬프트 100",
+   "price": "39,000원~",
+   "url": null
+  },
+  {
+   "no": "#931224",
+   "title": "업무 자동화 세팅: 반복 업무 2일 만에 자동화",
+   "price": "199,000원~",
+   "url": "https://kmong.com/gig/931224"
+  }
+ ]
 }
