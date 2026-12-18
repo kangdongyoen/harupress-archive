@@ -511,6 +511,10 @@
     "wall_art_itch": "https://harupress.itch.io/minimalist-wall-art-bundle",
     "storybook_gumroad": "https://3948226864941.gumroad.com/l/olive-little-owl-storybook",
     "storybook_itch": "https://harupress.itch.io/olive-little-owl-storybook",
+    "wedding_standard_gumroad": "https://3948226864941.gumroad.com/l/ai-wedding-video-standard",
+    "wedding_allinone_gumroad": "https://3948226864941.gumroad.com/l/ai-wedding-video-all-in-one",
+    "wedding_standard_itch": "https://harupress.itch.io/ai-wedding-video-standard",
+    "wedding_allinone_itch": "https://harupress.itch.io/ai-wedding-video-all-in-one",
     "kofi_shop": "https://ko-fi.com/harupress",
     "email": "01091433368z@gmail.com",
     "kmong_profile": "https://kmong.com/@%ED%95%98%EB%A3%A8%ED%94%84%EB%A0%88%EC%8A%A4",
@@ -784,6 +788,50 @@
           "primary": false
         }
       ]
+    },
+    {
+      "id": "wedding",
+      "kicker": "해외 · 웨딩 DIY",
+      "badge": "$19.99 / $34.99",
+      "title": "AI Wedding Video 4-in-1 DIY Kit",
+      "desc": "60s split-screen AI opener, 3-5 min reception film, parent tribute, Save the Date & interactive web workbook. Standard $19.99 / All-in-One $34.99.",
+      "featured": false,
+      "images": [
+        {
+          "src": "assets/offers/wedding.jpg",
+          "alt": "AI Wedding Video 4-in-1 DIY Kit 표지"
+        },
+        {
+          "src": "assets/offers/wedding-1.jpg",
+          "alt": "성장 타임라인 소프트 블렌딩 미리보기"
+        },
+        {
+          "src": "assets/offers/wedding-2.jpg",
+          "alt": "매거진 PDF 및 웹 워크북 미리보기"
+        }
+      ],
+      "links": [
+        {
+          "label": "Gumroad $34.99",
+          "href": "wedding_allinone_gumroad",
+          "primary": true
+        },
+        {
+          "label": "Gumroad $19.99",
+          "href": "wedding_standard_gumroad",
+          "primary": false
+        },
+        {
+          "label": "itch.io $34.99",
+          "href": "wedding_allinone_itch",
+          "primary": false
+        },
+        {
+          "label": "itch.io $19.99",
+          "href": "wedding_standard_itch",
+          "primary": false
+        }
+      ]
     }
   ],
   "kmong": [
@@ -816,6 +864,12 @@
       "title": "업무 자동화 세팅: 반복 업무 2일 만에 자동화",
       "price": "199,000원~",
       "url": "https://kmong.com/gig/931224"
+    },
+    {
+      "no": "#946410",
+      "title": "AI 웨딩 식전영상 4종 올인원 셀프 키트",
+      "price": "29,000원~",
+      "url": null
     }
   ]
 }

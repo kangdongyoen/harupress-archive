@@ -315,6 +315,25 @@
       ]
     },
     {
+      id: "wedding-diy",
+      kicker: "PAID KIT · WEDDING DIY",
+      badge: "$19.99 / $34.99",
+      title: "AI Wedding Video 4-in-1 DIY Kit",
+      desc: "Create a 60s split-screen AI wedding opener and 3-5 min reception film with soft blending, parent tribute, Save the Date & 1-click web workbook.",
+      featured: false,
+      images: [
+        { src: "assets/offers/wedding.jpg", alt: "AI Wedding Video 4-in-1 DIY Kit cover" },
+        { src: "assets/offers/wedding-1.jpg", alt: "Split-screen soft blending timeline preview" },
+        { src: "assets/offers/wedding-2.jpg", alt: "Magazine PDF and web workbook preview" }
+      ],
+      links: [
+        { label: "Gumroad $34.99", href: "wedding_allinone_gumroad", primary: true },
+        { label: "Gumroad $19.99", href: "wedding_standard_gumroad", primary: false },
+        { label: "itch.io $34.99", href: "wedding_allinone_itch", primary: false },
+        { label: "itch.io $19.99", href: "wedding_standard_itch", primary: false }
+      ]
+    },
+    {
       id: "skill",
       kicker: "FREE · CLAUDE SKILL",
       badge: "Free",
