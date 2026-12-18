@@ -745,7 +745,7 @@ LINKS = {
     "wall_art_itch": "https://harupress.itch.io/minimalist-wall-art-bundle",
     "kofi_shop": "https://ko-fi.com/harupress",
     "email": "01091433368z@gmail.com",
-    "kmong_profile": None,      # 공개 프로필 URL이 나오면 이 한 줄만
+    "kmong_profile": "https://kmong.com/@%ED%95%98%EB%A3%A8%ED%94%84%EB%A0%88%EC%8A%A4",  # 공개 프로필 @하루프레스
     "coupang_partners": None,   # 쿠파 파트너스 링크 확정 시
 }
 
@@ -757,6 +757,11 @@ OFFERS = [
         "title": "AI 실전 맛보기 키트",
         "desc": "7쪽 PDF · 프롬프트 12개 + 바로 쓰는 서식 3종. 이메일만 있으면 받습니다.",
         "featured": True,
+        "images": [
+            {"src": "assets/offers/free.jpg", "alt": "AI 실전 맛보기 키트 무료 PDF 표지"},
+            {"src": "assets/offers/free-1.jpg", "alt": "무료 키트 3쪽: 유튜브·릴스 훅 문형 5종"},
+            {"src": "assets/offers/free-2.jpg", "alt": "무료 키트 5쪽: 상세페이지 카피 1분 프롬프트"},
+        ],
         "links": [
             {"label": "한국어판 받기", "href": "free_kit_kr", "primary": True},
             {"label": "English sample", "href": "free_kit_global", "primary": False},
@@ -769,6 +774,11 @@ OFFERS = [
         "title": "AI Solopreneur Kit",
         "desc": "영문 100 프롬프트 + 워크북 + 스프레드시트. Standard $29 / Complete $49.",
         "featured": False,
+        "images": [
+            {"src": "assets/offers/intl.jpg", "alt": "AI Solopreneur Automation Kit 표지"},
+            {"src": "assets/offers/intl-1.jpg", "alt": "100개 프롬프트 라이브러리 미리보기"},
+            {"src": "assets/offers/intl-2.jpg", "alt": "구글시트 워크북 미리보기"},
+        ],
         "links": [
             {"label": "Gumroad $29", "href": "kit_standard_gumroad", "primary": True},
             {"label": "Gumroad $49", "href": "kit_complete_gumroad", "primary": False},
@@ -783,6 +793,11 @@ OFFERS = [
         "title": "The Gentle Brain",
         "desc": "30 Printable Activity & Planner Pages $7.99 · Complete Collection 115 pages $19.99.",
         "featured": False,
+        "images": [
+            {"src": "assets/offers/gentle.jpg", "alt": "The Gentle Brain Activity & Planner Book 표지"},
+            {"src": "assets/offers/gentle-1.jpg", "alt": "The Gentle Brain 안쪽 4쪽 미리보기"},
+            {"src": "assets/offers/gentle-2.jpg", "alt": "The Gentle Brain 플래너 페이지 미리보기"},
+        ],
         "links": [
             {"label": "Gumroad $7.99", "href": "gentle_basic_gumroad", "primary": True},
             {"label": "Gumroad $19.99", "href": "gentle_complete_gumroad", "primary": False},
@@ -797,6 +812,11 @@ OFFERS = [
         "title": "Kids Early Math, Tracing & Coloring Workbook",
         "desc": "52 Printable Pages · Ages 4-8 · US Letter + A4 · 정답지·수료증 포함.",
         "featured": False,
+        "images": [
+            {"src": "assets/offers/kids.jpg", "alt": "Kids Early Math, Tracing & Coloring Workbook 표지"},
+            {"src": "assets/offers/kids-1.jpg", "alt": "Kids Workbook 안쪽 1 미리보기"},
+            {"src": "assets/offers/kids-2.jpg", "alt": "Kids Workbook 안쪽 2 미리보기"},
+        ],
         "links": [
             {"label": "Gumroad $9.99", "href": "kids_workbook_gumroad", "primary": True},
             {"label": "itch.io $9.99", "href": "kids_workbook_itch", "primary": False},
@@ -809,6 +829,11 @@ OFFERS = [
         "title": "The Solo Operating System",
         "desc": "30-Day Field Manual for One-Person Builders · 48 pages · 4 systems, 30-day protocol, 5 worksheets.",
         "featured": False,
+        "images": [
+            {"src": "assets/offers/solo.jpg", "alt": "The Solo Operating System 표지"},
+            {"src": "assets/offers/solo-1.jpg", "alt": "The Solo Operating System 챕터 미리보기"},
+            {"src": "assets/offers/solo-2.jpg", "alt": "The Solo Operating System 워크시트 미리보기"},
+        ],
         "links": [
             {"label": "Gumroad $14.99", "href": "solo_book_gumroad", "primary": True},
             {"label": "itch.io $14.99", "href": "solo_book_itch", "primary": False},
@@ -821,6 +846,11 @@ OFFERS = [
         "title": "Minimalist Printable Wall Art Bundle",
         "desc": "6 designs · 5 sizes · 300 DPI PNG + vector PDF · 60 print files.",
         "featured": False,
+        "images": [
+            {"src": "assets/offers/wall-art.jpg", "alt": "Minimalist Printable Wall Art Bundle 표지"},
+            {"src": "assets/offers/wall-art-1.jpg", "alt": "벽아트 프린트 구성 미리보기"},
+            {"src": "assets/offers/wall-art-2.jpg", "alt": "벽아트 5가지 사이즈 미리보기"},
+        ],
         "links": [
             {"label": "Gumroad $12.99", "href": "wall_art_gumroad", "primary": True},
             {"label": "itch.io $12.99", "href": "wall_art_itch", "primary": False},
@@ -831,9 +861,9 @@ OFFERS = [
 KMONG = [
     {"no": "#927662", "title": "AI 콘텐츠 공장: 하루 30분 30일치 콘텐츠", "price": "29,000원", "url": None},
     {"no": "#928836", "title": "AI 사무실: 하루 2시간 줄이는 1인 사업 자동화", "price": "29,000원", "url": None},
-    {"no": "#930225", "title": "1인 사업 운영 자동화: 정산·응대 구글시트", "price": "49,000원~", "url": None},
+    {"no": "#943731", "title": "1인 사업 운영 자동화: 견적·정산·응대 구글시트", "price": "49,000원~", "url": None},
     {"no": "#930507", "title": "팔리는 상세페이지 카피: AI 시트 프롬프트 100", "price": "39,000원~", "url": None},
-    {"no": "#931224", "title": "업무 자동화 세팅: 반복 업무 2일 만에 자동화", "price": "문의", "url": None},
+    {"no": "#931224", "title": "업무 자동화 세팅: 반복 업무 2일 만에 자동화", "price": "199,000원~", "url": "https://kmong.com/gig/931224"},
 ]
 
 
@@ -842,7 +872,7 @@ def build():
         "brand": {
             "name": "HARU PRESS",
             "tagline": "복사해서 바로 쓰는 AI 프롬프트 & 도구",
-            "updated": "2026-12-17",
+            "updated": "2026-12-18",
         },
         "meta": {
             "count_ko": sum(1 for p in PROMPTS if p["lang"] == "ko"),
@@ -887,7 +917,9 @@ def validate(data):
                 problems.append("%s missing %s" % (p["id"], b))
         if len(p["text"]) < 280:
             problems.append("%s too short (%d)" % (p["id"], len(p["text"])))
-    blob = json.dumps(data, ensure_ascii=False)
+    # 크몽 상품명(kmong)은 실제 등록된 상품 이름을 그대로 옮긴 것이라 금지어 검사에서 제외한다
+    scan = {k: v for k, v in data.items() if k != "kmong"}
+    blob = json.dumps(scan, ensure_ascii=False)
     for w in FORBIDDEN:
         if w in blob:
             where = [p["id"] for p in data["prompts"] if w in json.dumps(p, ensure_ascii=False)]

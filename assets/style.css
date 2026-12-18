@@ -292,10 +292,15 @@ main{padding-bottom:8px}
 .offer-grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:760px){.offer-grid{grid-template-columns:repeat(3,1fr)}}
 .offer{
-  border:1px solid var(--line);border-radius:var(--r);padding:16px;
+  border:1px solid var(--line);border-radius:var(--r);padding:0;overflow:hidden;
   display:flex;flex-direction:column;background:var(--cream);
 }
 .offer.is-featured{background:var(--brass-tint);border-color:#E0CB92}
+.offer-media{margin:0;display:block;background:var(--paper)}
+.offer-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line-2)}
+.offer-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line-2);border-bottom:1px solid var(--line-2)}
+.offer-thumbs img{display:block;width:100%;height:132px;object-fit:cover;object-position:top center;background:#fff}
+.offer-body{padding:16px;display:flex;flex-direction:column;flex:1}
 .offer-kicker{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .offer-badge{
   font-family:var(--serif);font-size:22px;color:var(--navy);margin:9px 0 2px;letter-spacing:.01em;
@@ -317,8 +322,22 @@ main{padding-bottom:8px}
 .inquiry-copy h3{font-size:15px;font-weight:700;margin-bottom:5px;letter-spacing:-.01em}
 .inquiry-copy p{font-size:12.5px;color:var(--muted);max-width:40em;line-height:1.6;word-break:keep-all}
 .inquiry-actions{display:flex;flex-wrap:wrap;gap:7px}
-.kmong-block{margin-top:18px}
+.kmong-block{margin-top:22px}
 .kmong-title{font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.kmong-title--pending{margin-top:18px;color:var(--muted)}
+.kmong-live{margin-bottom:6px}
+.kmong-live-card{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;
+  background:var(--navy);color:#F7F5EE;border:1px solid rgba(196,154,44,.5);
+  border-radius:var(--r);padding:16px 18px;
+  box-shadow:0 14px 30px -24px rgba(13,27,42,.75);
+}
+.kmong-live-copy{flex:1 1 260px;min-width:0}
+.kmong-live-card .k-no{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--brass-soft)}
+.kmong-live-card h4{font-size:15.5px;font-weight:700;margin:4px 0 4px;color:#fff;letter-spacing:-.01em}
+.kmong-live-card .k-meta{font-size:12px;color:rgba(247,245,238,.7);line-height:1.5}
+.kmong-live-card .k-price{font-weight:700;font-size:14px;color:var(--brass-soft);white-space:nowrap}
+.kmong-live-card .btn{padding:10px 14px;font-size:12.5px}
 .kmong-title span{
   font-weight:500;color:#8A6A17;background:var(--brass-tint);
   border-radius:5px;padding:2px 7px;font-size:10.5px;margin-left:6px;

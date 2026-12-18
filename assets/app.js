@@ -23,6 +23,7 @@
     offers: document.getElementById("offerGrid"),
     inquiry: document.getElementById("inquiryActions"),
     kmong: document.getElementById("kmongList"),
+    kmongLive: document.getElementById("kmongLive"),
     kmongBlock: document.getElementById("kmongBlock"),
     coupang: document.getElementById("coupangBlock"),
     footStamp: document.getElementById("footStamp")
@@ -124,7 +125,7 @@
     return '' +
       '<div class="feed-promo">' +
         '<div><h3>마음에 든 게 있으면 키트로</h3>' +
-        '<p>이 아카이브는 계속 늘립니다. 유료 키트에는 프롬프트 220개(한국어 120 · 영문 100)와 서식·시트가 들어 있습니다.</p></div>' +
+        '<p>이 아카이브의 무료 프롬프트는 50개(한국어 30 · English 20)입니다. 유료 키트는 영문 프롬프트 100개와 구글시트·워크북, 인쇄용 워크북·전자책이고, 한국어 업무 자동화 세팅은 크몽에서 판매 중입니다.</p></div>' +
         '<div class="promo-actions">' +
           '<a class="btn btn-brass" href="' + (link("free_kit_kr") || "#offers") + '" target="_blank" rel="noopener">무료 7쪽 PDF 받기</a>' +
           '<a class="btn btn-outline" href="#offers">키트 전체 보기</a>' +
@@ -340,12 +341,27 @@
         var cls = l.primary ? "btn btn-navy" : "btn btn-light";
         return '<a class="' + cls + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
       }).join("");
+      var imgs = o.images || [];
+      var media = "";
+      if (imgs.length) {
+        var main = imgs[0];
+        var thumbs = imgs.slice(1, 3).map(function (im) {
+          return '<img src="' + esc(im.src) + '" alt="' + esc(im.alt || "") + '" loading="lazy">';
+        }).join("");
+        media = '<figure class="offer-media">' +
+          '<img class="offer-cover" src="' + esc(main.src) + '" alt="' + esc(main.alt || o.title) + '" loading="lazy" width="800" height="450">' +
+          (thumbs ? '<div class="offer-thumbs">' + thumbs + "</div>" : "") +
+          "</figure>";
+      }
       return '<article class="offer' + (o.featured ? " is-featured" : "") + '">' +
-        '<p class="offer-kicker">' + esc(o.kicker) + "</p>" +
-        '<p class="offer-badge">' + esc(o.badge) + "</p>" +
-        "<h3>" + esc(o.title) + "</h3>" +
-        "<p>" + esc(o.desc) + "</p>" +
-        '<div class="offer-links">' + links + "</div>" +
+        media +
+        '<div class="offer-body">' +
+          '<p class="offer-kicker">' + esc(o.kicker) + "</p>" +
+          '<p class="offer-badge">' + esc(o.badge) + "</p>" +
+          "<h3>" + esc(o.title) + "</h3>" +
+          "<p>" + esc(o.desc) + "</p>" +
+          '<div class="offer-links">' + links + "</div>" +
+        "</div>" +
         "</article>";
     }).join("");
 
@@ -361,11 +377,23 @@
   function renderKmong() {
     var rows = DATA.kmong || [];
     if (!rows.length) { el.kmongBlock.hidden = true; return; }
-    el.kmong.innerHTML = rows.map(function (r) {
-      var name = r.url
-        ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + "</a>"
-        : esc(r.title);
-      return "<li><span class=\"no\">" + esc(r.no) + "</span>" + name +
+    var live = rows.filter(function (r) { return !!r.url; });
+    var pending = rows.filter(function (r) { return !r.url; });
+    if (el.kmongLive) {
+      el.kmongLive.innerHTML = live.map(function (r) {
+        return '<div class="kmong-live-card">' +
+          '<div class="kmong-live-copy">' +
+            '<span class="k-no">' + esc(r.no) + ' · 판매 중</span>' +
+            '<h4>' + esc(r.title) + '</h4>' +
+            '<p class="k-meta">크몽에서 바로 주문·결제할 수 있습니다. 원화 결제 · 서비스 번호 ' + esc(r.no) + '</p>' +
+          '</div>' +
+          '<span class="k-price">' + esc(r.price) + '</span>' +
+          '<a class="btn btn-brass" href="' + esc(r.url) + '" target="_blank" rel="noopener">크몽에서 보기 →</a>' +
+        '</div>';
+      }).join("");
+    }
+    el.kmong.innerHTML = pending.map(function (r) {
+      return "<li><span class=\"no\">" + esc(r.no) + "</span>" + esc(r.title) +
         '<span class="pr">' + esc(r.price) + "</span></li>";
     }).join("");
   }
