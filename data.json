@@ -2,7 +2,7 @@
   "brand": {
     "name": "HARU PRESS",
     "tagline": "복사해서 바로 쓰는 AI 프롬프트 & 도구",
-    "updated": "2026-12-18"
+    "updated": "2026-12-22"
   },
   "meta": {
     "count_ko": 30,
@@ -792,9 +792,9 @@
     {
       "id": "wedding",
       "kicker": "해외 · 웨딩 DIY",
-      "badge": "$19.99 / $34.99",
+      "badge": "$29 / $49",
       "title": "AI Wedding Video 4-in-1 DIY Kit",
-      "desc": "60s split-screen AI opener, 3-5 min reception film, parent tribute, Save the Date & interactive web workbook. Standard $19.99 / All-in-One $34.99.",
+      "desc": "60s split-screen AI opener, 3-5 min reception film, parent tribute, Save the Date & interactive web workbook. Standard $29 / All-in-One $49.",
       "featured": false,
       "images": [
         {
@@ -812,22 +812,22 @@
       ],
       "links": [
         {
-          "label": "Gumroad $34.99",
+          "label": "Gumroad $49",
           "href": "wedding_allinone_gumroad",
           "primary": true
         },
         {
-          "label": "Gumroad $19.99",
+          "label": "Gumroad $29",
           "href": "wedding_standard_gumroad",
           "primary": false
         },
         {
-          "label": "itch.io $34.99",
+          "label": "itch.io $49",
           "href": "wedding_allinone_itch",
           "primary": false
         },
         {
-          "label": "itch.io $19.99",
+          "label": "itch.io $29",
           "href": "wedding_standard_itch",
           "primary": false
         }
@@ -866,9 +866,33 @@
       "url": "https://kmong.com/gig/931224"
     },
     {
+      "no": "#936118",
+      "title": "소상공인 리뷰·문의 AI 답변 초안 세팅 및 월정액",
+      "price": "49,000원~",
+      "url": "https://kmong.com/gig/936118"
+    },
+    {
       "no": "#946410",
       "title": "AI 웨딩 식전영상 4종 올인원 셀프 키트",
       "price": "29,000원~",
+      "url": null
+    },
+    {
+      "no": "#966269",
+      "title": "부모님 감사영상: 사진이 움직이는 AI 식중·식전영상",
+      "price": "89,000원~",
+      "url": null
+    },
+    {
+      "no": "#966332",
+      "title": "AI 웨딩 스냅: 시안 고르고 완성하는 웨딩 화보",
+      "price": "39,000원~",
+      "url": null
+    },
+    {
+      "no": "#966386",
+      "title": "웰컴보드 좌석배치도 인쇄용 PDF: 하객 엑셀 배치",
+      "price": "49,000원~",
       "url": null
     }
   ]
