@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사무실 청소·방역 맞춤 견적 계산기 · 클린파트너 (데모)</title>
+<style>
+  :root{
+    --navy:#131b26; --navy2:#1c2a3a; --brass:#c0a06a; --brass-dk:#9a742f;
+    --cream:#fbf7f0; --ink:#1b1b1b; --mute:#6e747c; --line:#e8dfd2; --white:#fff;
+    --good:#2f7a55; --bad:#b0403f;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.55;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px;}
+  header{background:var(--navy); color:#f3efe6;}
+  .top{display:flex; align-items:center; justify-content:space-between; padding:16px 0; gap:12px;}
+  .brand{font-weight:800; letter-spacing:.12em; font-size:14px; color:var(--brass);}
+  .top small{color:#cfc8ba; font-size:12px;}
+  .hero{background:var(--navy); color:#f3efe6; padding:26px 0 46px;}
+  .hero .eyebrow{color:var(--brass); font-size:13px; font-weight:700;}
+  .hero h1{font-size:clamp(27px,4.2vw,44px); line-height:1.22; margin:10px 0 12px; letter-spacing:-.02em;}
+  .hero h1 em{font-style:normal; color:var(--brass);}
+  .hero p{margin:0; color:#d8d2c5; font-size:15px; max-width:640px;}
+  .pills{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .pill{border:1px solid var(--brass); border-radius:999px; padding:6px 12px; font-size:12.5px;}
+  main{display:grid; grid-template-columns:1.3fr .95fr; gap:22px; align-items:start; margin-top:-26px; padding-bottom:48px;}
+  @media (max-width:860px){ main{grid-template-columns:1fr; margin-top:-20px;} }
+  .card{background:var(--white); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 10px 24px rgba(20,16,8,.06);}
+  .card h2{font-size:19px; margin:0 0 4px;}
+  .sub{color:var(--mute); font-size:13px; margin:0 0 18px;}
+  .field{margin-bottom:18px;}
+  .flabel{display:block; font-weight:700; font-size:14px; margin-bottom:8px;}
+  .seg{display:grid; gap:8px;}
+  .seg.five{grid-template-columns:repeat(5,1fr);}
+  .seg.four{grid-template-columns:repeat(4,1fr);}
+  .seg.three{grid-template-columns:repeat(3,1fr);}
+  @media (max-width:620px){ .seg.five{grid-template-columns:repeat(2,1fr);} .seg.four{grid-template-columns:repeat(2,1fr);} .seg.three{grid-template-columns:1fr;} }
+  .seg label{position:relative; cursor:pointer;}
+  .seg input{position:absolute; opacity:0; pointer-events:none;}
+  .seg span{display:flex; flex-direction:column; justify-content:center; align-items:center; border:1px solid var(--line); background:#fdfaf5; border-radius:12px; padding:10px 6px; text-align:center; font-size:13.5px; font-weight:600; height:100%;}
+  .seg span small{font-weight:400; color:var(--mute); font-size:11.5px;}
+  .seg input:checked + span{border-color:var(--navy); background:var(--navy); color:#fff;}
+  .seg input:checked + span small{color:#cfc8ba;}
+  .seg input:focus-visible + span{outline:2px solid var(--brass); outline-offset:2px;}
+  .range-row{display:flex; align-items:center; gap:12px;}
+  input[type=range]{flex:1; accent-color:var(--brass-dk); height:28px;}
+  .size-box{min-width:96px; text-align:right; font-weight:800; font-size:20px; color:var(--navy);}
+  .size-box small{font-size:13px; color:var(--mute); font-weight:600; margin-left:2px;}
+  .quick{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;}
+  .quick button{font:inherit; font-size:12.5px; border:1px solid var(--line); background:#fdfaf5; border-radius:999px; padding:5px 11px; cursor:pointer; color:#3d4249;}
+  .quick button:hover{border-color:var(--brass);}
+  .checks{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  @media (max-width:520px){ .checks{grid-template-columns:1fr;} }
+  .check{display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; cursor:pointer; background:#fdfaf5; font-size:13.5px;}
+  .check input{width:18px; height:18px; accent-color:var(--brass-dk);}
+  .check .price{margin-left:auto; color:var(--mute); font-size:12.5px; white-space:nowrap;}
+  .result{position:sticky; top:16px;}
+  .result .big{font-size:clamp(30px,4vw,40px); font-weight:800; letter-spacing:-.02em; color:var(--navy); line-height:1.15; margin-top:6px;}
+  .result .big small{font-size:15px; font-weight:600; color:var(--mute); margin-left:4px;}
+  .result dl{margin:14px 0 0; display:grid; grid-template-columns:auto 1fr; gap:8px 12px; font-size:13.5px;}
+  .result dt{color:var(--mute);}
+  .result dd{margin:0; text-align:right; font-weight:700;}
+  .result .note{font-size:12px; color:var(--mute); margin-top:12px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; width:100%; border:0; cursor:pointer; background:var(--navy); color:#fff; font-weight:800; font-size:15.5px; border-radius:12px; padding:14px 16px; margin-top:16px; font-family:inherit;}
+  .btn:hover{background:var(--navy2);}
+  .btn.brass{background:var(--brass-dk);} .btn.brass:hover{background:#7f5e22;}
+  .btn.ghost{background:transparent; color:var(--navy); border:1px solid var(--line);}
+  .btn:disabled{opacity:.45; cursor:not-allowed;}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:520px){ .form-grid{grid-template-columns:1fr;} }
+  .form-grid .full{grid-column:1/-1;}
+  label.fl{display:block; font-weight:700; font-size:13.5px; margin-bottom:6px;}
+  input[type=text],input[type=tel],input[type=date],select,textarea{width:100%; font:inherit; font-size:14.5px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink);}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--brass); border-color:var(--brass);}
+  textarea{min-height:80px; resize:vertical;}
+  .consent{display:flex; gap:9px; align-items:flex-start; font-size:13px; color:#3d4249;}
+  .consent input{width:18px; height:18px; margin-top:2px; accent-color:var(--brass-dk);}
+  .err{color:var(--bad); font-size:12.5px; margin-top:5px; display:none;}
+  .err.show{display:block;}
+  .summary-box{background:#fdf8ee; border:1px dashed var(--brass); border-radius:12px; padding:12px 14px; font-size:13px; margin-top:14px; color:#3b3528;}
+  .success{display:none; text-align:center;}
+  .success.show{display:block;}
+  .success .badge{display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; border-radius:50%; background:var(--navy); color:var(--brass); font-size:26px; margin-bottom:8px;}
+  .success .no{font-weight:800; color:var(--brass-dk); font-size:18px;}
+  .recap{text-align:left; background:#fdf8ee; border:1px solid var(--line); border-radius:12px; padding:14px; margin:14px 0; font-size:13.5px;}
+  .recap div{display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px dotted var(--line);}
+  .recap div:last-child{border-bottom:0;}
+  .recap span:first-child{color:var(--mute); white-space:nowrap;}
+  .demo-note{font-size:12px; color:var(--mute); margin-top:10px;}
+  footer{background:var(--navy); color:#cfc8ba; padding:22px 0; font-size:12.5px;}
+  footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">CLEAN PARTNER · B2B 청소·방역</div>
+    <small>하루프레스 제작 데모 · 실제 동작 화면</small>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">소상공인 · B2B 맞춤 견적 계산기</div>
+    <h1>사무실 청소·방역,<br><em>면적과 횟수</em>만 고르면 끝</h1>
+    <p>평수와 방문 횟수, 추가 옵션을 고르면 월 예상 견적이 바로 나옵니다. 금액이 괜찮으면 그 자리에서 상담을 신청하세요.</p>
+    <div class="pills">
+      <span class="pill">사무실 · 매장 · 병원 · 학원 · 공장</span>
+      <span class="pill">부가세 포함 금액 표시</span>
+      <span class="pill">1회 방문 단가 확인</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="card" id="calcCard" aria-labelledby="calcTitle">
+    <h2 id="calcTitle">청소·방역 견적 계산기</h2>
+    <p class="sub">조건을 바꾸면 금액이 실시간으로 다시 계산됩니다.</p>
+
+    <div class="field">
+      <span class="flabel" id="lblSpace">공간 유형</span>
+      <div class="seg five" role="radiogroup" aria-labelledby="lblSpace">
+        <label><input type="radio" name="space" value="office" checked><span data-testid="space-office">사무실<small>계수 1.0</small></span></label>
+        <label><input type="radio" name="space" value="store"><span data-testid="space-store">매장<small>계수 1.1</small></span></label>
+        <label><input type="radio" name="space" value="clinic"><span data-testid="space-clinic">병원·의원<small>계수 1.35</small></span></label>
+        <label><input type="radio" name="space" value="academy"><span data-testid="space-academy">학원<small>계수 1.05</small></span></label>
+        <label><input type="radio" name="space" value="factory"><span data-testid="space-factory">공장<small>계수 0.9</small></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="flabel" for="size">면적 <span style="font-weight:400;color:var(--mute);font-size:12.5px;">(평)</span></label>
+      <div class="range-row">
+        <input type="range" id="size" min="20" max="500" step="10" value="120" data-testid="input-size" aria-valuetext="120평">
+        <div class="size-box"><span id="sizeOut">120</span><small>평</small></div>
+      </div>
+      <div class="quick" aria-hidden="true">
+        <button type="button" data-size="50">50평</button>
+        <button type="button" data-size="100">100평</button>
+        <button type="button" data-size="200">200평</button>
+        <button type="button" data-size="300">300평</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="flabel" id="lblVisit">방문 횟수</span>
+      <div class="seg four" role="radiogroup" aria-labelledby="lblVisit">
+        <label><input type="radio" name="visit" value="1"><span data-testid="visit-1">주 1회<small>월 4회</small></span></label>
+        <label><input type="radio" name="visit" value="2" checked><span data-testid="visit-2">주 2회<small>월 8회</small></span></label>
+        <label><input type="radio" name="visit" value="3"><span data-testid="visit-3">주 3회<small>월 13회</small></span></label>
+        <label><input type="radio" name="visit" value="5"><span data-testid="visit-5">주 5회<small>월 21회</small></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="flabel" id="lblTime">방문 시간대</span>
+      <div class="seg three" role="radiogroup" aria-labelledby="lblTime">
+        <label><input type="radio" name="time" value="day" checked><span data-testid="time-day">평일 주간<small>기본</small></span></label>
+        <label><input type="radio" name="time" value="night"><span data-testid="time-night">평일 야간<small>+15%</small></span></label>
+        <label><input type="radio" name="time" value="weekend"><span data-testid="time-weekend">주말<small>+25%</small></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="flabel">추가 옵션 <span style="font-weight:400;color:var(--mute);font-size:12.5px;">원하는 것만 선택</span></span>
+      <div class="checks">
+        <label class="check"><input type="checkbox" value="window" data-testid="opt-window"><span>유리창·외부창 청소</span><span class="price">월 60,000원</span></label>
+        <label class="check"><input type="checkbox" value="disinfect" data-testid="opt-disinfect"><span>정기 방역·소독</span><span class="price">월 50,000원</span></label>
+        <label class="check"><input type="checkbox" value="ac" data-testid="opt-ac"><span>에어컨 내부 세정 (1회)</span><span class="price">회당 90,000원</span></label>
+        <label class="check"><input type="checkbox" value="supply" data-testid="opt-supply"><span>소모품 제공 (화장지·세정제)</span><span class="price">월 30,000원</span></label>
+      </div>
+    </div>
+
+    <div id="formSection" style="display:none">
+      <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 18px">
+      <h2>상담 신청</h2>
+      <p class="sub">계산한 견적 조건이 함께 전달됩니다. 데모에서는 입력값이 저장·전송되지 않습니다.</p>
+      <form id="consultForm" novalidate data-testid="consult-form">
+        <div class="form-grid">
+          <div>
+            <label class="fl" for="company">회사·매장명</label>
+            <input type="text" id="company" placeholder="예: 하늘컴퍼니" autocomplete="off" data-testid="input-company">
+            <div class="err" id="errCompany">상호를 2자 이상 입력해 주세요.</div>
+          </div>
+          <div>
+            <label class="fl" for="person">담당자</label>
+            <input type="text" id="person" placeholder="예: 박지훈" autocomplete="off" data-testid="input-person">
+            <div class="err" id="errPerson">담당자 이름을 입력해 주세요.</div>
+          </div>
+          <div>
+            <label class="fl" for="phone">연락처</label>
+            <input type="tel" id="phone" placeholder="010-0000-0000" autocomplete="off" data-testid="input-phone">
+            <div class="err" id="errPhone">연락처를 010-0000-0000 형식으로 입력해 주세요.</div>
+          </div>
+          <div>
+            <label class="fl" for="date">희망 방문일</label>
+            <input type="date" id="date" data-testid="input-date">
+            <div class="err" id="errDate">희망 방문일을 선택해 주세요.</div>
+          </div>
+          <div class="full">
+            <label class="fl" for="memo">요청 사항 (선택)</label>
+            <textarea id="memo" placeholder="예: 야간 8시 이후에 방문 가능합니다. 주차는 건물 지하입니다." data-testid="input-memo"></textarea>
+          </div>
+          <div class="full">
+            <label class="consent"><input type="checkbox" id="consent" data-testid="input-consent">
+              <span>견적 상담을 위한 회사명·연락처 수집에 동의합니다. (데모에서는 저장되지 않음)</span></label>
+            <div class="err" id="errConsent">상담 접수를 위해 동의가 필요합니다.</div>
+          </div>
+        </div>
+        <div class="summary-box" id="formSummary" data-testid="form-summary"></div>
+        <button type="submit" class="btn brass" data-testid="submit-consult">이 견적으로 상담 신청하기</button>
+      </form>
+    </div>
+
+    <div class="success" id="successBox" data-testid="success-box" role="status" aria-live="polite">
+      <div class="badge" aria-hidden="true">✓</div>
+      <h3 style="margin:4px 0 2px; font-size:22px;">상담 신청이 접수되었습니다</h3>
+      <p style="margin:2px 0 0; color:var(--mute); font-size:13.5px;">접수번호</p>
+      <div class="no" id="receipt-no" data-testid="receipt-no">CP-0000</div>
+      <div class="recap" id="successRecap"></div>
+      <p class="demo-note">이 화면은 포트폴리오 데모입니다. 실제 서비스에서는 접수 내용이 관리자 화면과 구글 시트에 저장되고 담당자에게 알림이 발송됩니다.</p>
+      <button type="button" class="btn ghost" id="resetBtn">처음부터 다시 계산하기</button>
+    </div>
+  </section>
+
+  <aside class="card result" aria-live="polite">
+    <h2 style="margin-bottom:2px;">월 예상 견적</h2>
+    <div class="sub" id="planLabel" style="margin-bottom:0;">사무실 · 120평 · 주 2회 · 평일 주간</div>
+    <div class="big" id="totalBig">0<small>원</small></div>
+    <dl>
+      <dt>월 공급가 (VAT 별도)</dt><dd id="supplyOut">0원</dd>
+      <dt>부가세 (10%)</dt><dd id="vatOut">0원</dd>
+      <dt>월 합계 (VAT 포함)</dt><dd id="totalOut">0원</dd>
+      <dt>1회 방문 단가</dt><dd id="perOut">0원</dd>
+      <dt>방문 횟수 (월)</dt><dd id="visitsOut">8회</dd>
+      <dt>추가 옵션</dt><dd id="optOut">0원</dd>
+    </dl>
+    <div class="note">표시 금액은 예상 금액이며, 현장 확인 후 최종 견적이 확정됩니다. 에어컨 내부 세정은 1회성 옵션으로 월 공급가에 1회만 더해집니다.</div>
+    <button type="button" class="btn" id="goForm" data-testid="go-form">이 견적으로 상담 신청</button>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>CLEAN PARTNER · B2B 사무실 청소·방역 (가상 업종 데모)</span>
+    <span>HARU PRESS 제작 포트폴리오 · 맞춤 견적 계산기 + 상담 접수 웹앱</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var SPACE = {
+    office:{label:"사무실", k:1.0}, store:{label:"매장", k:1.1},
+    clinic:{label:"병원·의원", k:1.35}, academy:{label:"학원", k:1.05}, factory:{label:"공장", k:0.9}
+  };
+  var VISITS = {"1":4, "2":8, "3":13, "5":21};
+  var TIME = {day:{label:"평일 주간", k:1.0}, night:{label:"평일 야간", k:1.15}, weekend:{label:"주말", k:1.25}};
+  var BASE_TRIP = 30000;
+  var PER_PYEONG = 450;
+
+  var $ = function(id){ return document.getElementById(id); };
+  function fmt(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function won(n){ return fmt(n) + "원"; }
+
+  function getState(){
+    var space = document.querySelector('input[name="space"]:checked').value;
+    var visit = document.querySelector('input[name="visit"]:checked').value;
+    var time = document.querySelector('input[name="time"]:checked').value;
+    var size = parseInt($("size").value, 10);
+    var opts = [];
+    document.querySelectorAll('.check input:checked').forEach(function(c){ opts.push(c.value); });
+    return {space:space, visit:visit, time:time, size:size, opts:opts};
+  }
+
+  function compute(s){
+    var sp = SPACE[s.space], tm = TIME[s.time];
+    var v = VISITS[s.visit];
+    var perVisit = Math.round((BASE_TRIP + s.size * PER_PYEONG * sp.k) * tm.k);
+    var monthly = perVisit * v;
+    var opt = 0;
+    if (s.opts.indexOf("window") >= 0) opt += 60000;
+    if (s.opts.indexOf("disinfect") >= 0) opt += 50000;
+    if (s.opts.indexOf("ac") >= 0) opt += 90000;
+    if (s.opts.indexOf("supply") >= 0) opt += 30000;
+    var supply = monthly + opt;
+    var vat = Math.round(supply * 0.1);
+    return {sp:sp, tm:tm, v:v, perVisit:perVisit, monthly:monthly, opt:opt, supply:supply, vat:vat, total:supply + vat};
+  }
+
+  function optionNames(opts){
+    var names = [];
+    if (opts.indexOf("window") >= 0) names.push("유리창·외부창 청소");
+    if (opts.indexOf("disinfect") >= 0) names.push("정기 방역·소독");
+    if (opts.indexOf("ac") >= 0) names.push("에어컨 내부 세정 1회");
+    if (opts.indexOf("supply") >= 0) names.push("소모품 제공");
+    return names;
+  }
+
+  function render(){
+    var s = getState();
+    var r = compute(s);
+    $("sizeOut").textContent = s.size;
+    $("size").setAttribute("aria-valuetext", s.size + "평");
+    $("planLabel").textContent = r.sp.label + " · " + s.size + "평 · 주 " + s.visit + "회(월 " + r.v + "회) · " + r.tm.label;
+    $("totalBig").innerHTML = fmt(r.total) + "<small>원 (VAT 포함)</small>";
+    $("supplyOut").textContent = won(r.supply);
+    $("vatOut").textContent = won(r.vat);
+    $("totalOut").textContent = won(r.total);
+    $("perOut").textContent = won(r.perVisit);
+    $("visitsOut").textContent = r.v + "회";
+    $("optOut").textContent = won(r.opt);
+    var optNames = optionNames(s.opts);
+    $("formSummary").innerHTML = "<b>" + r.sp.label + " " + s.size + "평 · 주 " + s.visit + "회 · " + r.tm.label + "</b>" +
+      " · 옵션: " + (optNames.length ? optNames.join(", ") : "없음") +
+      " · 월 합계(VAT 포함) <b>" + won(r.total) + "</b>";
+    return r;
+  }
+
+  document.querySelectorAll('#calcCard input[type=radio], #calcCard input[type=checkbox]').forEach(function(el){
+    el.addEventListener("change", render);
+  });
+  $("size").addEventListener("input", render);
+  document.querySelectorAll(".quick button").forEach(function(b){
+    b.addEventListener("click", function(){
+      $("size").value = b.getAttribute("data-size");
+      render();
+    });
+  });
+
+  $("goForm").addEventListener("click", function(){
+    $("formSection").style.display = "block";
+    render();
+    $("formSection").scrollIntoView({behavior:"smooth", block:"start"});
+    $("company").focus({preventScroll:true});
+  });
+
+  function showErr(id, on){ $(id).classList.toggle("show", on); }
+
+  // default date = tomorrow (YYYY-MM-DD)
+  function setDefaultDate(){
+    var d = new Date(Date.now() + 86400000);
+    var iso = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    $("date").value = iso;
+    $("date").min = iso;
+  }
+
+  $("consultForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var company = $("company").value.trim();
+    var person = $("person").value.trim();
+    var phone = $("phone").value.trim();
+    var date = $("date").value;
+    var okC = company.length >= 2, okP = person.length >= 2;
+    var okPh = /^01[0-9]-?\d{3,4}-?\d{4}$/.test(phone);
+    var okD = !!date;
+    var okConsent = $("consent").checked;
+    showErr("errCompany", !okC); showErr("errPerson", !okP); showErr("errPhone", !okPh);
+    showErr("errDate", !okD); showErr("errConsent", !okConsent);
+    if (!okC || !okP || !okPh || !okD || !okConsent) return;
+
+    var r = render();
+    var s = getState();
+    var seq = String(Math.floor(1000 + Math.random() * 9000));
+    $("receipt-no").textContent = "CP-" + new Date().toISOString().slice(5,10).replace("-","") + "-" + seq;
+    var rows = [
+      ["회사·매장", company],
+      ["담당자", person + " · " + phone],
+      ["희망 방문일", date],
+      ["견적 조건", r.sp.label + " " + s.size + "평 · 주 " + s.visit + "회 · " + r.tm.label],
+      ["추가 옵션", optionNames(s.opts).join(", ") || "없음"],
+      ["월 예상 견적", won(r.total) + " (VAT 포함, 공급가 " + won(r.supply) + ")"],
+      ["요청 사항", $("memo").value.trim() || "없음"]
+    ];
+    $("successRecap").innerHTML = rows.map(function(row){
+      return "<div><span>" + row[0] + "</span><span>" + row[1].replace(/</g,"&lt;") + "</span></div>";
+    }).join("");
+    $("consultForm").style.display = "none";
+    $("formSection").querySelector("h2").textContent = "접수 완료";
+    $("successBox").classList.add("show");
+    $("successBox").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    $("successBox").classList.remove("show");
+    $("consultForm").style.display = "";
+    $("consultForm").reset();
+    setDefaultDate();
+    $("formSection").style.display = "none";
+    $("formSection").querySelector("h2").textContent = "상담 신청";
+    $("calcCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  setDefaultDate();
+  render();
+})();
+</script>
+</body>
+</html>

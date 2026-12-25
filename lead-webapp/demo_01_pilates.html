@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맞춤 수업 견적 계산기 · 밸런스랩 필라테스 (데모)</title>
+<style>
+  :root{
+    --navy:#131b26; --navy2:#1c2a3a; --brass:#c0a06a; --brass-dk:#9a742f;
+    --cream:#fbf7f0; --ink:#1b1b1b; --mute:#6e747c; --line:#e8dfd2; --white:#fff;
+    --good:#2f7a55; --bad:#b0403f;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;}
+  img,svg{max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px;}
+  header{background:var(--navy); color:#f3efe6;}
+  .top{display:flex; align-items:center; justify-content:space-between; padding:16px 0; gap:12px;}
+  .brand{font-weight:800; letter-spacing:.14em; font-size:14px; color:var(--brass);}
+  .top small{color:#cfc8ba; font-size:12px;}
+  .hero{background:var(--navy); color:#f3efe6; padding:26px 0 46px;}
+  .hero .eyebrow{color:var(--brass); font-size:13px; font-weight:700; letter-spacing:.02em;}
+  .hero h1{font-size:clamp(28px,4.2vw,44px); line-height:1.22; margin:10px 0 12px; letter-spacing:-.02em;}
+  .hero h1 em{font-style:normal; color:var(--brass);}
+  .hero p{color:#d8d2c5; margin:0; max-width:640px; font-size:15px;}
+  .hero .pills{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+  .pill{border:1px solid var(--brass); color:#f3efe6; border-radius:999px; padding:6px 12px; font-size:12.5px;}
+  main{display:grid; grid-template-columns:1.35fr .95fr; gap:22px; align-items:start; margin-top:-26px; padding-bottom:48px;}
+  @media (max-width:860px){ main{grid-template-columns:1fr; margin-top:-20px;} }
+  .card{background:var(--white); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 10px 24px rgba(20,16,8,.06);}
+  .card h2{font-size:19px; margin:0 0 4px; letter-spacing:-.01em;}
+  .card .sub{color:var(--mute); font-size:13px; margin:0 0 18px;}
+  .field{margin:0 0 18px;}
+  .field > label, .field > .flabel{display:block; font-weight:700; font-size:14px; margin-bottom:8px;}
+  .hint{color:var(--mute); font-weight:400; font-size:12.5px; margin-left:6px;}
+  .seg{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+  .seg.two{grid-template-columns:repeat(2,1fr);}
+  .seg label{position:relative; cursor:pointer;}
+  .seg input{position:absolute; opacity:0; pointer-events:none;}
+  .seg span{display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px;
+    border:1px solid var(--line); background:#fdfaf5; border-radius:12px; padding:10px 6px; text-align:center; font-size:13.5px; font-weight:600;}
+  .seg span small{font-weight:400; color:var(--mute); font-size:11.5px;}
+  .seg input:checked + span{border-color:var(--navy); background:var(--navy); color:#fff;}
+  .seg input:checked + span small{color:#cfc8ba;}
+  .seg input:focus-visible + span{outline:2px solid var(--brass); outline-offset:2px;}
+  .checks{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  @media (max-width:520px){ .checks{grid-template-columns:1fr;} .seg{grid-template-columns:1fr 1fr;} }
+  .check{display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; cursor:pointer; background:#fdfaf5; font-size:13.5px;}
+  .check input{width:18px; height:18px; accent-color:var(--brass-dk);}
+  .check .price{margin-left:auto; color:var(--mute); font-size:12.5px; white-space:nowrap;}
+  .result{position:sticky; top:16px;}
+  .result .amount{font-size:14px; color:var(--mute); margin-top:6px;}
+  .result .big{font-size:clamp(30px,4vw,40px); font-weight:800; letter-spacing:-.02em; color:var(--navy); line-height:1.15;}
+  .result .big small{font-size:15px; font-weight:600; color:var(--mute); margin-left:4px;}
+  .result dl{margin:14px 0 0; display:grid; grid-template-columns:auto 1fr; gap:8px 12px; font-size:13.5px;}
+  .result dt{color:var(--mute);}
+  .result dd{margin:0; text-align:right; font-weight:700;}
+  .result dd.disc{color:var(--good);}
+  .result .note{font-size:12px; color:var(--mute); margin-top:12px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; width:100%; border:0; cursor:pointer;
+    background:var(--navy); color:#fff; font-weight:800; font-size:15.5px; border-radius:12px; padding:14px 16px; margin-top:16px; font-family:inherit;}
+  .btn:hover{background:var(--navy2);}
+  .btn.brass{background:var(--brass-dk);}
+  .btn.brass:hover{background:#7f5e22;}
+  .btn.ghost{background:transparent; color:var(--navy); border:1px solid var(--line);}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:520px){ .form-grid{grid-template-columns:1fr;} }
+  .form-grid .full{grid-column:1/-1;}
+  input[type=text], input[type=tel], select, textarea{width:100%; font:inherit; font-size:14.5px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink);}
+  textarea{min-height:86px; resize:vertical;}
+  input:focus, select:focus, textarea:focus{outline:2px solid var(--brass); border-color:var(--brass);}
+  .err{color:var(--bad); font-size:12.5px; margin-top:5px; display:none;}
+  .err.show{display:block;}
+  .consent{display:flex; gap:9px; align-items:flex-start; font-size:13px; color:#3d4249;}
+  .consent input{width:18px; height:18px; margin-top:2px; accent-color:var(--brass-dk);}
+  .summary-box{background:#fdf8ee; border:1px dashed var(--brass); border-radius:12px; padding:12px 14px; font-size:13px; margin-top:14px; color:#3b3528;}
+  .success{display:none; text-align:center; padding:8px 0 4px;}
+  .success.show{display:block;}
+  .success .badge{display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; border-radius:50%; background:var(--navy); color:var(--brass); font-size:26px; margin-bottom:10px;}
+  .success h3{margin:4px 0 6px; font-size:22px;}
+  .success .no{font-weight:800; color:var(--brass-dk); font-size:18px;}
+  .success .recap{text-align:left; background:#fdf8ee; border:1px solid var(--line); border-radius:12px; padding:14px; margin:14px 0; font-size:13.5px;}
+  .success .recap div{display:flex; justify-content:space-between; gap:12px; padding:4px 0; border-bottom:1px dotted var(--line);}
+  .success .recap div:last-child{border-bottom:0;}
+  .success .recap span:first-child{color:var(--mute);}
+  .demo-note{font-size:12px; color:var(--mute); margin-top:10px;}
+  footer{background:var(--navy); color:#cfc8ba; padding:22px 0; font-size:12.5px;}
+  footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">BALANCE LAB · 필라테스 &amp; PT</div>
+    <small>하루프레스 제작 데모 · 실제 동작 화면</small>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">맞춤 수업 견적 계산기 · 상담 접수</div>
+    <h1>내 일정에 맞는 수업료,<br><em>30초 만에</em> 계산해 보세요</h1>
+    <p>수업 형태와 횟수, 기간, 옵션만 고르면 예상 수강료가 바로 나옵니다. 마음에 들면 그대로 상담을 신청하세요.</p>
+    <div class="pills">
+      <span class="pill">그룹 · 듀엣 · 개인 PT</span>
+      <span class="pill">3개월 5% · 6개월 10% 할인</span>
+      <span class="pill">회당 단가 자동 계산</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="card" id="calcCard" aria-labelledby="calcTitle">
+    <h2 id="calcTitle">수업 견적 계산기</h2>
+    <p class="sub">조건을 바꾸면 오른쪽(모바일에서는 아래) 금액이 실시간으로 바뀝니다.</p>
+
+    <div class="field">
+      <span class="flabel" id="lblType">수업 형태</span>
+      <div class="seg" role="radiogroup" aria-labelledby="lblType">
+        <label><input type="radio" name="type" value="group" checked><span data-testid="type-group">그룹 수업<small>회당 25,000원</small></span></label>
+        <label><input type="radio" name="type" value="duet"><span data-testid="type-duet">듀엣 수업<small>회당 35,000원</small></span></label>
+        <label><input type="radio" name="type" value="pt"><span data-testid="type-pt">개인 PT<small>회당 60,000원</small></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="flabel" id="lblFreq">주당 횟수</span>
+      <div class="seg" role="radiogroup" aria-labelledby="lblFreq">
+        <label><input type="radio" name="freq" value="1"><span data-testid="freq-1">주 1회<small>월 4회</small></span></label>
+        <label><input type="radio" name="freq" value="2" checked><span data-testid="freq-2">주 2회<small>월 8회</small></span></label>
+        <label><input type="radio" name="freq" value="3"><span data-testid="freq-3">주 3회<small>월 12회</small></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="months">수강 기간</label>
+      <select id="months" data-testid="months">
+        <option value="1">1개월 (할인 없음)</option>
+        <option value="3" selected>3개월 (5% 할인)</option>
+        <option value="6">6개월 (10% 할인)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <span class="flabel">추가 옵션 <span class="hint">원하는 것만 선택</span></span>
+      <div class="checks">
+        <label class="check"><input type="checkbox" value="analysis" data-testid="opt-analysis"><span>체형·자세 분석 1회</span><span class="price">30,000원</span></label>
+        <label class="check"><input type="checkbox" value="diet" data-testid="opt-diet"><span>식단·운동 코칭 리포트</span><span class="price">월 20,000원</span></label>
+        <label class="check"><input type="checkbox" value="kit" data-testid="opt-kit"><span>홈트 소도구 키트</span><span class="price">40,000원</span></label>
+        <label class="check"><input type="checkbox" value="locker" data-testid="opt-locker"><span>개인 사물함</span><span class="price">월 10,000원</span></label>
+      </div>
+    </div>
+
+    <div id="formSection" style="display:none">
+      <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 18px">
+      <h2>상담 신청</h2>
+      <p class="sub">계산한 조건이 함께 전달됩니다. 데모에서는 입력값이 저장·전송되지 않습니다.</p>
+      <form id="consultForm" novalidate data-testid="consult-form">
+        <div class="form-grid">
+          <div>
+            <label for="name" class="flabel" style="display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;">이름</label>
+            <input type="text" id="name" name="name" placeholder="예: 김하늘" autocomplete="off" data-testid="input-name">
+            <div class="err" id="errName">이름을 입력해 주세요.</div>
+          </div>
+          <div>
+            <label for="phone" class="flabel" style="display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;">연락처</label>
+            <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" autocomplete="off" data-testid="input-phone">
+            <div class="err" id="errPhone">연락처를 010-0000-0000 형식으로 입력해 주세요.</div>
+          </div>
+          <div>
+            <label for="when" class="flabel" style="display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;">희망 시간대</label>
+            <select id="when" data-testid="select-when">
+              <option>평일 오전</option>
+              <option>평일 오후</option>
+              <option>평일 저녁</option>
+              <option>토요일</option>
+            </select>
+          </div>
+          <div>
+            <label for="level" class="flabel" style="display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;">운동 경험</label>
+            <select id="level" data-testid="select-level">
+              <option>처음 시작해요</option>
+              <option>6개월 미만</option>
+              <option>1년 이상</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="memo" class="flabel" style="display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;">궁금한 점 (선택)</label>
+            <textarea id="memo" placeholder="예: 허리 통증이 있어서 초보자 수업을 원해요." data-testid="input-memo"></textarea>
+          </div>
+          <div class="full">
+            <label class="consent"><input type="checkbox" id="consent" data-testid="input-consent">
+              <span>상담을 위한 이름·연락처 수집에 동의합니다. (데모에서는 저장되지 않음)</span></label>
+            <div class="err" id="errConsent">상담 접수를 위해 동의가 필요합니다.</div>
+          </div>
+        </div>
+        <div class="summary-box" id="formSummary" data-testid="form-summary"></div>
+        <button type="submit" class="btn brass" data-testid="submit-consult">이 조건으로 상담 신청하기</button>
+      </form>
+    </div>
+
+    <div class="success" id="successBox" data-testid="success-box" role="status" aria-live="polite">
+      <div class="badge" aria-hidden="true">✓</div>
+      <h3>상담 신청이 접수되었습니다</h3>
+      <p style="margin:2px 0 0;color:var(--mute);font-size:13.5px;">접수번호</p>
+      <div class="no" id="receipt-no" data-testid="receipt-no">BL-0000</div>
+      <div class="recap" id="successRecap"></div>
+      <p class="demo-note">이 화면은 포트폴리오 데모입니다. 실제 서비스에서는 신청 내용이 관리자 화면과 구글 시트에 저장되고 담당자에게 알림이 발송됩니다.</p>
+      <button type="button" class="btn ghost" id="resetBtn">처음부터 다시 계산하기</button>
+    </div>
+  </section>
+
+  <aside class="card result" aria-live="polite" id="resultPanel">
+    <h2 style="margin-bottom:2px;">예상 수강료</h2>
+    <div class="amount" id="planLabel">그룹 수업 · 주 2회 · 3개월</div>
+    <div class="big" id="totalBig">0<small>원</small></div>
+    <dl>
+      <dt>1개월 수강료</dt><dd id="monthlyOut">0원</dd>
+      <dt>회당 단가</dt><dd id="perOut">0원</dd>
+      <dt>기본 수강료 (할인 전)</dt><dd id="baseOut">0원</dd>
+      <dt>기간 할인</dt><dd class="disc" id="discOut">0원</dd>
+      <dt>추가 옵션</dt><dd id="optOut">0원</dd>
+      <dt>총 수강료 (기간 합계)</dt><dd id="totalOut">0원</dd>
+    </dl>
+    <div class="note">표시 금액은 예상 금액이며, 최종 수강료는 상담 후 확정됩니다. 추가 옵션 중 1회성 항목은 기간과 관계없이 1회만 반영됩니다.</div>
+    <button type="button" class="btn" id="goForm" data-testid="go-form">이 조건으로 상담 신청</button>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>BALANCE LAB · 필라테스 &amp; PT (가상 업종 데모)</span>
+    <span>HARU PRESS 제작 포트폴리오 · 계산기 + 상담 접수 웹앱</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var TYPE = {group:{label:"그룹 수업", per:25000}, duet:{label:"듀엣 수업", per:35000}, pt:{label:"개인 PT", per:60000}};
+  var FREQ = {"1":{label:"주 1회", visits:4}, "2":{label:"주 2회", visits:8}, "3":{label:"주 3회", visits:12}};
+  var DISCOUNT = {"1":0, "3":0.05, "6":0.10};
+
+  var $ = function(id){ return document.getElementById(id); };
+  function won(n){ return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function fmt(n){ return Math.round(n).toLocaleString("ko-KR"); }
+
+  function getState(){
+    var type = document.querySelector('input[name="type"]:checked').value;
+    var freq = document.querySelector('input[name="freq"]:checked').value;
+    var months = parseInt($("months").value, 10);
+    var opts = [];
+    document.querySelectorAll('.check input:checked').forEach(function(c){ opts.push(c.value); });
+    return {type:type, freq:freq, months:months, opts:opts};
+  }
+
+  function compute(s){
+    var t = TYPE[s.type], f = FREQ[s.freq];
+    var monthlyBase = t.per * f.visits;
+    var base = monthlyBase * s.months;
+    var disc = base * DISCOUNT[String(s.months)];
+    var opt = 0;
+    if (s.opts.indexOf("analysis") >= 0) opt += 30000;
+    if (s.opts.indexOf("diet") >= 0) opt += 20000 * s.months;
+    if (s.opts.indexOf("kit") >= 0) opt += 40000;
+    if (s.opts.indexOf("locker") >= 0) opt += 10000 * s.months;
+    var total = base - disc + opt;
+    var monthly = (base - disc) / s.months;
+    var perVisit = (base - disc) / (f.visits * s.months);
+    return {t:t, f:f, monthlyBase:monthlyBase, base:base, disc:disc, opt:opt, total:total, monthly:monthly, perVisit:perVisit};
+  }
+
+  function render(){
+    var s = getState();
+    var r = compute(s);
+    $("planLabel").textContent = r.t.label + " · " + r.f.label + " · " + s.months + "개월";
+    $("totalBig").innerHTML = fmt(r.total) + "<small>원</small>";
+    $("monthlyOut").textContent = won(r.monthly) + " (옵션 제외)";
+    $("perOut").textContent = won(r.perVisit);
+    $("baseOut").textContent = won(r.base);
+    $("discOut").textContent = (r.disc > 0 ? "-" : "") + won(r.disc);
+    $("optOut").textContent = won(r.opt);
+    $("totalOut").textContent = won(r.total);
+    var optNames = [];
+    if (s.opts.indexOf("analysis") >= 0) optNames.push("체형·자세 분석 1회");
+    if (s.opts.indexOf("diet") >= 0) optNames.push("식단·운동 코칭 리포트");
+    if (s.opts.indexOf("kit") >= 0) optNames.push("홈트 소도구 키트");
+    if (s.opts.indexOf("locker") >= 0) optNames.push("개인 사물함");
+    var summary = "<b>" + r.t.label + " · " + r.f.label + " · " + s.months + "개월</b>" +
+      " · 옵션: " + (optNames.length ? optNames.join(", ") : "없음") +
+      " · 예상 총액 <b>" + won(r.total) + "</b>";
+    $("formSummary").innerHTML = summary;
+    return r;
+  }
+
+  document.querySelectorAll('#calcCard input, #calcCard select').forEach(function(el){
+    el.addEventListener("change", render);
+  });
+
+  $("goForm").addEventListener("click", function(){
+    $("formSection").style.display = "block";
+    render();
+    $("formSection").scrollIntoView({behavior:"smooth", block:"start"});
+    $("name").focus({preventScroll:true});
+  });
+
+  function showErr(id, on){ $(id).classList.toggle("show", on); }
+
+  $("consultForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = $("name").value.trim();
+    var phone = $("phone").value.trim();
+    var okName = name.length >= 2;
+    var okPhone = /^01[0-9]-?\d{3,4}-?\d{4}$/.test(phone);
+    var okConsent = $("consent").checked;
+    showErr("errName", !okName);
+    showErr("errPhone", !okPhone);
+    showErr("errConsent", !okConsent);
+    if (!okName || !okPhone || !okConsent) return;
+
+    var r = render();
+    var s = getState();
+    var seq = String(Math.floor(1000 + Math.random() * 9000));
+    var no = "BL-" + new Date().toISOString().slice(5,10).replace("-","") + "-" + seq;
+    $("receipt-no").textContent = no;
+    var rows = [
+      ["신청자", name],
+      ["연락처", phone],
+      ["희망 시간대", $("when").value],
+      ["운동 경험", $("level").value],
+      ["선택 조건", r.t.label + " · " + r.f.label + " · " + s.months + "개월"],
+      ["예상 총액", won(r.total) + " (1개월 " + won(r.monthly) + " · 회당 " + won(r.perVisit) + ")"],
+      ["궁금한 점", $("memo").value.trim() || "없음"]
+    ];
+    $("successRecap").innerHTML = rows.map(function(row){
+      return "<div><span>" + row[0] + "</span><span>" + row[1].replace(/</g,"&lt;") + "</span></div>";
+    }).join("");
+    $("consultForm").style.display = "none";
+    $("formSection").querySelector("h2").textContent = "접수 완료";
+    $("formSection").querySelector(".sub").textContent = "담당자가 영업일 기준 1일 안에 연락드립니다.";
+    $("formSection").querySelector("form").reset();
+    $("successBox").classList.add("show");
+    $("successBox").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    $("successBox").classList.remove("show");
+    $("consultForm").style.display = "";
+    var fs = $("formSection");
+    fs.style.display = "none";
+    fs.querySelector("h2").textContent = "상담 신청";
+    fs.querySelector(".sub").textContent = "계산한 조건이 함께 전달됩니다. 데모에서는 입력값이 저장·전송되지 않습니다.";
+    $("calcCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

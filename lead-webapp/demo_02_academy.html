@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어 레벨테스트 · 상담 접수 · 한빛영어학원 (데모)</title>
+<style>
+  :root{
+    --navy:#131b26; --navy2:#1c2a3a; --brass:#c0a06a; --brass-dk:#9a742f;
+    --cream:#fbf7f0; --ink:#1b1b1b; --mute:#6e747c; --line:#e8dfd2; --white:#fff;
+    --good:#2f7a55; --bad:#b0403f; --good-bg:#eef6f0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.55;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 20px;}
+  header{background:var(--navy); color:#f3efe6;}
+  .top{display:flex; align-items:center; justify-content:space-between; padding:16px 0; gap:12px;}
+  .brand{font-weight:800; letter-spacing:.12em; font-size:14px; color:var(--brass);}
+  .top small{color:#cfc8ba; font-size:12px;}
+  .hero{background:var(--navy); color:#f3efe6; padding:24px 0 42px;}
+  .hero .eyebrow{color:var(--brass); font-size:13px; font-weight:700;}
+  .hero h1{font-size:clamp(27px,4vw,42px); line-height:1.22; margin:10px 0 10px; letter-spacing:-.02em;}
+  .hero h1 em{font-style:normal; color:var(--brass);}
+  .hero p{margin:0; color:#d8d2c5; font-size:15px; max-width:620px;}
+  main{margin-top:-24px; padding-bottom:48px;}
+  .card{background:var(--white); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 10px 24px rgba(20,16,8,.06); margin-bottom:18px;}
+  .steps{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px;}
+  .step{font-size:12.5px; padding:5px 11px; border-radius:999px; border:1px solid var(--line); color:var(--mute); background:#fdfaf5;}
+  .step.on{background:var(--navy); color:#fff; border-color:var(--navy);}
+  h2{font-size:20px; margin:0 0 4px; letter-spacing:-.01em;}
+  .sub{color:var(--mute); font-size:13px; margin:0 0 16px;}
+  .q{border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; background:#fff;}
+  .q .qt{font-weight:700; font-size:15.5px; margin:0 0 4px;}
+  .q .qn{color:var(--brass-dk); font-size:12.5px; font-weight:700; letter-spacing:.04em;}
+  .opts{display:grid; gap:8px; margin-top:10px;}
+  .opt{display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:10px; padding:10px 12px; cursor:pointer; font-size:14px; background:#fdfaf5;}
+  .opt input{width:18px; height:18px; accent-color:var(--brass-dk);}
+  .opt:hover{border-color:var(--brass);}
+  .opt.picked{border-color:var(--navy); background:#f3efe6;}
+  .q .wrong{color:var(--bad); font-size:12.5px; margin-top:8px; display:none;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; border:0; cursor:pointer; width:100%;
+    background:var(--navy); color:#fff; font-weight:800; font-size:15.5px; border-radius:12px; padding:14px 16px; margin-top:8px; font-family:inherit;}
+  .btn:hover{background:var(--navy2);}
+  .btn.brass{background:var(--brass-dk);} .btn.brass:hover{background:#7f5e22;}
+  .btn.ghost{background:transparent; color:var(--navy); border:1px solid var(--line);}
+  .btn:disabled{opacity:.45; cursor:not-allowed;}
+  .err{color:var(--bad); font-size:13px; margin-top:10px; display:none;}
+  .err.show{display:block;}
+  #resultCard,#consultSection{display:none;}
+  #resultCard.show,#consultSection.show{display:block;}
+  .score-row{display:grid; grid-template-columns:150px 1fr; gap:18px; align-items:center;}
+  @media (max-width:600px){ .score-row{grid-template-columns:1fr;} }
+  .ring{width:150px; height:150px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:conic-gradient(var(--brass) var(--deg, 60deg), #ece4d6 0deg); position:relative; margin:0 auto;}
+  .ring::after{content:""; position:absolute; inset:12px; border-radius:50%; background:#fff;}
+  .ring b,.ring span{position:relative; z-index:1;}
+  .ring b{font-size:30px; line-height:1;}
+  .ring span{font-size:12px; color:var(--mute); margin-top:4px;}
+  .level{display:inline-block; padding:5px 12px; border-radius:999px; background:var(--good-bg); color:var(--good); font-weight:800; font-size:13px;}
+  .level-name{font-size:24px; font-weight:800; margin:6px 0 2px; letter-spacing:-.01em;}
+  .reco{margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  @media (max-width:600px){ .reco{grid-template-columns:1fr;} }
+  .reco div{border:1px solid var(--line); border-radius:12px; padding:12px; background:#fdfaf5;}
+  .reco span{display:block; color:var(--mute); font-size:12px;}
+  .reco b{font-size:15px;}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:600px){ .form-grid{grid-template-columns:1fr;} }
+  .form-grid .full{grid-column:1/-1;}
+  label.fl{display:block; font-weight:700; font-size:13.5px; margin-bottom:6px;}
+  input[type=text],input[type=tel],select,textarea{width:100%; font:inherit; font-size:14.5px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink);}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--brass); border-color:var(--brass);}
+  textarea{min-height:80px; resize:vertical;}
+  .consent{display:flex; gap:9px; align-items:flex-start; font-size:13px; color:#3d4249;}
+  .consent input{width:18px; height:18px; margin-top:2px; accent-color:var(--brass-dk);}
+  .recap{text-align:left; background:#fdf8ee; border:1px solid var(--line); border-radius:12px; padding:14px; margin:14px 0; font-size:13.5px;}
+  .recap div{display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px dotted var(--line);}
+  .recap div:last-child{border-bottom:0;}
+  .recap span:first-child{color:var(--mute); white-space:nowrap;}
+  .success{display:none; text-align:center;}
+  .success.show{display:block;}
+  .success .badge{display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; border-radius:50%; background:var(--navy); color:var(--brass); font-size:26px; margin-bottom:8px;}
+  .success .no{font-weight:800; color:var(--brass-dk); font-size:18px;}
+  .demo-note{font-size:12px; color:var(--mute); margin-top:10px;}
+  footer{background:var(--navy); color:#cfc8ba; padding:22px 0; font-size:12.5px;}
+  footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">HANBIT ENGLISH · 한빛영어학원</div>
+    <small>하루프레스 제작 데모 · 실제 동작 화면</small>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">온라인 레벨테스트 · 상담 접수</div>
+    <h1>6문제로 확인하는<br>우리 아이 <em>영어 레벨</em></h1>
+    <p>문제를 풀면 점수와 함께 알맞은 반을 추천해 드립니다. 결과를 그대로 상담 신청까지 이어가세요.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="steps" id="stepBar" aria-hidden="true">
+    <span class="step on" id="step1">1. 레벨테스트</span>
+    <span class="step" id="step2">2. 결과 확인</span>
+    <span class="step" id="step3">3. 상담 신청</span>
+  </div>
+
+  <section class="card" id="quizCard" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">영어 레벨테스트</h2>
+    <p class="sub">중1~고1 수준의 기본 문제 6개입니다. 정답을 하나씩 골라 주세요.</p>
+    <form id="quizForm" novalidate data-testid="quiz-form">
+      <div id="quizList"></div>
+      <div class="err" id="quizErr" data-testid="quiz-err">아직 답하지 않은 문제가 있습니다. 모든 문제를 골라 주세요.</div>
+      <button type="submit" class="btn" id="quizSubmit" data-testid="quiz-submit">6문제 채점하고 레벨 확인하기</button>
+    </form>
+  </section>
+
+  <section class="card" id="resultCard" data-testid="result-card" aria-live="polite">
+    <h2>레벨테스트 결과</h2>
+    <p class="sub">결과는 상담 신청서에 함께 전달됩니다.</p>
+    <div class="score-row">
+      <div class="ring" id="ring"><b id="scoreText">0/6</b><span>정답 수</span></div>
+      <div>
+        <span class="level" id="levelBadge">추천 레벨</span>
+        <div class="level-name" id="levelName">-</div>
+        <p class="sub" id="levelDesc" style="margin:4px 0 0;"></p>
+      </div>
+    </div>
+    <div class="reco">
+      <div><span>추천 반</span><b id="recoClass">-</b></div>
+      <div><span>주당 수업</span><b id="recoHours">-</b></div>
+      <div><span>예상 월 수강료</span><b id="recoFee">-</b></div>
+    </div>
+    <div id="wrongReview" style="margin-top:14px; font-size:13.5px; color:#3d4249;"></div>
+    <button type="button" class="btn brass" id="toConsult" data-testid="to-consult" style="margin-top:16px; display:none;">이 결과로 상담 신청하기</button>
+    <button type="button" class="btn ghost" id="retryBtn" style="margin-top:8px;">다시 테스트하기</button>
+  </section>
+
+  <section class="card" id="consultSection" aria-labelledby="consultTitle">
+    <h2 id="consultTitle">상담 신청</h2>
+    <p class="sub">레벨테스트 결과가 함께 접수됩니다. 데모에서는 입력값이 저장·전송되지 않습니다.</p>
+    <form id="consultForm" novalidate data-testid="consult-form">
+      <div class="form-grid">
+        <div>
+          <label class="fl" for="student">학생 이름</label>
+          <input type="text" id="student" placeholder="예: 김하늘" autocomplete="off" data-testid="input-student">
+          <div class="err" id="errStudent">학생 이름을 2자 이상 입력해 주세요.</div>
+        </div>
+        <div>
+          <label class="fl" for="grade">학년</label>
+          <select id="grade" data-testid="select-grade">
+            <option>초등 4학년</option>
+            <option>초등 5학년</option>
+            <option>초등 6학년</option>
+            <option selected>중등 1학년</option>
+            <option>중등 2학년</option>
+            <option>중등 3학년</option>
+            <option>고등 1학년</option>
+          </select>
+        </div>
+        <div>
+          <label class="fl" for="phone">학부모 연락처</label>
+          <input type="tel" id="phone" placeholder="010-0000-0000" autocomplete="off" data-testid="input-phone">
+          <div class="err" id="errPhone">연락처를 010-0000-0000 형식으로 입력해 주세요.</div>
+        </div>
+        <div>
+          <label class="fl" for="way">상담 방식</label>
+          <select id="way" data-testid="select-way">
+            <option>방문 상담</option>
+            <option>전화 상담</option>
+            <option>온라인 화상 상담</option>
+          </select>
+        </div>
+        <div>
+          <label class="fl" for="when">희망 시간대</label>
+          <select id="when" data-testid="select-when">
+            <option>평일 오후 2시~5시</option>
+            <option>평일 저녁 6시~9시</option>
+            <option>토요일 오전</option>
+          </select>
+        </div>
+        <div>
+          <label class="fl" for="memo2">궁금한 점 (선택)</label>
+          <input type="text" id="memo2" placeholder="예: 문법이 약해서 보완하고 싶어요." data-testid="input-memo">
+        </div>
+        <div class="full">
+          <label class="consent"><input type="checkbox" id="consent" data-testid="input-consent">
+            <span>상담을 위한 학생 이름·연락처 수집에 동의합니다. (데모에서는 저장되지 않음)</span></label>
+          <div class="err" id="errConsent">상담 접수를 위해 동의가 필요합니다.</div>
+        </div>
+      </div>
+      <button type="submit" class="btn brass" data-testid="submit-consult">상담 신청 접수하기</button>
+    </form>
+
+    <div class="success" id="successBox" data-testid="success-box" role="status" aria-live="polite">
+      <div class="badge" aria-hidden="true">✓</div>
+      <h3 style="margin:4px 0 2px; font-size:22px;">상담 신청이 접수되었습니다</h3>
+      <p style="margin:2px 0 0; color:var(--mute); font-size:13.5px;">접수번호</p>
+      <div class="no" id="receipt-no" data-testid="receipt-no">HB-0000</div>
+      <div class="recap" id="successRecap"></div>
+      <p class="demo-note">이 화면은 포트폴리오 데모입니다. 실제 서비스에서는 접수 내용이 관리자 화면과 구글 시트에 저장되고 담당자에게 알림이 발송됩니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>HANBIT ENGLISH · 한빛영어학원 (가상 업종 데모)</span>
+    <span>HARU PRESS 제작 포트폴리오 · 레벨테스트 + 상담 접수 웹앱</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var QUESTIONS = [
+    { q: "빈칸에 알맞은 말을 고르세요. She ___ to school every morning.", opts: ["go", "goes", "going", "gone"], a: 1 },
+    { q: "다음 중 문법이 올바른 문장은?", opts: ["I have went there.", "He don't like apples.", "They are playing soccer now.", "She can sings well."], a: 2 },
+    { q: "밑줄 친 단어와 뜻이 가장 가까운 것은? The museum is <u>huge</u>.", opts: ["very small", "very old", "very big", "very cheap"], a: 2 },
+    { q: "빈칸에 알맞은 말을 고르세요. If it ___ tomorrow, we will stay home.", opts: ["rains", "rained", "will rain", "is raining"], a: 0 },
+    { q: "다음 문장을 바르게 바꾼 것은? He wrote this book.", opts: ["This book was wrote by him.", "This book was written by him.", "This book is write by him.", "This book written by him."], a: 1 },
+    { q: "대화의 빈칸에 알맞은 말을 고르세요. A: How long ___ you lived here? B: For five years.", opts: ["do", "are", "have", "did"], a: 2 }
+  ];
+  var LEVELS = [
+    { min: 0, max: 2, name: "STARTER · 기초 다지기", cls: "기초 문법 반 (주 2회)", hours: "주 2회 · 90분", fee: "월 240,000원",
+      desc: "기본 문장 구조와 필수 단어부터 차근차근 쌓는 과정입니다. 문법 기초와 짧은 독해를 함께 다룹니다." },
+    { min: 3, max: 4, name: "INTERMEDIATE · 중급 도약", cls: "중급 독해·문법 반 (주 3회)", hours: "주 3회 · 100분", fee: "월 320,000원",
+      desc: "시제·관계사·가정법 등 중등 핵심 문법과 긴 지문 독해를 훈련합니다." },
+    { min: 5, max: 6, name: "ADVANCED · 상위권 심화", cls: "심화 내신·수능 반 (주 3회)", hours: "주 3회 · 120분", fee: "월 380,000원",
+      desc: "고난도 구문과 내신·수능 유형 문제를 풀며 실전 감각을 올리는 과정입니다." }
+  ];
+  var $ = function(id){ return document.getElementById(id); };
+  var picked = {};
+
+  function renderQuiz(){
+    $("quizList").innerHTML = QUESTIONS.map(function(q, i){
+      return '<div class="q" data-q="' + i + '">' +
+        '<div class="qn">Q' + (i + 1) + '</div>' +
+        '<p class="qt">' + q.q + '</p>' +
+        '<div class="opts" role="radiogroup" aria-label="Q' + (i + 1) + '">' +
+        q.opts.map(function(o, j){
+          return '<label class="opt"><input type="radio" name="q' + i + '" value="' + j + '" data-testid="q' + i + '-o' + j + '"><span>' + o + '</span></label>';
+        }).join("") +
+        '</div></div>';
+    }).join("");
+    $("quizList").addEventListener("change", function(ev){
+      var t = ev.target;
+      if (t && t.name && t.name.charAt(0) === "q"){
+        picked[t.name] = parseInt(t.value, 10);
+        var wrap = t.closest(".q");
+        wrap.querySelectorAll(".opt").forEach(function(el){ el.classList.remove("picked"); });
+        t.closest(".opt").classList.add("picked");
+      }
+    });
+  }
+
+  function score(){
+    var n = 0;
+    var wrong = [];
+    QUESTIONS.forEach(function(q, i){
+      if (picked["q" + i] === q.a) n++; else wrong.push(i);
+    });
+    return { n: n, wrong: wrong };
+  }
+
+  function setStep(k){
+    ["step1","step2","step3"].forEach(function(id, idx){
+      $(id).classList.toggle("on", idx === k);
+    });
+  }
+
+  $("quizForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (Object.keys(picked).length < QUESTIONS.length){
+      $("quizErr").classList.add("show");
+      return;
+    }
+    $("quizErr").classList.remove("show");
+    var r = score();
+    var lv = LEVELS.find(function(l){ return r.n >= l.min && r.n <= l.max; });
+    $("scoreText").textContent = r.n + "/6";
+    $("ring").style.setProperty("--deg", (r.n / 6 * 360) + "deg");
+    $("levelBadge").textContent = "추천 레벨";
+    $("levelName").textContent = lv.name;
+    $("levelDesc").textContent = lv.desc;
+    $("recoClass").textContent = lv.cls;
+    $("recoHours").textContent = lv.hours;
+    $("recoFee").textContent = lv.fee;
+    $("wrongReview").innerHTML = r.wrong.length
+      ? "<b>다시 볼 문제:</b> " + r.wrong.map(function(i){ return "Q" + (i + 1); }).join(", ") +
+        " · 정답은 " + r.wrong.map(function(i){ return "Q" + (i + 1) + " " + QUESTIONS[i].opts[QUESTIONS[i].a]; }).join(" / ")
+      : "전부 맞혔습니다. 상위권 심화 과정을 추천드립니다.";
+    $("resultCard").classList.add("show");
+    $("toConsult").style.display = "flex";
+    setStep(1);
+    window.__quizResult = {score: r.n, level: lv.name, cls: lv.cls, fee: lv.fee};
+    $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  $("retryBtn").addEventListener("click", function(){
+    picked = {};
+    $("quizForm").reset();
+    document.querySelectorAll(".opt.picked").forEach(function(el){ el.classList.remove("picked"); });
+    $("resultCard").classList.remove("show");
+    $("consultSection").classList.remove("show");
+    $("consultForm").style.display = "";
+    $("successBox").classList.remove("show");
+    setStep(0);
+    $("quizCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  $("toConsult").addEventListener("click", function(){
+    $("consultSection").classList.add("show");
+    setStep(2);
+    $("consultSection").scrollIntoView({behavior:"smooth", block:"start"});
+    $("student").focus({preventScroll:true});
+  });
+
+  function showErr(id, on){ $(id).classList.toggle("show", on); }
+
+  $("consultForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var st = $("student").value.trim();
+    var ph = $("phone").value.trim();
+    var okSt = st.length >= 2;
+    var okPh = /^01[0-9]-?\d{3,4}-?\d{4}$/.test(ph);
+    var okC = $("consent").checked;
+    showErr("errStudent", !okSt); showErr("errPhone", !okPh); showErr("errConsent", !okC);
+    if (!okSt || !okPh || !okC) return;
+    var res = window.__quizResult || {score: 0, level: "-", cls: "-", fee: "-"};
+    var seq = String(Math.floor(1000 + Math.random() * 9000));
+    $("receipt-no").textContent = "HB-" + new Date().toISOString().slice(5,10).replace("-","") + "-" + seq;
+    var rows = [
+      ["학생", st + " (" + $("grade").value + ")"],
+      ["연락처", ph],
+      ["레벨테스트", res.score + "/6 · " + res.level],
+      ["추천 반", res.cls + " · " + res.fee],
+      ["상담 방식", $("way").value],
+      ["희망 시간", $("when").value],
+      ["궁금한 점", $("memo2").value.trim() || "없음"]
+    ];
+    $("successRecap").innerHTML = rows.map(function(row){
+      return "<div><span>" + row[0] + "</span><span>" + row[1].replace(/</g,"&lt;") + "</span></div>";
+    }).join("");
+    $("consultForm").style.display = "none";
+    $("successBox").classList.add("show");
+    $("successBox").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
