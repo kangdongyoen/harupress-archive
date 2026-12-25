@@ -127,7 +127,7 @@
         '<div><h3>마음에 든 게 있으면 키트로</h3>' +
         '<p>이 아카이브의 무료 프롬프트는 50개(한국어 30 · English 20)입니다. 유료 키트는 영문 프롬프트 100개와 구글시트·워크북, 인쇄용 워크북·전자책이고, 한국어 업무 자동화 세팅은 크몽에서 판매 중입니다.</p></div>' +
         '<div class="promo-actions">' +
-          '<a class="btn btn-brass" href="' + (link("free_kit_kr") || "#offers") + '" target="_blank" rel="noopener">무료 7쪽 PDF 받기</a>' +
+          '<a class="btn btn-brass" href="' + (link("free_kit_kr") || "#offers") + '" target="_blank" rel="noopener">무료 9쪽 PDF 받기</a>' +
           '<a class="btn btn-outline" href="#offers">키트 전체 보기</a>' +
         '</div>' +
       '</div>';
@@ -380,12 +380,15 @@
     var live = rows.filter(function (r) { return !!r.url; });
     var pending = rows.filter(function (r) { return !r.url; });
     if (el.kmongLive) {
+      var liveCount = document.getElementById("kmongLiveCount");
+      if (liveCount) liveCount.textContent = live.length + "종";
       el.kmongLive.innerHTML = live.map(function (r) {
         return '<div class="kmong-live-card">' +
           '<div class="kmong-live-copy">' +
             '<span class="k-no">' + esc(r.no) + ' · 판매 중</span>' +
             '<h4>' + esc(r.title) + '</h4>' +
-            '<p class="k-meta">크몽에서 바로 주문·결제할 수 있습니다. 원화 결제 · 서비스 번호 ' + esc(r.no) + '</p>' +
+            '<p class="k-meta">크몽에서 바로 주문·결제할 수 있습니다. 원화 결제 · 서비스 번호 ' + esc(r.no) +
+              (r.note ? ' · ' + esc(r.note) : '') + '</p>' +
           '</div>' +
           '<span class="k-price">' + esc(r.price) + '</span>' +
           '<a class="btn btn-brass" href="' + esc(r.url) + '" target="_blank" rel="noopener">크몽에서 보기 →</a>' +

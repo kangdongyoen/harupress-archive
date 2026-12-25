@@ -747,6 +747,10 @@ LINKS = {
     "wall_art_itch": "https://harupress.itch.io/minimalist-wall-art-bundle",
     "storybook_gumroad": "https://3948226864941.gumroad.com/l/olive-little-owl-storybook",
     "storybook_itch": "https://harupress.itch.io/olive-little-owl-storybook",
+    "wedding_standard_gumroad": "https://3948226864941.gumroad.com/l/ai-wedding-video-standard",
+    "wedding_allinone_gumroad": "https://3948226864941.gumroad.com/l/ai-wedding-video-all-in-one",
+    "wedding_standard_itch": "https://harupress.itch.io/ai-wedding-video-standard",
+    "wedding_allinone_itch": "https://harupress.itch.io/ai-wedding-video-all-in-one",
     "kofi_shop": "https://ko-fi.com/harupress",
     "email": "01091433368z@gmail.com",
     "kmong_profile": "https://kmong.com/@%ED%95%98%EB%A3%A8%ED%94%84%EB%A0%88%EC%8A%A4",  # 공개 프로필 @하루프레스
@@ -757,17 +761,17 @@ OFFERS = [
     {
         "id": "free",
         "kicker": "먼저 공짜로",
-        "badge": "$0",
+        "badge": "$0 · 9쪽 PDF",
         "title": "AI 실전 맛보기 키트",
-        "desc": "7쪽 PDF · 프롬프트 12개 + 바로 쓰는 서식 3종. 이메일만 있으면 받습니다.",
+        "desc": "9쪽 PDF · 유튜브·릴스 훅 문형 5종 + 1인 사업 AI 세팅 체크리스트 + 상세페이지 카피 프롬프트 3종 + 판매 중 상품 13곳 안내. 이메일만 있으면 받습니다.",
         "featured": True,
         "images": [
-            {"src": "assets/offers/free.jpg", "alt": "AI 실전 맛보기 키트 무료 PDF 표지"},
+            {"src": "assets/offers/free.jpg", "alt": "AI 실전 맛보기 키트 무료 PDF 표지 (9쪽)"},
             {"src": "assets/offers/free-1.jpg", "alt": "무료 키트 3쪽: 유튜브·릴스 훅 문형 5종"},
             {"src": "assets/offers/free-2.jpg", "alt": "무료 키트 5쪽: 상세페이지 카피 1분 프롬프트"},
         ],
         "links": [
-            {"label": "한국어판 받기", "href": "free_kit_kr", "primary": True},
+            {"label": "한국어판 받기 · 9쪽 PDF", "href": "free_kit_kr", "primary": True},
             {"label": "English sample", "href": "free_kit_global", "primary": False},
         ],
     },
@@ -879,14 +883,45 @@ OFFERS = [
             {"label": "itch.io $9.99", "href": "storybook_itch", "primary": False},
         ],
     },
+    {
+        "id": "wedding",
+        "kicker": "해외 · 웨딩 DIY",
+        "badge": "$29 / $49",
+        "title": "AI Wedding Video 4-in-1 DIY Kit",
+        "desc": "60s split-screen AI opener, 3-5 min reception film, parent tribute, Save the Date & interactive web workbook. Standard $29 / All-in-One $49.",
+        "featured": False,
+        "images": [
+            {"src": "assets/offers/wedding.jpg?v=20261218v3", "alt": "AI Wedding Video 4-in-1 DIY Kit v3.0 표지"},
+            {"src": "assets/offers/wedding-1.jpg?v=20261218v3", "alt": "v3.0 성장 타임라인 6컷 미리보기"},
+            {"src": "assets/offers/wedding-2.jpg?v=20261218v3", "alt": "v3.0 첫 만남 장면 스틸컷"},
+        ],
+        "links": [
+            {"label": "Gumroad $49", "href": "wedding_allinone_gumroad", "primary": True},
+            {"label": "Gumroad $29", "href": "wedding_standard_gumroad", "primary": False},
+            {"label": "itch.io $49", "href": "wedding_allinone_itch", "primary": False},
+            {"label": "itch.io $29", "href": "wedding_standard_itch", "primary": False},
+        ],
+    },
 ]
 
+# 크몽: url 이 있으면 '판매 중' 카드, 없으면 '심사 중' 목록.
+# 2026-12-25 기준 판매 중 13건(하루프레스) · 승인 대기 2건(#943731·#968742, url 없음).
 KMONG = [
-    {"no": "#927662", "title": "AI 콘텐츠 공장: 하루 30분 30일치 콘텐츠", "price": "29,000원", "url": None},
-    {"no": "#928836", "title": "AI 사무실: 하루 2시간 줄이는 1인 사업 자동화", "price": "29,000원", "url": None},
-    {"no": "#943731", "title": "1인 사업 운영 자동화: 견적·정산·응대 구글시트", "price": "49,000원~", "url": None},
-    {"no": "#930507", "title": "팔리는 상세페이지 카피: AI 시트 프롬프트 100", "price": "39,000원~", "url": None},
+    {"no": "#927662", "title": "AI 콘텐츠 공장: 하루 30분 30일치 콘텐츠", "price": "29,000원", "note": "PDF 158쪽", "url": "https://kmong.com/gig/927662"},
+    {"no": "#928836", "title": "AI 사무실: 1인 사업 문서 자동화 프롬프트 150", "price": "29,000원", "note": "PDF 144쪽", "url": "https://kmong.com/gig/928836"},
+    {"no": "#930507", "title": "팔리는 상세페이지 카피: AI 시트 프롬프트 100", "price": "39,000원~", "note": "PDF 138쪽", "url": "https://kmong.com/gig/930507"},
     {"no": "#931224", "title": "업무 자동화 세팅: 반복 업무 2일 만에 자동화", "price": "199,000원~", "url": "https://kmong.com/gig/931224"},
+    {"no": "#936118", "title": "소상공인 리뷰·문의 AI 답변 초안 세팅 및 월정액", "price": "49,000원~", "url": "https://kmong.com/gig/936118"},
+    {"no": "#946410", "title": "AI 웨딩 식전영상 4종 올인원 셀프 키트", "price": "29,000원~", "url": "https://kmong.com/gig/946410"},
+    {"no": "#966269", "title": "부모님 감사영상: 사진이 움직이는 AI 식중·식전영상", "price": "49,000원~", "url": "https://kmong.com/gig/966269"},
+    {"no": "#966332", "title": "AI 웨딩 스냅: 시안 고르고 완성하는 웨딩 화보", "price": "39,000원~", "url": "https://kmong.com/gig/966332"},
+    {"no": "#966386", "title": "웰컴보드/포토테이블 액자: 웨딩 인쇄용 PDF", "price": "49,000원~", "url": "https://kmong.com/gig/966386"},
+    {"no": "#968138", "title": "2027 정미년 신년운세 셀프리딩 가이드 34쪽 PDF", "price": "9,000원", "url": "https://kmong.com/gig/968138"},
+    {"no": "#968336", "title": "2027 정미년 나의 맞춤 사주 리포트 PDF", "price": "19,000원~", "url": "https://kmong.com/gig/968336"},
+    {"no": "#968518", "title": "견적 계산기 + 상담 접수 웹앱 제작: 3일 납품", "price": "69,000원~", "url": "https://kmong.com/gig/968518"},
+    {"no": "#968859", "title": "릴스·쇼츠·틱톡 숏폼 월정액: 8·16·30편", "price": "149,000원~", "url": "https://kmong.com/gig/968859"},
+    {"no": "#943731", "title": "1인 사업 운영 자동화: 견적·정산·응대 구글시트", "price": "49,000원~", "url": None},
+    {"no": "#968742", "title": "인스타 DM 키워드 응답 세팅", "price": "190,000원~", "url": None},
 ]
 
 
@@ -895,7 +930,7 @@ def build():
         "brand": {
             "name": "HARU PRESS",
             "tagline": "복사해서 바로 쓰는 AI 프롬프트 & 도구",
-            "updated": "2026-12-18",
+            "updated": "2026-12-25",
         },
         "meta": {
             "count_ko": sum(1 for p in PROMPTS if p["lang"] == "ko"),
