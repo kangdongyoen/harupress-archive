@@ -120,6 +120,7 @@
         '<div class="card-top"><span class="cat">' + esc(catLabel(p.cat)) + '</span>' +
           '<span class="lang">EN</span></div>' +
         '<h3 class="card-title">' + esc(p.title) + '</h3>' +
+        '<p class="card-tag">' + esc(p.tag || "") + '</p>' +
         '<div class="card-body"><p class="card-text">' + esc(p.text) + '</p></div>' +
         '<button type="button" class="card-more" data-more>Show more</button>' +
         '<div class="card-foot">' +
@@ -247,13 +248,15 @@
     if (copyBtn) {
       var pid = copyBtn.closest(".card").dataset.id;
       var p = PROMPTS.filter(function (x) { return x.id === pid; })[0];
-      if (!p) return;
+      /* 정적 프리렌더 카드는 data.json을 못 불러와도 DOM 글자로 복사한다 */
+      var text = p ? p.text : (copyBtn.closest(".card").querySelector(".card-text") || {}).textContent;
+      if (!text) return;
       copyBtn.disabled = true;
-      copyText(p.text).then(function (ok) {
+      copyText(text).then(function (ok) {
         copyBtn.disabled = false;
         document.documentElement.dataset.lastCopy = ok ? pid : "";
         if (ok) {
-          toast("Copied · <b>" + p.text.length + " chars</b>. Paste it into ChatGPT, Claude or Gemini");
+          toast("Copied · <b>" + text.length + " chars</b>. Paste it into ChatGPT, Claude or Gemini");
           copyBtn.textContent = "Copied";
           setTimeout(function () { copyBtn.textContent = "Copy"; }, 1800);
         } else {
@@ -502,7 +505,7 @@
   }
 
   function boot() {
-    skeleton();
+    /* grid에는 빌드 시 심은 정적 카드가 이미 있어서 스켈레톤으로 지우지 않는다(점진적 향상) */
     if (location.hash === "#saved") {
       state.view = "saved";
       document.querySelectorAll(".tab[data-view]").forEach(function (b) {
@@ -511,7 +514,7 @@
         b.setAttribute("aria-pressed", on);
       });
     }
-    el.footStamp.textContent = "updated 2026.12.22";
+    el.footStamp.textContent = "updated 2026.12.27";
 
     fetch("data.json", { cache: "no-cache" })
       .then(function (r) {
@@ -529,12 +532,8 @@
         render();
       })
       .catch(function (err) {
-        el.grid.innerHTML = "";
-        el.count.textContent = "Could not load the prompt list.";
-        el.empty.hidden = false;
-        el.empty.querySelector(".empty-title").textContent = "Could not load the prompt list";
-        el.empty.querySelector(".empty-sub").textContent =
-          "Check your connection and reload. (" + err.message + ")";
+        /* 정적 카드·FAQ는 이미 화면에 있으므로 지우지 않고 알림만 띄운다 */
+        if (el.toast) toast("Could not refresh the list. The static prompts and copy buttons still work.", true);
         console.error(err);
       });
   }

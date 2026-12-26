@@ -142,6 +142,7 @@
         '<div class="card-top"><span class="cat">' + c.ko + '</span>' +
           '<span class="lang">' + langLabel + '</span></div>' +
         '<h3 class="card-title">' + esc(p.title) + '</h3>' +
+        '<p class="card-tag">' + esc(p.tag || "") + '</p>' +
         '<div class="card-body"><p class="card-text">' + esc(p.text) + '</p></div>' +
         '<button type="button" class="card-more" data-more>펼치기</button>' +
         '<div class="card-foot">' +
@@ -282,14 +283,16 @@
     var copyBtn = t.closest ? t.closest("[data-copy]") : null;
     if (copyBtn) {
       var pid = copyBtn.closest(".card").dataset.id;
-      var p = DATA.prompts.filter(function (x) { return x.id === pid; })[0];
-      if (!p) return;
+      var p = DATA ? DATA.prompts.filter(function (x) { return x.id === pid; })[0] : null;
+      /* 정적 프리렌더 카드는 data.json을 못 불러와도 DOM 글자로 복사한다 */
+      var text = p ? p.text : (copyBtn.closest(".card").querySelector(".card-text") || {}).textContent;
+      if (!text) return;
       copyBtn.disabled = true;
-      copyText(p.text).then(function (ok) {
+      copyText(text).then(function (ok) {
         copyBtn.disabled = false;
         document.documentElement.dataset.lastCopy = ok ? pid : "";
         if (ok) {
-          toast("복사했습니다 · <b>" + p.text.length + "자</b>. ChatGPT·Claude·Gemini에 붙여넣으세요");
+          toast("복사했습니다 · <b>" + text.length + "자</b>. ChatGPT·Claude·Gemini에 붙여넣으세요");
           copyBtn.textContent = "복사됨";
           setTimeout(function () { copyBtn.textContent = "복사"; }, 1800);
         } else {
@@ -420,7 +423,7 @@
   }
 
   function boot() {
-    skeleton();
+    /* grid에는 빌드 시 심은 정적 카드가 이미 있어서 스켈레톤으로 지우지 않는다(점진적 향상) */
     if (location.hash === "#saved") {
       state.view = "saved";
       document.querySelectorAll(".tab").forEach(function (b) {
@@ -429,7 +432,7 @@
         b.setAttribute("aria-pressed", on);
       });
     }
-    el.footStamp.textContent = "updated " + "2026.12.17";
+    el.footStamp.textContent = "updated " + "2026.12.27";
 
     fetch("data.json", { cache: "no-cache" })
       .then(function (r) {
@@ -452,12 +455,8 @@
         render();
       })
       .catch(function (err) {
-        el.grid.innerHTML = "";
-        el.count.textContent = "목록을 불러오지 못했습니다.";
-        el.empty.hidden = false;
-        el.empty.querySelector(".empty-title").textContent = "목록을 불러오지 못했습니다";
-        el.empty.querySelector(".empty-sub").textContent =
-          "인터넷 연결을 확인하고 새로고침해 주세요. (" + err.message + ")";
+        /* 정적 카드·FAQ는 이미 화면에 있으므로 지우지 않고 알림만 띄운다 */
+        if (el.toast) toast("목록을 새로 불러오지 못했습니다. 화면의 정적 목록과 복사는 그대로 쓸 수 있습니다.", true);
         console.error(err);
       });
   }

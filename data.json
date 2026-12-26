@@ -2,7 +2,7 @@
   "brand": {
     "name": "HARU PRESS",
     "tagline": "복사해서 바로 쓰는 AI 프롬프트 & 도구",
-    "updated": "2026-12-25"
+    "updated": "2026-12-27"
   },
   "meta": {
     "count_ko": 30,
@@ -526,7 +526,7 @@
       "kicker": "먼저 공짜로",
       "badge": "$0 · 9쪽 PDF",
       "title": "AI 실전 맛보기 키트",
-      "desc": "9쪽 PDF · 유튜브·릴스 훅 문형 5종 + 1인 사업 AI 세팅 체크리스트 + 상세페이지 카피 프롬프트 3종 + 판매 중 상품 13곳 안내. 이메일만 있으면 받습니다.",
+      "desc": "9쪽 PDF · 유튜브·릴스 훅 문형 5종 + 1인 사업 AI 세팅 체크리스트 + 상세페이지 카피 프롬프트 3종 + 하루프레스 판매 중 상품 13곳 안내. 이메일만 있으면 받습니다.",
       "featured": true,
       "images": [
         {
@@ -549,7 +549,7 @@
           "primary": true
         },
         {
-          "label": "English sample",
+          "label": "English: The Gentle Brain 무료 5쪽",
           "href": "free_kit_global",
           "primary": false
         }

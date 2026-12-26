@@ -727,6 +727,8 @@ PROMPTS = [_with_guard(p) for p in PROMPTS]
 
 LINKS = {
     "free_kit_kr": "https://3948226864941.gumroad.com/l/ai-starter-kit-free-kr",
+    # 2026-12-27 확인: 아래 두 링크는 한국어 9쪽 키트가 아니라 별도 상품 The Gentle Brain 무료 5쪽(English)이다.
+    # 한국어 9쪽 키트의 영어판은 없다. 라벨을 상품과 맞게 표기한다.
     "free_kit_global": "https://3948226864941.gumroad.com/l/gentle-brain-free",
     "free_kit_itch": "https://harupress.itch.io/gentle-brain-free",
     "kit_standard_gumroad": "https://3948226864941.gumroad.com/l/ai-solopreneur-kit",
@@ -763,7 +765,7 @@ OFFERS = [
         "kicker": "먼저 공짜로",
         "badge": "$0 · 9쪽 PDF",
         "title": "AI 실전 맛보기 키트",
-        "desc": "9쪽 PDF · 유튜브·릴스 훅 문형 5종 + 1인 사업 AI 세팅 체크리스트 + 상세페이지 카피 프롬프트 3종 + 판매 중 상품 13곳 안내. 이메일만 있으면 받습니다.",
+        "desc": "9쪽 PDF · 유튜브·릴스 훅 문형 5종 + 1인 사업 AI 세팅 체크리스트 + 상세페이지 카피 프롬프트 3종 + 하루프레스 판매 중 상품 13곳 안내. 이메일만 있으면 받습니다.",
         "featured": True,
         "images": [
             {"src": "assets/offers/free.jpg", "alt": "AI 실전 맛보기 키트 무료 PDF 표지 (9쪽)"},
@@ -772,7 +774,7 @@ OFFERS = [
         ],
         "links": [
             {"label": "한국어판 받기 · 9쪽 PDF", "href": "free_kit_kr", "primary": True},
-            {"label": "English sample", "href": "free_kit_global", "primary": False},
+            {"label": "English: The Gentle Brain 무료 5쪽", "href": "free_kit_global", "primary": False},
         ],
     },
     {
@@ -905,7 +907,9 @@ OFFERS = [
 ]
 
 # 크몽: url 이 있으면 '판매 중' 카드, 없으면 '심사 중' 목록.
-# 2026-12-25 기준 판매 중 13건(하루프레스) · 승인 대기 2건(#943731·#968742, url 없음).
+# 2026-12-26 크몽 판매관리 실측: 전체 18 = 판매 중 15 · 승인 전 2(#943731·#968742) · 비승인 1(#930225).
+# 판매 중 15건 중 #891489·#800221 2건은 루센트(인테리어) 상품이라 하루프레스 아카이브에는 넣지 않는다.
+# 그래서 하루프레스 판매 중 = 13건(아래 url 있는 13건) · 승인 대기 2건(url 없음). 2026-12-27 대조 확인.
 KMONG = [
     {"no": "#927662", "title": "AI 콘텐츠 공장: 하루 30분 30일치 콘텐츠", "price": "29,000원", "note": "PDF 158쪽", "url": "https://kmong.com/gig/927662"},
     {"no": "#928836", "title": "AI 사무실: 1인 사업 문서 자동화 프롬프트 150", "price": "29,000원", "note": "PDF 144쪽", "url": "https://kmong.com/gig/928836"},
@@ -930,7 +934,7 @@ def build():
         "brand": {
             "name": "HARU PRESS",
             "tagline": "복사해서 바로 쓰는 AI 프롬프트 & 도구",
-            "updated": "2026-12-25",
+            "updated": "2026-12-27",
         },
         "meta": {
             "count_ko": sum(1 for p in PROMPTS if p["lang"] == "ko"),
@@ -1008,6 +1012,10 @@ def main():
     print("categories: " + ", ".join("%s=%d" % (c["ko"], sum(1 for p in data["prompts"] if p["cat"] == c["id"])) for c in CATEGORIES))
     print("forbidden words: 0")
     print("dash-like chars: 0")
+
+    # data.json 이 바뀌면 정적 HTML(index.html·en.html·sitemap.xml·robots.txt)을 같은 값으로 다시 심는다.
+    import prerender
+    prerender.main()
 
 
 if __name__ == "__main__":

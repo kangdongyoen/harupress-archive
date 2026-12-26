@@ -28,11 +28,15 @@ AI 툴 활용법을 로그인 없이 검색·복사·저장하는 정적 사이�
 
 | 파일 | 역할 |
 |---|---|
-| `index.html` | 마크업(헤더·히어로·필터·카드·오퍼·푸터 뼈대) |
+| `index.html` | 마크업 + **정적 프리렌더 본문**(카드 50 · 오퍼 · 크몽 · FAQ 7 · 소개). `<!--P:이름-->` 표시 사이는 빌드가 다시 심는다 |
+| `en.html` | 영문판. 정적 프리렌더 카드 20 · FAQ 7 · 소개 |
+| `lead-webapp/index.html` | 견적 계산기·상담 접수 웹앱 데모 3종 + 메타 · FAQ 4 · 소개 |
+| `sitemap.xml` · `robots.txt` | 3개 URL 사이트맵(마지막 수정일 = `brand.updated`) · 크롤러 안내 |
 | `assets/style.css` | 모바일 퍼스트 디자인. 딥네이비 `#0D1B2A` · 크림 `#FAFAF7` · 브라스 `#C49A2C` |
 | `assets/app.js` | 검색 · 카테고리/언어 필터 · 1클릭 복사 · localStorage 저장함 · 오퍼 렌더 |
 | `data.json` | **프롬프트 50 + 모든 링크**. 운영은 이 파일만 고친다 |
-| `build_data.py` | 콘텐츠 원본 + `data.json` 생성기 + 검증 |
+| `build_data.py` | 콘텐츠 원본 + `data.json` 생성기 + 검증 (끝에 `prerender.py` 자동 실행) |
+| `prerender.py` | `data.json`을 정적 HTML·`sitemap.xml`·`robots.txt`에 심고 금지어/짝대기/카드 수를 자동 검사 |
 | `evidence/` | 라이브 QA 스크린샷·검증 로그 (`v1-20261217/`는 개편 전 판) |
 | `qa/` | 모바일 390px 뷰포트 검증용 하네스 |
 
@@ -41,8 +45,17 @@ AI 툴 활용법을 로그인 없이 검색·복사·저장하는 정적 사이�
 ```bash
 cd work/ai-publishing/archive-site
 # build_data.py 안의 FORMULA / BUILD / TOOLS / CONTENT / RESEARCH 를 고치고
-python3 build_data.py     # data.json 생성 + 검증
+python3 build_data.py     # data.json 생성 + 검증 + index.html/en.html/sitemap.xml/robots.txt 프리렌더
+# HTML 뼈대·FAQ·소개 문구만 고쳤을 때는
+python3 prerender.py
 ```
+
+## 정적 프리렌더 (2026-12-27)
+
+크롤러가 `fetch("data.json")` 없이도 본문을 읽도록, 빌드가 `index.html`·`en.html`의 표시 사이에
+프롬프트 카드(제목·카테고리·태그·본문·출처)·오퍼·크몽 목록·본문 FAQ 7문항·브랜드 소개를 직접 심는다.
+JS는 첫 화면에서 같은 마크업을 다시 그려 검색·필터·복사·저장을 그대로 이어 간다(data.json을 못 불러와도
+정적 카드의 복사 버튼은 DOM 글자로 동작한다). 헤드에는 canonical · hreflang · robots · og:locale · JSON-LD(WebSite)가 있다.
 
 `build_data.py`가 실행 시 검사하는 것:
 
@@ -105,7 +118,7 @@ cd work/ai-publishing/archive-site
 python3 -m http.server 8000   # → http://localhost:8000
 ```
 
-`data.json`을 `fetch`로 읽으므로 `file://`로 열면 목록이 뜨지 않는다(로컬은 서버로 확인).
+프리렌더 이후에는 `file://`로 열어도 정적 카드·FAQ가 바로 보인다(검색·필터·오퍼·크몽은 `data.json`을 읽어야 하므로 로컬은 서버로 확인).
 
 ## 배포
 
