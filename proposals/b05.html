@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>핏불짐 판교 홈페이지 진단 제안서 | HARU PRESS</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+
+
+:root{
+  --navy:#0D1B2A; --navy2:#15293E; --gold:#C49A2C; --gold-soft:#E7CE93; --gold-tint:#F6EFDC;
+  --cream:#FAFAF7; --paper:#FFFFFF; --ink:#162436; --muted:#5F6E7D; --line:#E3E0D6; --line2:#EFEDE6;
+  --crit:#A63A32; --high:#A8650C; --med:#4C6175;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+@page{size:A4;margin:0;}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{font-family:"HaruSans",sans-serif;color:var(--ink);background:#D9D6CC;font-size:9pt;line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased;}
+.page{width:210mm;height:297mm;background:var(--cream);position:relative;overflow:hidden;padding:11mm 13mm 9mm;display:flex;flex-direction:column;break-after:page;page-break-after:always;}
+.page:last-child{break-after:auto;page-break-after:auto;}
+@media screen{ .page{margin:8mm auto;box-shadow:0 3mm 9mm rgba(0,0,0,.18);} }
+
+/* ---------- top bar ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:2.4mm;border-bottom:0.5mm solid var(--navy);}
+.brand{display:flex;align-items:center;gap:2.2mm;}
+.brand .mark{width:6.2mm;height:6.2mm;border-radius:1.4mm;background:var(--navy);color:#FAFAF7;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10.5pt;border:0.35mm solid var(--gold);}
+.brand .word{font-weight:800;font-size:9.6pt;letter-spacing:.06em;color:var(--navy);}
+.brand .word em{font-style:normal;color:var(--gold);font-weight:700;}
+.brand .sub{font-size:7pt;color:var(--muted);letter-spacing:.02em;margin-left:1.5mm;}
+.top .doc{text-align:right;font-size:7.4pt;color:var(--muted);line-height:1.45;}
+.top .doc b{color:var(--navy);font-weight:700;font-size:7.8pt;}
+
+/* ---------- hero ---------- */
+.hero{padding-top:4.2mm;}
+.eyebrow{font-size:7.4pt;font-weight:700;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;}
+h1{font-size:20.5pt;line-height:1.28;letter-spacing:-.02em;color:var(--navy);font-weight:800;margin-top:1.6mm;}
+.hero .sub{margin-top:2mm;font-size:9.2pt;color:#33455A;line-height:1.55;max-width:172mm;}
+.hero .sub b{color:var(--navy);}
+
+/* ---------- section header ---------- */
+.sec{margin-top:4.2mm;}
+.sec-head{display:flex;align-items:baseline;gap:2.2mm;margin-bottom:2.2mm;}
+#p2 .sec{margin-top:3.6mm;}
+#p2 .sec-head{margin-bottom:1.9mm;}
+#p2 .top{padding-bottom:1.9mm;}
+.sec-no{font-size:8pt;font-weight:800;color:var(--gold);letter-spacing:.06em;}
+.sec-title{font-size:12pt;font-weight:800;color:var(--navy);letter-spacing:-.01em;}
+.sec-note{margin-left:auto;font-size:7pt;color:var(--muted);}
+
+/* ---------- scorecard ---------- */
+.score{display:grid;grid-template-columns:56mm 1fr;gap:5mm;background:var(--paper);border:0.35mm solid var(--line);border-radius:3mm;padding:4.2mm 4.8mm;box-shadow:0 1mm 2.4mm rgba(13,27,42,.05);}
+.score-left{border-right:0.35mm solid var(--line2);padding-right:4mm;}
+.score-big{display:flex;align-items:baseline;gap:1mm;color:var(--navy);}
+.score-big .num{font-size:40pt;font-weight:800;line-height:1;letter-spacing:-.03em;}
+.score-big .den{font-size:12pt;font-weight:700;color:var(--muted);}
+.score-label{font-size:7.6pt;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-top:.6mm;}
+.score-say{margin-top:1.8mm;font-size:8pt;line-height:1.5;color:#33455A;}
+.score-say b{color:var(--crit);}
+.bars{display:flex;flex-direction:column;justify-content:center;gap:2.1mm;}
+.bar-row{display:grid;grid-template-columns:24mm 1fr 9mm;align-items:center;gap:2.2mm;}
+.bar-row .lb{font-size:8.2pt;font-weight:700;color:var(--navy);}
+.bar-track{height:3.4mm;background:var(--line2);border-radius:9mm;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:9mm;background:linear-gradient(90deg,#1B3A5C,#2E5B86);}
+.bar-row.weak .bar-fill{background:linear-gradient(90deg,#8E2E27,#C0564C);}
+.bar-row .vl{font-size:8.6pt;font-weight:800;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums;}
+.score-foot{grid-column:1/3;font-size:6.9pt;color:var(--muted);border-top:0.3mm dashed var(--line);padding-top:1.6mm;margin-top:.4mm;line-height:1.45;}
+
+/* ---------- findings ---------- */
+.findings{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm;}
+.find{background:var(--paper);border:0.35mm solid var(--line);border-radius:2.4mm;padding:2.8mm 3.2mm 2.8mm;position:relative;overflow:hidden;}
+.find:before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.1mm;background:var(--med);}
+.find.crit:before{background:var(--crit);}
+.find.high:before{background:var(--high);}
+.find-head{display:flex;align-items:center;gap:1.6mm;margin-bottom:1.2mm;}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--navy);color:#fff;font-size:7.2pt;font-weight:800;flex:none;}
+.find.crit .pin{background:var(--crit);}
+.find.high .pin{background:var(--high);}
+.find h3{font-size:9.1pt;font-weight:800;color:var(--navy);letter-spacing:-.01em;line-height:1.3;}
+.badge{margin-left:auto;font-size:6.3pt;font-weight:800;letter-spacing:.05em;padding:.3mm 1.5mm;border-radius:1mm;color:#fff;background:var(--med);flex:none;}
+.find.crit .badge{background:var(--crit);}
+.find.high .badge{background:var(--high);}
+.find p{font-size:7.7pt;line-height:1.5;color:#2A3B4E;}
+.find p .k{font-weight:700;color:var(--navy);}
+.find p .ev{color:#3B4E63;}
+.find p .ev b{color:var(--crit);font-weight:800;}
+.find p.fix{margin-top:.9mm;padding-top:.9mm;border-top:0.3mm dashed var(--line);color:#1E3A2F;}
+.find p.fix .k{color:#1E5A43;}
+.tiny-foot{margin-top:auto;padding-top:2mm;font-size:6.6pt;color:var(--muted);line-height:1.45;border-top:0.3mm solid var(--line);display:flex;justify-content:space-between;gap:3mm;}
+.pg{font-weight:800;color:var(--navy);flex:none;}
+
+/* ---------- page 2: wireframe + flow ---------- */
+.two-col{display:grid;grid-template-columns:78mm 1fr;gap:4.2mm;align-items:stretch;}
+.wf{background:var(--paper);border:0.35mm solid var(--line);border-radius:2.6mm;overflow:hidden;display:flex;flex-direction:column;}
+.wf-bar{display:flex;align-items:center;gap:1.2mm;background:var(--navy);padding:1.5mm 2.4mm;}
+.wf-bar i{width:1.7mm;height:1.7mm;border-radius:50%;background:#5A6E84;display:block;}
+.wf-bar span{margin-left:1.4mm;font-size:6.4pt;color:#C9D4DF;letter-spacing:.02em;}
+.wf-body{padding:2mm 2.2mm 2.1mm;display:flex;flex-direction:column;gap:1.45mm;font-size:6.35pt;color:#33455A;flex:1;}
+.wf-row{border:0.3mm solid var(--line);border-radius:1.2mm;padding:1mm 1.5mm;position:relative;background:#FDFCF8;}
+.wf-row .t{font-weight:800;color:var(--navy);font-size:6.8pt;letter-spacing:-.01em;}
+.wf-row .s{font-size:5.9pt;color:var(--muted);line-height:1.35;margin-top:.25mm;}
+.wf-nav{display:flex;gap:1mm;flex-wrap:wrap;padding-bottom:1.4mm;border-bottom:0.3mm solid var(--line2);}
+.wf-nav span{font-size:5.9pt;border:0.25mm solid var(--line);border-radius:0.8mm;padding:.25mm 1mm;background:#fff;color:#4A5C70;}
+.wf-hero{background:var(--navy);color:#E9E4D4;border:none;padding:1.4mm 1.7mm;}
+.wf-hero .t{color:#F3EBD8;font-size:7pt;}
+.wf-hero .s{color:#B9C5D1;font-size:5.8pt;}
+.wf-stores{display:grid;grid-template-columns:repeat(4,1fr);gap:1mm;}
+.wf-stores div{border:0.3mm solid var(--line);border-radius:0.8mm;padding:.9mm .5mm;text-align:center;font-size:5.6pt;color:#4A5C70;background:#fff;line-height:1.25;}
+.wf-port{display:grid;grid-template-columns:1fr 1fr;gap:1mm;}
+.wf-port div{border:0.3mm solid var(--line);border-radius:0.8mm;height:7mm;background:repeating-linear-gradient(135deg,#F1EEE5,#F1EEE5 1.4mm,#E9E5DA 1.4mm,#E9E5DA 2.8mm);display:flex;align-items:center;justify-content:center;font-size:5.6pt;color:#6C7B8A;text-align:center;line-height:1.2;padding:0 .6mm;}
+.wf-foot{border-top:0.3mm solid var(--line);padding-top:1.1mm;font-size:5.7pt;color:var(--muted);display:flex;justify-content:space-between;align-items:center;}
+.pinx{position:absolute;top:-1.3mm;right:-1.3mm;width:4.2mm;height:4.2mm;border-radius:50%;background:var(--crit);color:#fff;font-size:6.4pt;font-weight:800;display:flex;align-items:center;justify-content:center;border:0.3mm solid #fff;}
+.pinx.h{background:var(--high);}
+.pinx.m{background:var(--med);}
+.wf-cap{margin-top:1.6mm;font-size:6.5pt;color:var(--muted);line-height:1.45;}
+.wf-cap b{color:var(--navy);}
+
+.flow{display:flex;flex-direction:column;gap:1.8mm;}
+.lane{background:var(--paper);border:0.35mm solid var(--line);border-radius:2.4mm;padding:2.2mm 2.5mm;}
+.lane.now{border-color:#E3C9C5;background:#FCF7F5;}
+.lane.new{border-color:#D9C99E;background:#FCFAF2;}
+.lane-t{display:flex;align-items:center;gap:1.6mm;font-size:8pt;font-weight:800;color:var(--navy);margin-bottom:1.1mm;}
+.lane.now .lane-t span.tag{background:#8E2E27;color:#fff;font-size:6.2pt;padding:.3mm 1.4mm;border-radius:1mm;letter-spacing:.04em;}
+.lane.new .lane-t span.tag{background:var(--gold);color:#1A1305;font-size:6.2pt;padding:.3mm 1.4mm;border-radius:1mm;letter-spacing:.04em;}
+.steps{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap;}
+.step{flex:1;background:#fff;border:0.3mm solid var(--line);border-radius:1.4mm;padding:1.3mm 1.2mm;font-size:6.5pt;line-height:1.35;color:#2B3B4C;position:relative;min-width:0;}
+.step b{display:block;font-size:6.3pt;color:var(--gold);font-weight:800;margin-bottom:.3mm;}
+.step.bad{background:#F7E9E7;border-color:#E3C1BC;color:#6B2823;}
+.step.bad b{color:#A63A32;}
+.step.good{background:#FBF5E4;border-color:#E1D0A3;}
+.arrow{display:flex;align-items:center;justify-content:center;width:3.2mm;flex:none;color:var(--muted);font-size:7pt;font-weight:800;}
+.flow-note{margin-top:1.2mm;font-size:6.6pt;color:#3A4C5F;line-height:1.42;}
+.flow-note b{color:var(--navy);}
+
+/* ---------- deliverables ---------- */
+.deliv{display:grid;grid-template-columns:repeat(3,1fr);gap:1.9mm;}
+.dcard{background:var(--paper);border:0.35mm solid var(--line);border-radius:2mm;padding:2.1mm 2.3mm;}
+.dcard .n{font-size:6.5pt;font-weight:800;color:var(--gold);letter-spacing:.04em;}
+.dcard .h{font-size:8.4pt;font-weight:800;color:var(--navy);margin:.5mm 0 .7mm;line-height:1.28;}
+.dcard .d{font-size:7.1pt;color:#3A4C5F;line-height:1.42;}
+
+/* ---------- pricing ---------- */
+.price{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:0.35mm solid var(--line);border-radius:2.4mm;overflow:hidden;font-size:7.15pt;}
+.price th{background:var(--navy);color:#EFEADB;font-weight:700;padding:1.25mm 2mm;text-align:left;font-size:7pt;letter-spacing:.02em;}
+.price td{padding:1.35mm 2mm;border-top:0.3mm solid var(--line2);vertical-align:top;color:#2B3B4C;line-height:1.4;}
+.price td:first-child,.price th:first-child{width:17mm;color:var(--muted);font-weight:700;}
+.price .amt{font-weight:800;color:var(--navy);font-size:9.4pt;letter-spacing:-.01em;}
+.price .rec{background:#FBF5E3;position:relative;}
+.price th.rec{background:#8A6A17;color:#FFF9EA;}
+.price .rec-tag{display:inline-block;margin-left:1.2mm;font-size:6.1pt;font-weight:800;background:var(--gold);color:#1A1305;padding:.2mm 1.2mm;border-radius:0.9mm;vertical-align:1px;}
+.price-note{margin-top:1.1mm;font-size:6.5pt;color:var(--muted);line-height:1.42;}
+.price-note b{color:var(--navy);}
+
+/* ---------- CTA ---------- */
+.cta{margin-top:3.4mm;background:var(--navy);color:#EFEADB;border-radius:3mm;padding:3.8mm 4.4mm;display:grid;grid-template-columns:1fr 55mm;gap:4mm;position:relative;overflow:hidden;}
+.cta:after{content:"";position:absolute;right:-12mm;top:-12mm;width:42mm;height:42mm;border-radius:50%;background:rgba(196,154,44,.16);}
+.cta .k{font-size:6.5pt;font-weight:800;letter-spacing:.1em;color:var(--gold);}
+.cta h3{font-size:12.6pt;font-weight:800;color:#FFFFFF;margin:.5mm 0 1.1mm;letter-spacing:-.01em;}
+.cta p{font-size:7.7pt;line-height:1.5;color:#D3DAE2;}
+.cta p b{color:#FFF6DE;}
+.cta .links{margin-top:1.3mm;font-size:6.4pt;color:#B9C6D4;line-height:1.5;}
+.cta .links b{color:#E7CE93;font-weight:700;}
+.cta-right{border-left:0.3mm solid rgba(255,255,255,.18);padding-left:3.6mm;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;}
+.cta-right .big{font-size:18pt;font-weight:800;color:var(--gold-soft);line-height:1.05;letter-spacing:-.02em;}
+.cta-right .sm{font-size:6.5pt;color:#C9D3DE;line-height:1.45;margin-top:1mm;}
+.cta-right .sm b{color:#fff;}
+
+.honest{margin-top:1.4mm;font-size:6.4pt;color:var(--muted);line-height:1.4;}
+.honest b{color:var(--navy);}
+
+/* ---------- footer ---------- */
+.pfoot{margin-top:auto;padding-top:1.5mm;border-top:0.3mm solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:6.5pt;color:var(--muted);}
+.pfoot .brandline{display:flex;align-items:center;gap:1.6mm;}
+.honest{margin-top:1.4mm;font-size:6.4pt;color:var(--muted);line-height:1.4;}
+.honest b{color:var(--navy);}
+#p2 .honest{margin-top:1.6mm;}
+#p2 .pfoot{margin-top:1.8mm;}
+.pfoot .brandline .m{width:3.6mm;height:3.6mm;border-radius:.9mm;background:var(--navy);border:0.25mm solid var(--gold);display:flex;align-items:center;justify-content:center;color:#FAFAF7;font-size:5.6pt;font-weight:800;}
+
+/* ---------- web responsive + print ---------- */
+.webtool{position:fixed;right:14px;bottom:14px;z-index:99;background:#0D1B2A;color:#F3EBD8;border:1px solid #C49A2C;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);}
+.webtool:hover{background:#15293E;}
+@media print{ .webtool{display:none !important;} }
+@media screen and (max-width: 860px){
+  body{background:#FAFAF7;font-size:12px;line-height:1.62;}
+  .page{width:100%;height:auto;min-height:0;padding:20px 16px 24px;margin:0;box-shadow:none;border-bottom:8px solid #E7E2D4;}
+  .top{flex-wrap:wrap;gap:6px;}
+  .top .doc{text-align:left;font-size:10.5px;}
+  .hero .eyebrow{font-size:10px;}
+  h1{font-size:22px !important;line-height:1.32;}
+  .hero .sub{font-size:12.5px;}
+  .sec-title{font-size:16px;} .sec-note{display:none;}
+  .score{grid-template-columns:1fr;gap:14px;padding:16px;}
+  .score-left{border-right:none;border-bottom:1px solid var(--line2);padding-right:0;padding-bottom:12px;}
+  .score-big .num{font-size:46px;} .score-say{font-size:12.5px;}
+  .bar-row{grid-template-columns:88px 1fr 24px;gap:8px;} .bar-row .lb,.bar-row .vl{font-size:11px;}
+  .score-foot{font-size:10px;}
+  .findings{grid-template-columns:1fr;gap:10px;}
+  .find h3{font-size:14px;} .find p{font-size:12px;} .badge{font-size:9px;} .pin{width:18px;height:18px;font-size:10px;}
+  .two-col{grid-template-columns:1fr;gap:14px;}
+  .wf-body{font-size:11px;} .wf-row .t{font-size:11.5px;} .wf-row .s{font-size:10px;} .wf-nav span{font-size:10px;} .wf-stores div,.wf-port div{font-size:9.5px;} .wf-port div{height:34px;} .wf-foot{font-size:9.5px;}
+  .wf-cap{font-size:10.5px;}
+  .steps{flex-wrap:wrap;gap:6px;} .arrow{display:none;} .step{flex:1 1 44%;font-size:10.5px;padding:8px;} .step b{font-size:10px;}
+  .lane-t{font-size:12.5px;} .flow-note{font-size:10.5px;}
+  .deliv{grid-template-columns:1fr 1fr;gap:8px;} .dcard .h{font-size:12.5px;} .dcard .d{font-size:10.5px;} .dcard .n{font-size:9.5px;}
+  .price{display:block;overflow-x:auto;white-space:nowrap;font-size:10.5px;} .price td,.price th{padding:8px;} .price td:first-child,.price th:first-child{width:auto;}
+  .price-note{font-size:10px;white-space:normal;}
+  .cta{grid-template-columns:1fr;gap:14px;padding:20px;}
+  .cta h3{font-size:18px;} .cta p{font-size:12px;} .cta .links{font-size:10px;}
+  .cta-right{border-left:none;border-top:1px solid rgba(255,255,255,.18);padding-left:0;padding-top:12px;}
+  .cta-right .big{font-size:24px;} .cta-right .sm{font-size:10.5px;}
+  .honest,.tiny-foot,.pfoot{font-size:10px;} .tiny-foot{flex-direction:column;gap:6px;}
+}
+@media screen and (max-width: 480px){
+  .deliv{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+<body>
+<a class="webtool" href="#" onclick="window.print();return false;">PDF·인쇄로 저장</a>
+
+<!-- ============================ PAGE 1 ============================ -->
+<section class="page" id="p1">
+  <div class="top">
+    <div class="brand">
+      <div class="mark">H</div>
+      <div class="word">HARU<em>PRESS</em></div>
+      <div class="sub">홈페이지 진단 제안서</div>
+    </div>
+    <div class="doc">
+      <b>핏불짐 판교</b> · fitbullgym.co.kr · 경기 성남 판교<br>
+      진단일 2026. 12. 28. &nbsp;|&nbsp; 공개 페이지 직접 점검
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">Homepage Diagnosis · fitbullgym.co.kr</div>
+    <h1 style="font-size:15.4pt">후기와 ‘첫 수업 22,000원’이 이미 강한데,<br>그 50분을 20초 영상으로는 안 보여줍니다</h1>
+    <p class="sub">첫 50분을 문 앞부터 보여주는 상세 페이지와 네이버 예약이 잘 되어 있습니다. 그 과정을 20초 세로 영상으로 잘라 판교 첫 방문 전 검색에서 만나게 하는 제안입니다.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <span class="sec-no">01</span><span class="sec-title">진단 요약</span>
+      <span class="sec-note">100점 만점 · 5개 영역 자체 기준</span>
+    </div>
+    <div class="score">
+      <div class="score-left">
+        <div class="score-big"><span class="num">72</span><span class="den">/ 100</span></div>
+        <div class="score-label">종합 진단</div>
+        <p class="score-say">가장 약한 곳은 <b>숏폼 활용도 34점</b>입니다. 20~30초 세로 영상이 아직 없어, 좋은 소재가 글과 사진에만 머물러 있습니다.</p>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span class="lb">첫 화면 메시지</span><div class="bar-track"><div class="bar-fill" style="width:76%"></div></div><span class="vl">76</span></div><div class="bar-row"><span class="lb">예약 전환 동선</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="vl">80</span></div><div class="bar-row"><span class="lb">신뢰 증거(후기·사례)</span><div class="bar-track"><div class="bar-fill" style="width:81%"></div></div><span class="vl">81</span></div><div class="bar-row"><span class="lb">검색 기본기</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="vl">90</span></div><div class="bar-row weak"><span class="lb">숏폼 활용도</span><div class="bar-track"><div class="bar-fill" style="width:34%"></div></div><span class="vl">34</span></div>
+      </div>
+      <div class="score-foot">점수는 2026-12-28 공개된 홈페이지 HTML을 직접 열어 확인한 증거만으로 매긴 방향성 진단입니다. 내부 통계·검색 콘솔·광고 데이터는 보지 않았습니다. (5개 영역 단순 평균)</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <span class="sec-no">02</span><span class="sec-title">확인된 6가지 빈틈</span>
+      <span class="sec-note">위에서부터 순서대로 고치면 됩니다 · 페이지 2의 와이어프레임에 번호 표시</span>
+    </div>
+    <div class="findings">
+
+      <div class="find crit">
+        <div class="find-head"><span class="pin">1</span><h3>20~30초 세로 숏폼이 아직 한 편도 없습니다</h3><span class="badge">CRITICAL</span></div>
+        <p><span class="k">확인한 화면</span> — 홈페이지 본문에 ‘릴스·쇼츠·유튜브’ 언급이 없고, 인스타그램 링크 1개·유튜브 링크 0개입니다. 사진·영상이 있어도 20~30초 세로 영상으로 잘라 쓰는 흔적이 보이지 않습니다.</p>
+        <p class="fix"><span class="k">제안</span> — 첫 3초 질문 훅 + 3단계 자막이 들어간 20~30초 9:16 영상을 월 4편부터 만듭니다. 촬영 없이 보내주신 사진·영상으로 만듭니다.</p>
+      </div>
+      <div class="find high">
+        <div class="find-head"><span class="pin">2</span><h3>첫 3초에 회원의 질문이 아니라 소개 문장이 나옵니다</h3><span class="badge">HIGH</span></div>
+        <p><span class="k">확인한 화면</span> — 첫 화면 H1은 ‘센 운동이 아니라,맞는 운동.’으로, 브랜드 소개 문장으로 시작합니다. 소개 문장 대신 회원이 실제로 검색하는 질문(“첫 수업 전에 뭘 확인하나요?”)을 첫 3초에 던질 때 이탈이 줄어듭니다.</p>
+        <p class="fix"><span class="k">제안</span> — 영상 첫 3초에 “○○, 첫 수업 전에 꼭 확인하실 것” 같은 질문을 자막·음성으로 던지고, 답은 3줄 자막으로 끝냅니다.</p>
+      </div>
+      <div class="find high">
+        <div class="find-head"><span class="pin">3</span><h3>예약 창구는 열려 있지만 영상에서 이어지는 길이 없습니다</h3><span class="badge">HIGH</span></div>
+        <p><span class="k">확인한 화면</span> — 네이버 예약 링크 10개, 온라인 예약·상담 폼 없음, tel: 링크 6개, 카카오톡 3개. 예약 창구는 열려 있지만 홈페이지·프로필의 영상에서 예약으로 넘어오는 연결이 없습니다.</p>
+        <p class="fix"><span class="k">제안</span> — 모든 영상 마지막 2초에 “프로필 링크에서 예약” 자막과 고정 댓글을 넣어 예약 링크로 바로 보냅니다.</p>
+      </div>
+      <div class="find ">
+        <div class="find-head"><span class="pin">4</span><h3>경력과 후기가 영상으로는 한 번도 쓰이지 않았습니다</h3><span class="badge">MEDIUM</span></div>
+        <p><span class="k">확인한 화면</span> — 메인 본문에 ‘후기’·‘리뷰’ 언급 5회, 네이버 예약 10개, 인스타그램 1개, 블로그 0개. 페이지에서 확인되는 최근 연도 2027년. 경력·후기 같은 신뢰 소재가 이미 있으니 그대로 영상 소재가 됩니다.</p>
+        <p class="fix"><span class="k">제안</span> — 후기 문장과 경력 숫자를 20초 영상 자막으로 옮기고, 한 편당 소재 1개씩 월 4~8편으로 나눕니다.</p>
+      </div>
+      <div class="find ">
+        <div class="find-head"><span class="pin">5</span><h3>검색 기본기 — 제목·설명·H1·OG·alt 점검</h3><span class="badge">MEDIUM</span></div>
+        <p><span class="k">확인한 화면</span> — &lt;title&gt; ‘판교PT 핏불짐, 센 운동이 아니라 맞는 운동’, 메타 설명 116자, H1 1개(‘센 운동이 아니라,맞는 운동.’), OG 태그 10개, 구조화 데이터 1개, 이미지 16장 중 0장이 alt 없음 또는 alt="image".</p>
+        <p class="fix"><span class="k">제안</span> — Title·Description·H1·OG·LocalBusiness 구조화 데이터를 한 번에 세팅하고 이미지 alt를 채웁니다.</p>
+      </div>
+      <div class="find ">
+        <div class="find-head"><span class="pin">6</span><h3>화면 폭이 좁은 휴대폰에서 여백·글자 크기 점검이 필요합니다</h3><span class="badge">MEDIUM</span></div>
+        <p><span class="k">확인한 화면</span> — 인라인 스타일의 @media 규칙이 0개뿐입니다. 모바일 전용 여백·버튼 크기 조정이 제한적입니다.</p>
+        <p class="fix"><span class="k">제안</span> — 모바일에서 글자 16px 이상, 버튼 높이 44px 이상, 하단 고정 상담바를 적용합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tiny-foot">
+    <span>진단 근거: fitbullgym.co.kr 공개 HTML 직접 확인(메인·메뉴·이미지·폼·링크 계량, 2026-12-28). 내부 통계·검색 콘솔·광고 데이터는 보지 않았습니다.</span>
+    <span class="pg">01 / 02</span>
+  </div>
+</section>
+
+<!-- ============================ PAGE 2 ============================ -->
+<section class="page" id="p2">
+  <div class="top">
+    <div class="brand">
+      <div class="mark">H</div>
+      <div class="word">HARU<em>PRESS</em></div>
+      <div class="sub">홈페이지 진단 제안서</div>
+    </div>
+    <div class="doc">
+      <b>핏불짐 판교</b> · 홈페이지 진단 제안서<br>
+      제안: 매장형 숏폼 월정액 (#968859)
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:0.6mm">
+    <div class="sec-head">
+      <span class="sec-no">03</span><span class="sec-title">지금의 첫 화면, 그리고 바뀌는 흐름</span>
+    </div>
+    <div class="two-col">
+      <div>
+
+        <div class="wf">
+          <div class="wf-bar"><i></i><i></i><i></i><span>fitbullgym.co.kr</span></div>
+          <div class="wf-body">
+            <div class="wf-nav"><span>첫 수업</span><span>트레이너</span><span>가격</span><span>오시는 길</span><span>첫 수업 예약</span></div>
+            <div class="wf-row wf-hero">
+              <span class="pinx h">2</span>
+              <div class="t">센 운동이 아니라,맞는 운동.</div>
+              <div class="s">판교PT 핏불짐, 센 운동이 아니라 맞는 운동</div>
+            </div>
+            <div class="wf-row">
+              <span class="pinx">1</span>
+              <div class="t">20~30초 세로 영상 0편</div>
+              <div class="s">유튜브 0 · 인스타 1 · 블로그 0 링크</div><div class="wf-port" style="margin-top:.9mm"><div>릴스 0</div><div>쇼츠 0</div></div>
+            </div>
+            <div class="wf-row">
+              <span class="pinx h">3</span>
+              <div class="t">예약·상담 : 네이버 예약 10 · 폼 없음</div>
+              <div class="s">tel: 6개 · 카카오톡 3개 · 영상에서 예약으로 가는 길 없음</div>
+            </div>
+            <div class="wf-row">
+              <span class="pinx m">4</span>
+              <div class="t">후기·리뷰 언급 5회 · 최근 연도 2027</div>
+              <div class="s">경력·후기 소재가 영상으로 옮겨지지 않음</div>
+            </div>
+            <div class="wf-foot"><span>T. 07-1430-9683 · tel 링크 6개</span><span><span class="pinx m" style="position:static;display:inline-flex;width:3.8mm;height:3.8mm;font-size:5.8pt;margin-right:1mm">5</span><span class="pinx m" style="position:static;display:inline-flex;width:3.8mm;height:3.8mm;font-size:5.8pt">6</span></span></div>
+          </div>
+        </div>
+        <p class="wf-cap"><b>번호 핀 ①~⑥</b>은 1페이지의 ‘확인된 빈틈’ 번호와 같습니다. 점수는 공개 페이지에서 확인한 태그·폼·문구·링크 개수를 자체 기준으로 환산한 방향성 점수입니다.</p>
+      </div>
+
+      <div class="flow">
+        <div class="lane now">
+          <div class="lane-t"><span class="tag">지금</span>영상이 없어 설명이 매번 처음부터입니다</div>
+          <div class="steps"><div class="step "><b>1</b>인스타·블로그·검색에서 유입</div><div class="arrow">›</div><div class="step "><b>2</b>홈페이지 첫 화면 · 20~30초 영상 0편</div><div class="arrow">›</div><div class="step "><b>3</b>예약·전화·DM으로 문의</div><div class="arrow">›</div><div class="step bad"><b>4</b>첫 방문 전 이탈 · 원장님의 설명은 매번 반복</div></div>
+          <div class="flow-note">경력·후기 같은 <b>좋은 소재가 글과 사진에만</b> 머물러 있습니다.</div>
+        </div>
+        <div class="lane new">
+          <div class="lane-t"><span class="tag">제안</span>20초 영상 → 예약으로 바뀌는 흐름</div>
+          <div class="steps"><div class="step good"><b>1</b>3초 질문 훅 영상 (릴스·쇼츠)</div><div class="arrow">›</div><div class="step good"><b>2</b>3단계 체험·Q&amp;A 자막으로 신뢰</div><div class="arrow">›</div><div class="step good"><b>3</b>프로필 링크·고정 댓글 → 예약</div><div class="arrow">›</div><div class="step good"><b>4</b>첫 방문·등록</div></div>
+          <div class="flow-note">매장형 공통 데모 20초 샘플을 <b>kangdongyoen.github.io/harupress-archive/proposals/shortform-demo.html</b>에서 먼저 보실 수 있습니다. 회신하시면 업체 기준 20초 샘플 1편을 만들어 보내드립니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <span class="sec-no">04</span><span class="sec-title">무엇을 만들어 드리나</span>
+      <span class="sec-note">DELUXE(추천) 기준 · 모바일 우선</span>
+    </div>
+    <div class="deliv">
+<div class="dcard"><div class="n">01 · 입문 월 4편</div><div class="h">첫 3초 질문 훅·스크립트</div><div class="d">원장님·매장이 자주 받는 질문 하나로 첫 3초를 열고, 답은 3줄 자막으로 끝냅니다.</div></div><div class="dcard"><div class="n">02 · 입문 월 4편</div><div class="h">9:16 세로 편집·자막·BGM</div><div class="d">1080×1920 세로 규격, 안전영역 안에 핵심 문구 배치. 촬영 없이 보내주신 사진·영상으로 만듭니다.</div></div><div class="dcard"><div class="n">03 · 기본 월 8편</div><div class="h">캡션·해시태그·플랫폼별 규격</div><div class="d">플랫폼마다 다른 글자 수와 표지 비율에 맞춰 캡션·해시태그·표지를 함께 드립니다.</div></div><div class="dcard"><div class="n">04 · 확장 월 16편</div><div class="h">릴스·쇼츠·틱톡 3개 플랫폼 배급</div><div class="d">같은 소재를 3개 플랫폼 규격으로 각각 편집하고 배포용 파일과 성과 요약을 드립니다.</div></div><div class="dcard"><div class="n">05 · 이 제안 포함</div><div class="h">매장형 템플릿 3종</div><div class="d">원장님 20초 Q&A · 3단계 체험 스토리 · 이번 주 메뉴/전후. 매장 톤에 맞춰 바꿔 씁니다.</div></div><div class="dcard"><div class="n">06 · 이 제안 포함</div><div class="h">확인 후 게시</div><div class="d">AI가 초안을 쓰고, 원장님이 확인한 뒤 게시합니다. 얼굴이 나오는 사진은 동의 후에만 씁니다.</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <span class="sec-no">05</span><span class="sec-title">일정과 비용</span>
+      <span class="sec-note">모든 금액 부가세 포함 · 정적 호스팅 월 유지비 0원</span>
+    </div>
+    <table class="price">
+      <tr><th></th><th>입문 · 월 4편</th><th class="rec">기본 · 월 8편 <span class="rec-tag">추천</span></th><th>확장 · 월 16편</th></tr>
+      <tr><td>금액</td><td class="amt">149,000원</td><td class="amt rec">249,000원</td><td class="amt">449,000원</td></tr>
+      <tr><td>기간·수정</td><td>월 4편 · 첫 초안 3일</td><td class="rec">월 8편 · 첫 초안 3일</td><td>월 16편 + 3개 플랫폼 · 첫 초안 3일</td></tr>
+      <tr><td>포함</td><td>질문 훅 스크립트 + 20~30초 9:16 세로 편집·자막·BGM, 캡션·해시태그</td><td class="rec">입문 전체 + 매장형 템플릿 3종(원장님 Q&A·3단계 체험·이번 주 메뉴)과 월간 소재 캘린더</td><td>기본 전체 + 릴스·쇼츠·틱톡 3개 플랫폼별 규격 편집·배포용 파일·성과 요약</td></tr>
+    </table>
+    <p class="price-note">크몽에서도 같은 내용으로 주문하실 수 있습니다 — <b>kmong.com/gig/968859</b>. 촬영 없이 보내주신 사진·영상으로 만들고, AI가 초안을 쓴 뒤 사장님이 확인 후 게시합니다. 첫 달 1편 샘플은 무료로 먼저 보내드립니다.</p>
+  </div>
+
+  <div class="cta">
+    <div>
+      <div class="k">NEXT STEP</div>
+      <h3>먼저, 비용 없이 만들어 보내드리겠습니다</h3>
+      <p>회신으로 <b>‘네’ 한 글자</b>만 주시면, 핏불짐 판교 기준으로 <b>20초 샘플 영상 1편</b>(첫 3초 질문 훅 + 3단계 자막)을 먼저 만들어 링크로 보내드립니다. 직접 보시고 마음에 드시면 그때 진행하시면 됩니다. <b>(3일 · 비용 0원)</b></p>
+      <div class="links">매장형 데모 20초 kangdongyoen.github.io/harupress-archive/proposals/shortform-demo.html &nbsp;·&nbsp; 크몽 kmong.com/gig/968859 &nbsp;·&nbsp; 인스타그램 @harupress.kr</div>
+    </div>
+    <div class="cta-right">
+      <div class="big">20초 샘플 1편</div>
+      <div class="sm">회신 시 <b>3일 안에</b> 완성된 20초 세로 영상 링크로 보내드립니다. 이 메일에 그대로 답장만 주셔도 됩니다.</div>
+    </div>
+  </div>
+
+  <p class="honest"><b>정직한 한 줄</b> — 이 진단서는 2026년 12월 28일 공개된 페이지만 보고 정리했습니다. 실제 운영 방식과 다른 부분이 있으면 알려주세요. 바로 고쳐 다시 보내드리겠습니다.</p>
+
+  <div class="pfoot">
+    <div class="brandline"><span class="m">H</span><span>HARU PRESS · 하루프레스 · 홈페이지 진단 제안서 · 작성 2026. 12. 28.</span></div>
+    <span class="pg">02 / 02</span>
+  </div>
+</section>
+
+</body>
+</html>
