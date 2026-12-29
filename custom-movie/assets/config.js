@@ -11,9 +11,9 @@ window.HARU_FUNNEL_CONFIG = {
   gumroad: {
     en: {
       plans: {
-        '90': '',   // 예: 'https://3948226864941.gumroad.com/l/custom-movie-90'
-        '120': '',
-        '180': ''
+        '90': 'https://3948226864941.gumroad.com/l/custom-movie-90',
+        '120': 'https://3948226864941.gumroad.com/l/custom-movie-120',
+        '180': 'https://3948226864941.gumroad.com/l/custom-movie-180'
       }
     },
     ko: {
