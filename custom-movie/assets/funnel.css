@@ -344,6 +344,29 @@ footer a{color:var(--gold-soft);text-decoration:none;}
 footer a:hover{text-decoration:underline;}
 footer .foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px;}
 
+/* ---------- GEO: quick answers · use-case tags · comparison table ---------- */
+.use-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:860px;margin:0 auto 22px;}
+.use-tags span{font-size:12.5px;font-weight:600;color:#6E5216;background:var(--gold-tint);border:1px solid #E6D5A8;border-radius:999px;padding:5px 12px;line-height:1.4;}
+.qa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:960px;margin:0 auto;}
+@media (max-width:760px){.qa-grid{grid-template-columns:1fr;}}
+.qa-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm);}
+.qa-card h3{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.42;margin-bottom:6px;}
+.qa-card p{font-size:13.5px;color:var(--ink-2);line-height:1.68;}
+.qa-card p b{color:#8A5F10;font-weight:700;}
+.qa-note{max-width:960px;margin:14px auto 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.5;}
+.cmp-wrap{max-width:960px;margin:0 auto;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow-sm);}
+.cmp-table{width:100%;border-collapse:collapse;min-width:660px;font-size:13.5px;color:var(--ink-2);}
+.cmp-table th,.cmp-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line-2);vertical-align:top;line-height:1.5;}
+.cmp-table thead th{background:#F3EEE2;font-size:12.5px;letter-spacing:.02em;color:#4E5B69;font-weight:700;}
+.cmp-table thead th:nth-child(2){background:#FBF1D8;color:#6E5216;}
+.cmp-table tbody th{font-weight:700;color:var(--ink);white-space:nowrap;}
+.cmp-table td.hi{background:#FFFCF2;font-weight:700;color:var(--ink);}
+.cmp-table tr:last-child th,.cmp-table tr:last-child td{border-bottom:0;}
+.cmp-note{max-width:960px;margin:10px auto 0;font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* EN required-label fix: keep the Required tag on one line on mobile */
+.q-head .req{white-space:nowrap;flex-shrink:0;}
+
 /* toast */
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#15263A;color:#FFF9EC;padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:90vw;text-align:center;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
