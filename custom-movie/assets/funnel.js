@@ -1023,6 +1023,15 @@
     if (gUrl) { gBtn.href = gUrl; gBtn.hidden = false; $('#gumroadNote').hidden = false; }
     else { gBtn.hidden = true; $('#gumroadNote').hidden = true; }
 
+    // Kmong (국내 결제 버튼: config.js에 URL이 있을 때만 표시)
+    var kUrl = CFG.kmong && CFG.kmong[LANG];
+    var kBtn = $('#btnKmong');
+    if (kBtn) {
+      var kNote = $('#kmongNote');
+      if (kUrl) { kBtn.href = kUrl; kBtn.hidden = false; if (kNote) kNote.hidden = false; }
+      else { kBtn.hidden = true; if (kNote) kNote.hidden = true; }
+    }
+
     $('#copyStatus').textContent = '';
     $('#btnCopyBrief').textContent = T.copyBtn;
     saveState();
